@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "rg",
+    "command": "rg",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "递归搜索文本",
+    "example": "rg --hidden",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "tools",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "rg",
+    "files": "paths",
+    "options": [
+      "--hidden",
+      {
+        "name": "--glob",
+        "takes": "text"
+      },
+      "--ignore-case",
+      "--files",
+      "--line-number",
+      {
+        "name": "--type",
+        "takes": "text"
+      },
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "rg --hidde",
+        "candidates": [
+          "--hidden"
+        ]
+      },
+      {
+        "line": "rg --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "rg -- --hidden",
+        "candidates": []
+      }
+    ]
+  }
+}

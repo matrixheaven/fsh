@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "id": "pwsh",
+    "command": "pwsh",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "PowerShell 入口",
+    "example": "pwsh -NoProfile",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "windows",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "pwsh",
+    "files": "paths",
+    "options": [
+      "-NoProfile",
+      "-NoLogo",
+      "-Command",
+      {
+        "name": "-File",
+        "takes": "file"
+      },
+      "-Version",
+      "-NonInteractive"
+    ],
+    "tests": [
+      {
+        "line": "pwsh -NoProfil",
+        "candidates": [
+          "-NoProfile"
+        ]
+      },
+      {
+        "line": "pwsh --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "pwsh -- -NoProfile",
+        "candidates": []
+      }
+    ]
+  }
+}

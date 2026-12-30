@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "id": "ninja",
+    "command": "ninja",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "增量构建",
+    "example": "ninja -C",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "build",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ninja",
+    "files": "paths",
+    "options": [
+      "-C",
+      "-j",
+      "-k",
+      "-v",
+      {
+        "name": "-t",
+        "takes": "text"
+      },
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "ninja -C",
+        "candidates": [
+          "-C"
+        ]
+      },
+      {
+        "line": "ninja --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "ninja -- -C",
+        "candidates": []
+      }
+    ]
+  }
+}

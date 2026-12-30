@@ -1,0 +1,85 @@
+{
+  "manifest": {
+    "id": "ruff",
+    "command": "ruff",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "Python 格式与检查",
+    "example": "ruff check --fix",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "python",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ruff",
+    "files": "paths",
+    "options": [
+      "--version",
+      "--help"
+    ],
+    "tests": [
+      {
+        "line": "ruff --versio",
+        "candidates": [
+          "--version"
+        ]
+      },
+      {
+        "line": "ruff --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "ruff -- --version",
+        "candidates": []
+      },
+      {
+        "line": "ruff check --fi",
+        "candidates": [
+          "--fix"
+        ]
+      },
+      {
+        "line": "ruff format --fix",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "check",
+        "description": "Python 格式与检查 · check",
+        "options": [
+          "--fix",
+          {
+            "name": "--select",
+            "takes": "text"
+          },
+          {
+            "name": "--ignore",
+            "takes": "text"
+          },
+          "--statistics"
+        ]
+      },
+      {
+        "name": "format",
+        "description": "Python 格式与检查 · format",
+        "options": []
+      },
+      {
+        "name": "rule",
+        "description": "Python 格式与检查 · rule",
+        "options": []
+      },
+      {
+        "name": "clean",
+        "description": "Python 格式与检查 · clean",
+        "options": []
+      }
+    ]
+  }
+}

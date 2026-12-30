@@ -1,0 +1,91 @@
+{
+  "manifest": {
+    "id": "rustup",
+    "command": "rustup",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "Rust 工具链",
+    "example": "rustup show --verbose",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "build",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "rustup",
+    "files": "paths",
+    "options": [
+      "--version",
+      "--help"
+    ],
+    "tests": [
+      {
+        "line": "rustup --versio",
+        "candidates": [
+          "--version"
+        ]
+      },
+      {
+        "line": "rustup --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "rustup -- --version",
+        "candidates": []
+      },
+      {
+        "line": "rustup show --verbos",
+        "candidates": [
+          "--verbose"
+        ]
+      },
+      {
+        "line": "rustup update --verbose",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "show",
+        "description": "Rust 工具链 · show",
+        "options": [
+          "--verbose"
+        ]
+      },
+      {
+        "name": "update",
+        "description": "Rust 工具链 · update",
+        "options": []
+      },
+      {
+        "name": "default",
+        "description": "Rust 工具链 · default",
+        "options": []
+      },
+      {
+        "name": "toolchain",
+        "description": "Rust 工具链 · toolchain",
+        "options": []
+      },
+      {
+        "name": "target",
+        "description": "Rust 工具链 · target",
+        "options": []
+      },
+      {
+        "name": "component",
+        "description": "Rust 工具链 · component",
+        "options": []
+      },
+      {
+        "name": "run",
+        "description": "Rust 工具链 · run",
+        "options": []
+      }
+    ]
+  }
+}

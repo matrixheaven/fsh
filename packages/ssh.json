@@ -1,0 +1,48 @@
+{
+  "manifest": {
+    "id": "ssh",
+    "command": "ssh",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "远程登录",
+    "example": "ssh -p",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "tools",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ssh",
+    "files": "paths",
+    "options": [
+      "-p",
+      "-i",
+      "-J",
+      "-L",
+      "-N",
+      "-T",
+      "-v",
+      "-V"
+    ],
+    "tests": [
+      {
+        "line": "ssh -p",
+        "candidates": [
+          "-p"
+        ]
+      },
+      {
+        "line": "ssh --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "ssh -- -p",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "id": "rsync",
+    "command": "rsync",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "同步文件",
+    "example": "rsync --archive",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "tools",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "rsync",
+    "files": "paths",
+    "options": [
+      "--archive",
+      "--verbose",
+      "--dry-run",
+      "--progress",
+      {
+        "name": "--exclude",
+        "takes": "text"
+      },
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "rsync --archiv",
+        "candidates": [
+          "--archive"
+        ]
+      },
+      {
+        "line": "rsync --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "rsync -- --archive",
+        "candidates": []
+      }
+    ]
+  }
+}

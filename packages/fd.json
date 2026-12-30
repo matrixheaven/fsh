@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "id": "fd",
+    "command": "fd",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "查找文件",
+    "example": "fd --hidden",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "tools",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "fd",
+    "files": "paths",
+    "options": [
+      "--hidden",
+      {
+        "name": "--type",
+        "takes": "text"
+      },
+      {
+        "name": "--extension",
+        "takes": "text"
+      },
+      {
+        "name": "--max-depth",
+        "takes": "text"
+      },
+      {
+        "name": "--exclude",
+        "takes": "text"
+      },
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "fd --hidde",
+        "candidates": [
+          "--hidden"
+        ]
+      },
+      {
+        "line": "fd --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "fd -- --hidden",
+        "candidates": []
+      }
+    ]
+  }
+}

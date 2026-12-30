@@ -1,0 +1,88 @@
+{
+  "manifest": {
+    "id": "yarn",
+    "command": "yarn",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "JavaScript 依赖管理",
+    "example": "yarn add --dev",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "web",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "yarn",
+    "files": "paths",
+    "options": [
+      "--version",
+      "--help"
+    ],
+    "tests": [
+      {
+        "line": "yarn --versio",
+        "candidates": [
+          "--version"
+        ]
+      },
+      {
+        "line": "yarn --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "yarn -- --version",
+        "candidates": []
+      },
+      {
+        "line": "yarn add --de",
+        "candidates": [
+          "--dev"
+        ]
+      },
+      {
+        "line": "yarn remove --dev",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "add",
+        "description": "JavaScript 依赖管理 · add",
+        "options": [
+          "--dev",
+          "--peer",
+          "--exact"
+        ]
+      },
+      {
+        "name": "remove",
+        "description": "JavaScript 依赖管理 · remove",
+        "options": []
+      },
+      {
+        "name": "install",
+        "description": "JavaScript 依赖管理 · install",
+        "options": []
+      },
+      {
+        "name": "run",
+        "description": "JavaScript 依赖管理 · run",
+        "options": []
+      },
+      {
+        "name": "cache",
+        "description": "JavaScript 依赖管理 · cache",
+        "options": []
+      },
+      {
+        "name": "config",
+        "description": "JavaScript 依赖管理 · config",
+        "options": []
+      }
+    ]
+  }
+}

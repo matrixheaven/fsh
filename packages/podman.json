@@ -1,0 +1,108 @@
+{
+  "manifest": {
+    "id": "podman",
+    "command": "podman",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "无守护进程容器管理",
+    "example": "podman run --rm",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "containers",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "podman",
+    "files": "paths",
+    "options": [
+      "--remote",
+      "--log-level",
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "podman --remot",
+        "candidates": [
+          "--remote"
+        ]
+      },
+      {
+        "line": "podman --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "podman -- --remote",
+        "candidates": []
+      },
+      {
+        "line": "podman run --rm",
+        "candidates": [
+          "--rm"
+        ]
+      },
+      {
+        "line": "podman ps --rm",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "run",
+        "description": "无守护进程容器管理 · run",
+        "options": [
+          "--rm",
+          "--detach",
+          {
+            "name": "--name",
+            "takes": "text"
+          },
+          "--env"
+        ]
+      },
+      {
+        "name": "ps",
+        "description": "无守护进程容器管理 · ps",
+        "options": []
+      },
+      {
+        "name": "build",
+        "description": "无守护进程容器管理 · build",
+        "options": []
+      },
+      {
+        "name": "images",
+        "description": "无守护进程容器管理 · images",
+        "options": []
+      },
+      {
+        "name": "pull",
+        "description": "无守护进程容器管理 · pull",
+        "options": []
+      },
+      {
+        "name": "push",
+        "description": "无守护进程容器管理 · push",
+        "options": []
+      },
+      {
+        "name": "exec",
+        "description": "无守护进程容器管理 · exec",
+        "options": []
+      },
+      {
+        "name": "logs",
+        "description": "无守护进程容器管理 · logs",
+        "options": []
+      },
+      {
+        "name": "stop",
+        "description": "无守护进程容器管理 · stop",
+        "options": []
+      }
+    ]
+  }
+}

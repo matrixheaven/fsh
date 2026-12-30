@@ -1,0 +1,91 @@
+{
+  "manifest": {
+    "id": "choco",
+    "command": "choco",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "Chocolatey 软件包",
+    "example": "choco install --yes",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "windows",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "choco",
+    "files": "paths",
+    "options": [
+      "--help",
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "choco --hel",
+        "candidates": [
+          "--help"
+        ]
+      },
+      {
+        "line": "choco --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "choco -- --help",
+        "candidates": []
+      },
+      {
+        "line": "choco install --ye",
+        "candidates": [
+          "--yes"
+        ]
+      },
+      {
+        "line": "choco uninstall --yes",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "install",
+        "description": "Chocolatey 软件包 · install",
+        "options": [
+          "--yes",
+          "--version",
+          {
+            "name": "--source",
+            "takes": "text"
+          }
+        ]
+      },
+      {
+        "name": "uninstall",
+        "description": "Chocolatey 软件包 · uninstall",
+        "options": []
+      },
+      {
+        "name": "upgrade",
+        "description": "Chocolatey 软件包 · upgrade",
+        "options": []
+      },
+      {
+        "name": "list",
+        "description": "Chocolatey 软件包 · list",
+        "options": []
+      },
+      {
+        "name": "search",
+        "description": "Chocolatey 软件包 · search",
+        "options": []
+      },
+      {
+        "name": "info",
+        "description": "Chocolatey 软件包 · info",
+        "options": []
+      }
+    ]
+  }
+}

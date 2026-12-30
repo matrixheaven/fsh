@@ -1,0 +1,46 @@
+{
+  "manifest": {
+    "id": "cmake",
+    "command": "cmake",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "跨平台构建配置",
+    "example": "cmake --build",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "build",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cmake",
+    "files": "paths",
+    "options": [
+      "--build",
+      "--install",
+      "--preset",
+      "--list-presets",
+      "--version",
+      "--help"
+    ],
+    "tests": [
+      {
+        "line": "cmake --buil",
+        "candidates": [
+          "--build"
+        ]
+      },
+      {
+        "line": "cmake --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "cmake -- --build",
+        "candidates": []
+      }
+    ]
+  }
+}

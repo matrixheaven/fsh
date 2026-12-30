@@ -1,0 +1,88 @@
+{
+  "manifest": {
+    "id": "deno",
+    "command": "deno",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "TypeScript 运行与检查",
+    "example": "deno run --allow-net",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "web",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "deno",
+    "files": "paths",
+    "options": [
+      "--help",
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "deno --hel",
+        "candidates": [
+          "--help"
+        ]
+      },
+      {
+        "line": "deno --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "deno -- --help",
+        "candidates": []
+      },
+      {
+        "line": "deno run --allow-ne",
+        "candidates": [
+          "--allow-net"
+        ]
+      },
+      {
+        "line": "deno test --allow-net",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "run",
+        "description": "TypeScript 运行与检查 · run",
+        "options": [
+          "--allow-net",
+          "--allow-read",
+          "--watch"
+        ]
+      },
+      {
+        "name": "test",
+        "description": "TypeScript 运行与检查 · test",
+        "options": []
+      },
+      {
+        "name": "fmt",
+        "description": "TypeScript 运行与检查 · fmt",
+        "options": []
+      },
+      {
+        "name": "lint",
+        "description": "TypeScript 运行与检查 · lint",
+        "options": []
+      },
+      {
+        "name": "check",
+        "description": "TypeScript 运行与检查 · check",
+        "options": []
+      },
+      {
+        "name": "compile",
+        "description": "TypeScript 运行与检查 · compile",
+        "options": []
+      }
+    ]
+  }
+}

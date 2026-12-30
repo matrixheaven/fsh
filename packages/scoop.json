@@ -1,0 +1,93 @@
+{
+  "manifest": {
+    "id": "scoop",
+    "command": "scoop",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "Windows 软件包",
+    "example": "scoop install --global",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "windows",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "scoop",
+    "files": "paths",
+    "options": [
+      "--help",
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "scoop --hel",
+        "candidates": [
+          "--help"
+        ]
+      },
+      {
+        "line": "scoop --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "scoop -- --help",
+        "candidates": []
+      },
+      {
+        "line": "scoop install --globa",
+        "candidates": [
+          "--global"
+        ]
+      },
+      {
+        "line": "scoop uninstall --global",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "install",
+        "description": "Windows 软件包 · install",
+        "options": [
+          "--global",
+          "--no-cache",
+          "--skip"
+        ]
+      },
+      {
+        "name": "uninstall",
+        "description": "Windows 软件包 · uninstall",
+        "options": []
+      },
+      {
+        "name": "update",
+        "description": "Windows 软件包 · update",
+        "options": []
+      },
+      {
+        "name": "list",
+        "description": "Windows 软件包 · list",
+        "options": []
+      },
+      {
+        "name": "search",
+        "description": "Windows 软件包 · search",
+        "options": []
+      },
+      {
+        "name": "bucket",
+        "description": "Windows 软件包 · bucket",
+        "options": []
+      },
+      {
+        "name": "info",
+        "description": "Windows 软件包 · info",
+        "options": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "bat",
+    "command": "bat",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "common CLI syntax (unversioned)",
+    "description": "语法高亮查看文件",
+    "example": "bat --style",
+    "limits": "Static subset only; no project, host or remote queries",
+    "group": "tools",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "bat",
+    "files": "paths",
+    "options": [
+      "--style",
+      "--plain",
+      {
+        "name": "--language",
+        "takes": "text"
+      },
+      {
+        "name": "--paging",
+        "values": [
+          "auto",
+          "always",
+          "never"
+        ]
+      },
+      "--number",
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "bat --styl",
+        "candidates": [
+          "--style"
+        ]
+      },
+      {
+        "line": "bat --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "bat -- --style",
+        "candidates": []
+      }
+    ]
+  }
+}
