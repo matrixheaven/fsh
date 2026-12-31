@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "nm",
+    "command": "nm",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "符号表",
+    "example": "nm --defined-only",
+    "group": "cpp",
+    "format": 1,
+    "tool": "nm GNU Binutils 2.44 | nm --defined-only",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "nm",
+    "files": "never",
+    "options": [
+      "--defined-only",
+      "--undefined-only",
+      "--numeric-sort"
+    ],
+    "tests": [
+      {
+        "line": "nm --defined-onl",
+        "candidates": [
+          "--defined-only"
+        ]
+      },
+      {
+        "line": "nm --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "nm -- --defined-only",
+        "candidates": []
+      }
+    ]
+  }
+}

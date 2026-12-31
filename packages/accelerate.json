@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "accelerate",
+    "command": "accelerate",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "分布式训练",
+    "example": "accelerate launch",
+    "group": "ai",
+    "format": 1,
+    "tool": "accelerate 1.16.0 | accelerate launch",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "accelerate",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "launch"
+      },
+      {
+        "name": "config"
+      },
+      {
+        "name": "env"
+      }
+    ],
+    "tests": [
+      {
+        "line": "accelerate launc",
+        "candidates": [
+          "launch"
+        ]
+      },
+      {
+        "line": "accelerate --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "accelerate -- launch",
+        "candidates": []
+      },
+      {
+        "line": "accelerate invalid launch",
+        "candidates": []
+      }
+    ]
+  }
+}

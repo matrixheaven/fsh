@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "screen",
+    "command": "screen",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "会话管理",
+    "example": "screen -ls",
+    "group": "terminal",
+    "format": 1,
+    "tool": "screen 4.9.0-4 | screen -ls",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "screen",
+    "files": "never",
+    "options": [
+      "-ls",
+      "-r",
+      {
+        "name": "-S",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "screen -l",
+        "candidates": [
+          "-ls"
+        ]
+      },
+      {
+        "line": "screen --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "screen -- -ls",
+        "candidates": []
+      },
+      {
+        "line": "screen -S --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

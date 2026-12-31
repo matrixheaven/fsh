@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "django-admin",
+    "command": "django-admin",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "Web管理",
+    "example": "django-admin migrate",
+    "group": "backend",
+    "format": 1,
+    "tool": "django-admin 6.1.4 | django-admin migrate",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "django-admin",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "migrate"
+      },
+      {
+        "name": "runserver"
+      },
+      {
+        "name": "startproject"
+      },
+      {
+        "name": "check"
+      }
+    ],
+    "tests": [
+      {
+        "line": "django-admin migrat",
+        "candidates": [
+          "migrate"
+        ]
+      },
+      {
+        "line": "django-admin --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "django-admin -- migrate",
+        "candidates": []
+      },
+      {
+        "line": "django-admin invalid migrate",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "swift",
+    "command": "swift",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "对象存储",
+    "example": "swift list",
+    "group": "cloud",
+    "format": 1,
+    "tool": "swift 4.11.0 | swift list",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "swift",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "list"
+      },
+      {
+        "name": "stat"
+      },
+      {
+        "name": "upload"
+      },
+      {
+        "name": "download"
+      }
+    ],
+    "tests": [
+      {
+        "line": "swift lis",
+        "candidates": [
+          "list"
+        ]
+      },
+      {
+        "line": "swift --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "swift -- list",
+        "candidates": []
+      },
+      {
+        "line": "swift invalid list",
+        "candidates": []
+      }
+    ]
+  }
+}

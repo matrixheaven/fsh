@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "pg_isready",
+    "command": "pg_isready",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "服务就绪检查",
+    "example": "pg_isready --host",
+    "group": "database",
+    "format": 1,
+    "tool": "pg_isready 15.18-0+deb12u1 | pg_isready --host",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "pg_isready",
+    "files": "never",
+    "options": [
+      {
+        "name": "--host",
+        "takes": "text"
+      },
+      {
+        "name": "--port",
+        "takes": "text"
+      },
+      {
+        "name": "--timeout",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "pg_isready --hos",
+        "candidates": [
+          "--host"
+        ]
+      },
+      {
+        "line": "pg_isready --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "pg_isready -- --host",
+        "candidates": []
+      },
+      {
+        "line": "pg_isready --host --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

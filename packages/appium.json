@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "appium",
+    "command": "appium",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "自动化测试",
+    "example": "appium driver",
+    "group": "mobile",
+    "format": 1,
+    "tool": "appium 4.2.0 | appium driver",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "appium",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "driver"
+      },
+      {
+        "name": "plugin"
+      },
+      {
+        "name": "server"
+      }
+    ],
+    "tests": [
+      {
+        "line": "appium drive",
+        "candidates": [
+          "driver"
+        ]
+      },
+      {
+        "line": "appium --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "appium -- driver",
+        "candidates": []
+      },
+      {
+        "line": "appium invalid driver",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "eslint",
+    "command": "eslint",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "代码检查",
+    "example": "eslint --fix",
+    "group": "frontend",
+    "format": 1,
+    "tool": "eslint 10.17.0 | eslint --fix",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "eslint",
+    "files": "never",
+    "options": [
+      "--fix",
+      {
+        "name": "--config",
+        "takes": "file"
+      },
+      "--quiet"
+    ],
+    "tests": [
+      {
+        "line": "eslint --fi",
+        "candidates": [
+          "--fix"
+        ]
+      },
+      {
+        "line": "eslint --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "eslint -- --fix",
+        "candidates": []
+      },
+      {
+        "line": "eslint --config --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

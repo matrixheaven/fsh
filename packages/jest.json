@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "jest",
+    "command": "jest",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "单元测试",
+    "example": "jest --watch",
+    "group": "web",
+    "format": 1,
+    "tool": "jest 30.5.2 | jest --watch",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "jest",
+    "files": "never",
+    "options": [
+      "--watch",
+      "--coverage",
+      "--runInBand"
+    ],
+    "tests": [
+      {
+        "line": "jest --watc",
+        "candidates": [
+          "--watch"
+        ]
+      },
+      {
+        "line": "jest --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "jest -- --watch",
+        "candidates": []
+      }
+    ]
+  }
+}

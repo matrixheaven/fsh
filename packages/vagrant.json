@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "vagrant",
+    "command": "vagrant",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "虚拟机",
+    "example": "vagrant up",
+    "group": "cloud",
+    "format": 1,
+    "tool": "vagrant 2.3.4+dfsg-1+deb12u1 | vagrant up",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "vagrant",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "up"
+      },
+      {
+        "name": "halt"
+      },
+      {
+        "name": "status"
+      },
+      {
+        "name": "destroy"
+      }
+    ],
+    "tests": [
+      {
+        "line": "vagrant up",
+        "candidates": [
+          "up"
+        ]
+      },
+      {
+        "line": "vagrant --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "vagrant -- up",
+        "candidates": []
+      },
+      {
+        "line": "vagrant invalid up",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "manifest": {
+    "id": "tasklist",
+    "command": "tasklist",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "任务列表",
+    "example": "tasklist /v",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "tasklist Windows Server 2025 | tasklist /v",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "tasklist",
+    "files": "never",
+    "tests": [
+      {
+        "line": "tasklist /v",
+        "candidates": [
+          "/v"
+        ]
+      },
+      {
+        "line": "tasklist --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "tasklist -- /v",
+        "candidates": []
+      },
+      {
+        "line": "tasklist /fo --invalid-fsh25",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/v",
+      "/svc",
+      "/fo"
+    ]
+  }
+}

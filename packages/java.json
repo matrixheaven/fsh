@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "java",
+    "command": "java",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "Java运行时",
+    "example": "java -jar",
+    "group": "backend",
+    "format": 1,
+    "tool": "java 17.0.19+10-1~deb12u2 | java -jar",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "java",
+    "files": "never",
+    "options": [
+      {
+        "name": "-jar",
+        "takes": "file"
+      },
+      {
+        "name": "-classpath",
+        "takes": "text"
+      },
+      "-version"
+    ],
+    "tests": [
+      {
+        "line": "java -ja",
+        "candidates": [
+          "-jar"
+        ]
+      },
+      {
+        "line": "java --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "java -- -jar",
+        "candidates": []
+      },
+      {
+        "line": "java -jar --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

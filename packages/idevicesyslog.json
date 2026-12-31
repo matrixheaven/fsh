@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "idevicesyslog",
+    "command": "idevicesyslog",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "设备日志",
+    "example": "idevicesyslog --udid",
+    "group": "mobile",
+    "format": 1,
+    "tool": "idevicesyslog 1.3.0-6+b3 | idevicesyslog --udid",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "idevicesyslog",
+    "files": "never",
+    "options": [
+      {
+        "name": "--udid",
+        "takes": "text"
+      },
+      "--debug",
+      "--network"
+    ],
+    "tests": [
+      {
+        "line": "idevicesyslog --udi",
+        "candidates": [
+          "--udid"
+        ]
+      },
+      {
+        "line": "idevicesyslog --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "idevicesyslog -- --udid",
+        "candidates": []
+      },
+      {
+        "line": "idevicesyslog --udid --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

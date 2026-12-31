@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "ionic",
+    "command": "ionic",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "移动应用",
+    "example": "ionic build",
+    "group": "mobile",
+    "format": 1,
+    "tool": "ionic 7.2.1 | ionic build",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ionic",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "build"
+      },
+      {
+        "name": "serve"
+      },
+      {
+        "name": "start"
+      }
+    ],
+    "tests": [
+      {
+        "line": "ionic buil",
+        "candidates": [
+          "build"
+        ]
+      },
+      {
+        "line": "ionic --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ionic -- build",
+        "candidates": []
+      },
+      {
+        "line": "ionic invalid build",
+        "candidates": []
+      }
+    ]
+  }
+}

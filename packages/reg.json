@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "reg",
+    "command": "reg",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "注册表",
+    "example": "reg query",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "reg Windows Server 2025 | reg query",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "reg",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "query"
+      },
+      {
+        "name": "add"
+      },
+      {
+        "name": "delete"
+      },
+      {
+        "name": "export"
+      }
+    ],
+    "tests": [
+      {
+        "line": "reg quer",
+        "candidates": [
+          "query"
+        ]
+      },
+      {
+        "line": "reg --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "reg -- query",
+        "candidates": []
+      },
+      {
+        "line": "reg invalid query",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "manifest": {
+    "id": "driverquery",
+    "command": "driverquery",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "驱动列表",
+    "example": "driverquery /fo",
+    "group": "windows",
+    "format": 1,
+    "tool": "driverquery Windows Server 2025 | driverquery /fo",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "driverquery",
+    "files": "never",
+    "tests": [
+      {
+        "line": "driverquery /f",
+        "candidates": [
+          "/fo"
+        ]
+      },
+      {
+        "line": "driverquery --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "driverquery -- /fo",
+        "candidates": []
+      },
+      {
+        "line": "driverquery /fo --invalid-fsh25",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/fo",
+      "/v",
+      "/nh"
+    ]
+  }
+}

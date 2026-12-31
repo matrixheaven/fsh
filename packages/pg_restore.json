@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "pg_restore",
+    "command": "pg_restore",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "PostgreSQL恢复",
+    "example": "pg_restore --clean",
+    "group": "database",
+    "format": 1,
+    "tool": "pg_restore 15.18-0+deb12u1 | pg_restore --clean",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "pg_restore",
+    "files": "never",
+    "options": [
+      "--clean",
+      "--list",
+      {
+        "name": "--dbname",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "pg_restore --clea",
+        "candidates": [
+          "--clean"
+        ]
+      },
+      {
+        "line": "pg_restore --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "pg_restore -- --clean",
+        "candidates": []
+      },
+      {
+        "line": "pg_restore --dbname --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

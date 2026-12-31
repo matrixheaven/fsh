@@ -2,15 +2,15 @@
   "manifest": {
     "id": "podman",
     "command": "podman",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "podman 4.3.1+ds1-8+deb12u1+b3 | podman run --rm",
     "description": "无守护进程容器管理",
     "example": "podman run --rm",
-    "limits": "Static subset only; no project, host or remote queries",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "containers",
     "format": 1
   },

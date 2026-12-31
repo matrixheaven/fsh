@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "jupyter",
+    "command": "jupyter",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "交互计算",
+    "example": "jupyter --paths",
+    "group": "ai",
+    "format": 1,
+    "tool": "jupyter 5.9.1 | jupyter --paths",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "jupyter",
+    "files": "never",
+    "options": [
+      "--paths",
+      "--config-dir",
+      "--data-dir"
+    ],
+    "tests": [
+      {
+        "line": "jupyter --path",
+        "candidates": [
+          "--paths"
+        ]
+      },
+      {
+        "line": "jupyter --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "jupyter -- --paths",
+        "candidates": []
+      }
+    ]
+  }
+}

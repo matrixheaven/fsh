@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "az",
+    "command": "az",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "Azure管理",
+    "example": "az --debug",
+    "group": "cloud",
+    "format": 1,
+    "tool": "az 2.94.1 | az --debug",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "az",
+    "files": "never",
+    "options": [
+      "--debug",
+      "--verbose",
+      {
+        "name": "--output",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "az --debu",
+        "candidates": [
+          "--debug"
+        ]
+      },
+      {
+        "line": "az --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "az -- --debug",
+        "candidates": []
+      },
+      {
+        "line": "az --output --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "ant",
+    "command": "ant",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "Java构建",
+    "example": "ant -buildfile",
+    "group": "build",
+    "format": 1,
+    "tool": "ant 1.10.13-1 | ant -buildfile",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ant",
+    "files": "never",
+    "options": [
+      {
+        "name": "-buildfile",
+        "takes": "file"
+      },
+      "-verbose",
+      "-projecthelp"
+    ],
+    "tests": [
+      {
+        "line": "ant -buildfil",
+        "candidates": [
+          "-buildfile"
+        ]
+      },
+      {
+        "line": "ant --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ant -- -buildfile",
+        "candidates": []
+      },
+      {
+        "line": "ant -buildfile --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

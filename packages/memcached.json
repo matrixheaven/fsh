@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "memcached",
+    "command": "memcached",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "缓存服务",
+    "example": "memcached -p",
+    "group": "database",
+    "format": 1,
+    "tool": "memcached 1.6.18-1 | memcached -p",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "memcached",
+    "files": "never",
+    "options": [
+      {
+        "name": "-p",
+        "takes": "text"
+      },
+      {
+        "name": "-m",
+        "takes": "text"
+      },
+      "-v"
+    ],
+    "tests": [
+      {
+        "line": "memcached -p",
+        "candidates": [
+          "-p"
+        ]
+      },
+      {
+        "line": "memcached --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "memcached -- -p",
+        "candidates": []
+      },
+      {
+        "line": "memcached -p --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

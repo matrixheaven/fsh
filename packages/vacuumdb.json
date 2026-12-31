@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "vacuumdb",
+    "command": "vacuumdb",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "数据库维护",
+    "example": "vacuumdb --analyze",
+    "group": "database",
+    "format": 1,
+    "tool": "vacuumdb 15.18-0+deb12u1 | vacuumdb --analyze",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "vacuumdb",
+    "files": "never",
+    "options": [
+      "--analyze",
+      "--full",
+      "--all"
+    ],
+    "tests": [
+      {
+        "line": "vacuumdb --analyz",
+        "candidates": [
+          "--analyze"
+        ]
+      },
+      {
+        "line": "vacuumdb --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "vacuumdb -- --analyze",
+        "candidates": []
+      }
+    ]
+  }
+}

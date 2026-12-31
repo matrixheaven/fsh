@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "pg_dump",
+    "command": "pg_dump",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "PostgreSQL导出",
+    "example": "pg_dump --schema-only",
+    "group": "database",
+    "format": 1,
+    "tool": "pg_dump 15.18-0+deb12u1 | pg_dump --schema-only",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "pg_dump",
+    "files": "never",
+    "options": [
+      "--schema-only",
+      "--data-only",
+      {
+        "name": "--format",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "pg_dump --schema-onl",
+        "candidates": [
+          "--schema-only"
+        ]
+      },
+      {
+        "line": "pg_dump --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "pg_dump -- --schema-only",
+        "candidates": []
+      },
+      {
+        "line": "pg_dump --format --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

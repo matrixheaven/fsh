@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "groovy",
+    "command": "groovy",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "脚本运行时",
+    "example": "groovy --encoding",
+    "group": "backend",
+    "format": 1,
+    "tool": "groovy 2.4.21-8 | groovy --encoding",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "groovy",
+    "files": "never",
+    "options": [
+      {
+        "name": "--encoding",
+        "takes": "text"
+      },
+      "--version",
+      "--debug"
+    ],
+    "tests": [
+      {
+        "line": "groovy --encodin",
+        "candidates": [
+          "--encoding"
+        ]
+      },
+      {
+        "line": "groovy --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "groovy -- --encoding",
+        "candidates": []
+      },
+      {
+        "line": "groovy --encoding --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

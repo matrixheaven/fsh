@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "s3cmd",
+    "command": "s3cmd",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "对象存储",
+    "example": "s3cmd --recursive",
+    "group": "cloud",
+    "format": 1,
+    "tool": "s3cmd 2.3.0-1 | s3cmd --recursive",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "s3cmd",
+    "files": "never",
+    "options": [
+      "--recursive",
+      "--dry-run",
+      "--verbose"
+    ],
+    "tests": [
+      {
+        "line": "s3cmd --recursiv",
+        "candidates": [
+          "--recursive"
+        ]
+      },
+      {
+        "line": "s3cmd --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "s3cmd -- --recursive",
+        "candidates": []
+      }
+    ]
+  }
+}

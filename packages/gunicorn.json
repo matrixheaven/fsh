@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "gunicorn",
+    "command": "gunicorn",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "WSGI服务",
+    "example": "gunicorn --bind",
+    "group": "backend",
+    "format": 1,
+    "tool": "gunicorn 20.1.0-6+deb12u1 | gunicorn --bind",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "gunicorn",
+    "files": "never",
+    "options": [
+      {
+        "name": "--bind",
+        "takes": "text"
+      },
+      {
+        "name": "--workers",
+        "takes": "text"
+      },
+      {
+        "name": "--config",
+        "takes": "file"
+      }
+    ],
+    "tests": [
+      {
+        "line": "gunicorn --bin",
+        "candidates": [
+          "--bind"
+        ]
+      },
+      {
+        "line": "gunicorn --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "gunicorn -- --bind",
+        "candidates": []
+      },
+      {
+        "line": "gunicorn --bind --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

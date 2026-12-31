@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "expo",
+    "command": "expo",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "移动开发",
+    "example": "expo start",
+    "group": "mobile",
+    "format": 1,
+    "tool": "expo 58.1.27 | expo start",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "expo",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "start"
+      },
+      {
+        "name": "export"
+      },
+      {
+        "name": "prebuild"
+      }
+    ],
+    "tests": [
+      {
+        "line": "expo star",
+        "candidates": [
+          "start"
+        ]
+      },
+      {
+        "line": "expo --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "expo -- start",
+        "candidates": []
+      },
+      {
+        "line": "expo invalid start",
+        "candidates": []
+      }
+    ]
+  }
+}

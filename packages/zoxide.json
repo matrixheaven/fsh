@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "zoxide",
+    "command": "zoxide",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "目录跳转",
+    "example": "zoxide add",
+    "group": "terminal",
+    "format": 1,
+    "tool": "zoxide 0.11.0 | zoxide add",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "zoxide",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "add"
+      },
+      {
+        "name": "query"
+      },
+      {
+        "name": "remove"
+      },
+      {
+        "name": "init"
+      }
+    ],
+    "tests": [
+      {
+        "line": "zoxide ad",
+        "candidates": [
+          "add"
+        ]
+      },
+      {
+        "line": "zoxide --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "zoxide -- add",
+        "candidates": []
+      },
+      {
+        "line": "zoxide invalid add",
+        "candidates": []
+      }
+    ]
+  }
+}

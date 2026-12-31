@@ -2,15 +2,15 @@
   "manifest": {
     "id": "pytest",
     "command": "pytest",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "pytest 8.3.4 | pytest --collect-only",
     "description": "Python 测试",
     "example": "pytest --collect-only",
-    "limits": "Static subset only; no project, host or remote queries",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "python",
     "format": 1
   },

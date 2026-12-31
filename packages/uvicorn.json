@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "uvicorn",
+    "command": "uvicorn",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "ASGI服务",
+    "example": "uvicorn --host",
+    "group": "backend",
+    "format": 1,
+    "tool": "uvicorn 0.58.0 | uvicorn --host",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "uvicorn",
+    "files": "never",
+    "options": [
+      {
+        "name": "--host",
+        "takes": "text"
+      },
+      {
+        "name": "--port",
+        "takes": "text"
+      },
+      "--reload"
+    ],
+    "tests": [
+      {
+        "line": "uvicorn --hos",
+        "candidates": [
+          "--host"
+        ]
+      },
+      {
+        "line": "uvicorn --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "uvicorn -- --host",
+        "candidates": []
+      },
+      {
+        "line": "uvicorn --host --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

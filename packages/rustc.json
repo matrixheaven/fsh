@@ -2,15 +2,15 @@
   "manifest": {
     "id": "rustc",
     "command": "rustc",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "rustc 1.85.0 | rustc --edition",
     "description": "Rust 编译",
     "example": "rustc --edition",
-    "limits": "Static subset only; no project, host or remote queries",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "build",
     "format": 1
   },
@@ -27,8 +27,14 @@
           "2024"
         ]
       },
-      "--crate-type",
-      "--emit",
+      {
+        "name": "--crate-type",
+        "takes": "text"
+      },
+      {
+        "name": "--emit",
+        "takes": "text"
+      },
       {
         "name": "--target",
         "takes": "text"

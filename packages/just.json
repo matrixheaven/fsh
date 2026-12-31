@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "just",
+    "command": "just",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "任务执行",
+    "example": "just --list",
+    "group": "build",
+    "format": 1,
+    "tool": "just 1.60.0 | just --list",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "just",
+    "files": "never",
+    "options": [
+      "--list",
+      {
+        "name": "--show",
+        "takes": "text"
+      },
+      "--dry-run"
+    ],
+    "tests": [
+      {
+        "line": "just --lis",
+        "candidates": [
+          "--list"
+        ]
+      },
+      {
+        "line": "just --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "just -- --list",
+        "candidates": []
+      },
+      {
+        "line": "just --show --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

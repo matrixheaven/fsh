@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "id": "cargo-audit",
+    "command": "cargo-audit",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "依赖审计",
+    "example": "cargo-audit audit --json",
+    "group": "rust",
+    "format": 1,
+    "tool": "cargo-audit 0.23.0 | cargo-audit audit --json",
+    "limits": "直接调用二进制的参数。不会扩充 cargo 内置子命令。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cargo-audit",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "audit",
+        "options": [
+          "--json",
+          {
+            "name": "--ignore",
+            "takes": "text"
+          }
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "line": "cargo-audit audit --jso",
+        "candidates": [
+          "--json"
+        ]
+      },
+      {
+        "line": "cargo-audit audit --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cargo-audit audit -- --json",
+        "candidates": []
+      },
+      {
+        "line": "cargo-audit --json",
+        "candidates": []
+      },
+      {
+        "line": "cargo-audit audit --ignore --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

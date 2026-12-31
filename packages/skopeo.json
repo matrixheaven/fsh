@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "skopeo",
+    "command": "skopeo",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "镜像传输",
+    "example": "skopeo copy",
+    "group": "containers",
+    "format": 1,
+    "tool": "skopeo 1.9.3+ds1-1+b10 | skopeo copy",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "skopeo",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "copy"
+      },
+      {
+        "name": "inspect"
+      },
+      {
+        "name": "sync"
+      }
+    ],
+    "tests": [
+      {
+        "line": "skopeo cop",
+        "candidates": [
+          "copy"
+        ]
+      },
+      {
+        "line": "skopeo --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "skopeo -- copy",
+        "candidates": []
+      },
+      {
+        "line": "skopeo invalid copy",
+        "candidates": []
+      }
+    ]
+  }
+}

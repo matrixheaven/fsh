@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "pipenv",
+    "command": "pipenv",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "虚拟环境",
+    "example": "pipenv install",
+    "group": "python",
+    "format": 1,
+    "tool": "pipenv 2022.12.19+ds-1 | pipenv install",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "pipenv",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "install"
+      },
+      {
+        "name": "uninstall"
+      },
+      {
+        "name": "shell"
+      },
+      {
+        "name": "run"
+      }
+    ],
+    "tests": [
+      {
+        "line": "pipenv instal",
+        "candidates": [
+          "install"
+        ]
+      },
+      {
+        "line": "pipenv --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "pipenv -- install",
+        "candidates": []
+      },
+      {
+        "line": "pipenv invalid install",
+        "candidates": []
+      }
+    ]
+  }
+}

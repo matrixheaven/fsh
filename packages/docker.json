@@ -2,15 +2,15 @@
   "manifest": {
     "id": "docker",
     "command": "docker",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "docker 20.10.24+dfsg1-1+deb12u1+b6 | docker build -t",
     "description": "容器与镜像管理",
     "example": "docker build -t",
-    "limits": "Static subset only; no project, host or remote queries",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "containers",
     "format": 1
   },

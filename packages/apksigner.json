@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "apksigner",
+    "command": "apksigner",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "应用签名",
+    "example": "apksigner sign",
+    "group": "mobile",
+    "format": 1,
+    "tool": "apksigner 31.0.2-1 | apksigner sign",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "apksigner",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "sign"
+      },
+      {
+        "name": "verify"
+      }
+    ],
+    "tests": [
+      {
+        "line": "apksigner sig",
+        "candidates": [
+          "sign"
+        ]
+      },
+      {
+        "line": "apksigner --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "apksigner -- sign",
+        "candidates": []
+      },
+      {
+        "line": "apksigner invalid sign",
+        "candidates": []
+      }
+    ]
+  }
+}

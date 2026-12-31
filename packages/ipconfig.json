@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "id": "ipconfig",
+    "command": "ipconfig",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "网络配置",
+    "example": "ipconfig /all",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "ipconfig Windows Server 2025 | ipconfig /all",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ipconfig",
+    "files": "never",
+    "tests": [
+      {
+        "line": "ipconfig /al",
+        "candidates": [
+          "/all"
+        ]
+      },
+      {
+        "line": "ipconfig --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ipconfig -- /all",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/all",
+      "/release",
+      "/renew",
+      "/flushdns"
+    ]
+  }
+}

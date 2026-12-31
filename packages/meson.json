@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "meson",
+    "command": "meson",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "工程构建",
+    "example": "meson setup",
+    "group": "build",
+    "format": 1,
+    "tool": "meson 1.0.1-5 | meson setup",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "meson",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "setup"
+      },
+      {
+        "name": "introspect"
+      },
+      {
+        "name": "test"
+      }
+    ],
+    "tests": [
+      {
+        "line": "meson setu",
+        "candidates": [
+          "setup"
+        ]
+      },
+      {
+        "line": "meson --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "meson -- setup",
+        "candidates": []
+      },
+      {
+        "line": "meson invalid setup",
+        "candidates": []
+      }
+    ]
+  }
+}

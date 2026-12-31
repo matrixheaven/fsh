@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "transformers",
+    "command": "transformers",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "模型工具",
+    "example": "transformers chat",
+    "group": "ai",
+    "format": 1,
+    "tool": "transformers 5.27.1 | transformers chat",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "transformers",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "chat"
+      },
+      {
+        "name": "serve"
+      },
+      {
+        "name": "version"
+      }
+    ],
+    "tests": [
+      {
+        "line": "transformers cha",
+        "candidates": [
+          "chat"
+        ]
+      },
+      {
+        "line": "transformers --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "transformers -- chat",
+        "candidates": []
+      },
+      {
+        "line": "transformers invalid chat",
+        "candidates": []
+      }
+    ]
+  }
+}

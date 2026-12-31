@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "codex",
+    "command": "codex",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "编程助手",
+    "example": "codex exec",
+    "group": "ai",
+    "format": 1,
+    "tool": "codex rust-v0.180.0 | codex exec",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "codex",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "exec"
+      },
+      {
+        "name": "login"
+      },
+      {
+        "name": "resume"
+      },
+      {
+        "name": "review"
+      }
+    ],
+    "tests": [
+      {
+        "line": "codex exe",
+        "candidates": [
+          "exec"
+        ]
+      },
+      {
+        "line": "codex --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "codex -- exec",
+        "candidates": []
+      },
+      {
+        "line": "codex invalid exec",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "manifest": {
+    "id": "cargo-deny",
+    "command": "cargo-deny",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "依赖约束",
+    "example": "cargo-deny deny check",
+    "group": "rust",
+    "format": 1,
+    "tool": "cargo-deny 0.22.3 | cargo-deny deny check",
+    "limits": "直接调用二进制的参数。不会扩充 cargo 内置子命令。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cargo-deny",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "deny",
+        "subcommands": [
+          {
+            "name": "check"
+          },
+          {
+            "name": "fetch"
+          }
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "line": "cargo-deny deny chec",
+        "candidates": [
+          "check"
+        ]
+      },
+      {
+        "line": "cargo-deny deny --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cargo-deny deny -- check",
+        "candidates": []
+      },
+      {
+        "line": "cargo-deny deny invalid check",
+        "candidates": []
+      },
+      {
+        "line": "cargo-deny check",
+        "candidates": []
+      }
+    ]
+  }
+}

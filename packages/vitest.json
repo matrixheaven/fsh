@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "vitest",
+    "command": "vitest",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "单元测试",
+    "example": "vitest run",
+    "group": "frontend",
+    "format": 1,
+    "tool": "vitest 5.1.2 | vitest run",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "vitest",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "run"
+      },
+      {
+        "name": "watch"
+      },
+      {
+        "name": "bench"
+      }
+    ],
+    "tests": [
+      {
+        "line": "vitest ru",
+        "candidates": [
+          "run"
+        ]
+      },
+      {
+        "line": "vitest --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "vitest -- run",
+        "candidates": []
+      },
+      {
+        "line": "vitest invalid run",
+        "candidates": []
+      }
+    ]
+  }
+}

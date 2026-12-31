@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "nerdctl",
+    "command": "nerdctl",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "容器管理",
+    "example": "nerdctl run",
+    "group": "containers",
+    "format": 1,
+    "tool": "nerdctl v2.0.0 | nerdctl run",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "nerdctl",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "run"
+      },
+      {
+        "name": "ps"
+      },
+      {
+        "name": "images"
+      },
+      {
+        "name": "build"
+      }
+    ],
+    "tests": [
+      {
+        "line": "nerdctl ru",
+        "candidates": [
+          "run"
+        ]
+      },
+      {
+        "line": "nerdctl --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "nerdctl -- run",
+        "candidates": []
+      },
+      {
+        "line": "nerdctl invalid run",
+        "candidates": []
+      }
+    ]
+  }
+}

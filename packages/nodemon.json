@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "nodemon",
+    "command": "nodemon",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "服务重载",
+    "example": "nodemon --watch",
+    "group": "backend",
+    "format": 1,
+    "tool": "nodemon 3.1.15 | nodemon --watch",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "nodemon",
+    "files": "never",
+    "options": [
+      {
+        "name": "--watch",
+        "takes": "directory"
+      },
+      {
+        "name": "--exec",
+        "takes": "text"
+      },
+      {
+        "name": "--delay",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "nodemon --watc",
+        "candidates": [
+          "--watch"
+        ]
+      },
+      {
+        "line": "nodemon --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "nodemon -- --watch",
+        "candidates": []
+      },
+      {
+        "line": "nodemon --watch --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

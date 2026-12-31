@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "mlflow",
+    "command": "mlflow",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "实验追踪",
+    "example": "mlflow server",
+    "group": "ai",
+    "format": 1,
+    "tool": "mlflow 3.19.0 | mlflow server",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "mlflow",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "server"
+      },
+      {
+        "name": "ui"
+      },
+      {
+        "name": "models"
+      },
+      {
+        "name": "runs"
+      }
+    ],
+    "tests": [
+      {
+        "line": "mlflow serve",
+        "candidates": [
+          "server"
+        ]
+      },
+      {
+        "line": "mlflow --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "mlflow -- server",
+        "candidates": []
+      },
+      {
+        "line": "mlflow invalid server",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "runc",
+    "command": "runc",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "容器运行时",
+    "example": "runc run",
+    "group": "containers",
+    "format": 1,
+    "tool": "runc v1.2.0 | runc run",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "runc",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "run"
+      },
+      {
+        "name": "list"
+      },
+      {
+        "name": "state"
+      },
+      {
+        "name": "kill"
+      }
+    ],
+    "tests": [
+      {
+        "line": "runc ru",
+        "candidates": [
+          "run"
+        ]
+      },
+      {
+        "line": "runc --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "runc -- run",
+        "candidates": []
+      },
+      {
+        "line": "runc invalid run",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "gemini",
+    "command": "gemini",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "编程助手",
+    "example": "gemini --model",
+    "group": "ai",
+    "format": 1,
+    "tool": "gemini 0.74.1 | gemini --model",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "gemini",
+    "files": "never",
+    "options": [
+      {
+        "name": "--model",
+        "takes": "text"
+      },
+      {
+        "name": "--prompt",
+        "takes": "text"
+      },
+      "--debug"
+    ],
+    "tests": [
+      {
+        "line": "gemini --mode",
+        "candidates": [
+          "--model"
+        ]
+      },
+      {
+        "line": "gemini --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "gemini -- --model",
+        "candidates": []
+      },
+      {
+        "line": "gemini --model --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

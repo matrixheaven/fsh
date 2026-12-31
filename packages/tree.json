@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "tree",
+    "command": "tree",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "目录树",
+    "example": "tree -a",
+    "group": "terminal",
+    "format": 1,
+    "tool": "tree 2.1.0-1 | tree -a",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "tree",
+    "files": "never",
+    "options": [
+      "-a",
+      "-d",
+      {
+        "name": "-L",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "tree -a",
+        "candidates": [
+          "-a"
+        ]
+      },
+      {
+        "line": "tree --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "tree -- -a",
+        "candidates": []
+      },
+      {
+        "line": "tree -L --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

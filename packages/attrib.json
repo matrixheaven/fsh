@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "attrib",
+    "command": "attrib",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "文件属性",
+    "example": "attrib /s",
+    "group": "windows",
+    "format": 1,
+    "tool": "attrib Windows Server 2025 | attrib /s",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "attrib",
+    "files": "never",
+    "tests": [
+      {
+        "line": "attrib /s",
+        "candidates": [
+          "/s"
+        ]
+      },
+      {
+        "line": "attrib --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "attrib -- /s",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/s",
+      "/d",
+      "/l"
+    ]
+  }
+}

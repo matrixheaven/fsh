@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "tmux",
+    "command": "tmux",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "会话管理",
+    "example": "tmux new-session",
+    "group": "terminal",
+    "format": 1,
+    "tool": "tmux 3.3a-3 | tmux new-session",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "tmux",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "new-session"
+      },
+      {
+        "name": "list-sessions"
+      },
+      {
+        "name": "attach-session"
+      }
+    ],
+    "tests": [
+      {
+        "line": "tmux new-sessio",
+        "candidates": [
+          "new-session"
+        ]
+      },
+      {
+        "line": "tmux --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "tmux -- new-session",
+        "candidates": []
+      },
+      {
+        "line": "tmux invalid new-session",
+        "candidates": []
+      }
+    ]
+  }
+}

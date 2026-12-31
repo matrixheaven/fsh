@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "llm",
+    "command": "llm",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "模型调用",
+    "example": "llm models",
+    "group": "ai",
+    "format": 1,
+    "tool": "llm 0.38 | llm models",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "llm",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "models"
+      },
+      {
+        "name": "plugins"
+      },
+      {
+        "name": "keys"
+      },
+      {
+        "name": "prompt"
+      }
+    ],
+    "tests": [
+      {
+        "line": "llm model",
+        "candidates": [
+          "models"
+        ]
+      },
+      {
+        "line": "llm --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "llm -- models",
+        "candidates": []
+      },
+      {
+        "line": "llm invalid models",
+        "candidates": []
+      }
+    ]
+  }
+}

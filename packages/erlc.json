@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "erlc",
+    "command": "erlc",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "Erlang编译",
+    "example": "erlc -o",
+    "group": "backend",
+    "format": 1,
+    "tool": "erlc 1:25.2.3+dfsg-1+deb12u4 | erlc -o",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "erlc",
+    "files": "never",
+    "options": [
+      {
+        "name": "-o",
+        "takes": "directory"
+      },
+      {
+        "name": "-I",
+        "takes": "directory"
+      },
+      "-v"
+    ],
+    "tests": [
+      {
+        "line": "erlc -o",
+        "candidates": [
+          "-o"
+        ]
+      },
+      {
+        "line": "erlc --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "erlc -- -o",
+        "candidates": []
+      },
+      {
+        "line": "erlc -o --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

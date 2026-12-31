@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "webpack",
+    "command": "webpack",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "模块打包",
+    "example": "webpack --config",
+    "group": "frontend",
+    "format": 1,
+    "tool": "webpack 8.0.0 | webpack --config",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "webpack",
+    "files": "never",
+    "options": [
+      {
+        "name": "--config",
+        "takes": "file"
+      },
+      {
+        "name": "--mode",
+        "takes": "text"
+      },
+      "--watch"
+    ],
+    "tests": [
+      {
+        "line": "webpack --confi",
+        "candidates": [
+          "--config"
+        ]
+      },
+      {
+        "line": "webpack --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "webpack -- --config",
+        "candidates": []
+      },
+      {
+        "line": "webpack --config --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

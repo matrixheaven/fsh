@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "watch",
+    "command": "watch",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "定时显示",
+    "example": "watch --interval",
+    "group": "terminal",
+    "format": 1,
+    "tool": "watch 2:4.0.2-3 | watch --interval",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "watch",
+    "files": "never",
+    "options": [
+      {
+        "name": "--interval",
+        "takes": "text"
+      },
+      "--differences",
+      "--no-title"
+    ],
+    "tests": [
+      {
+        "line": "watch --interva",
+        "candidates": [
+          "--interval"
+        ]
+      },
+      {
+        "line": "watch --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "watch -- --interval",
+        "candidates": []
+      },
+      {
+        "line": "watch --interval --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

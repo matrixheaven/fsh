@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "ffprobe",
+    "command": "ffprobe",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "媒体分析",
+    "example": "ffprobe -show_streams",
+    "group": "media",
+    "format": 1,
+    "tool": "ffprobe 7:5.1.9-0+deb12u1 | ffprobe -show_streams",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ffprobe",
+    "files": "never",
+    "options": [
+      "-show_streams",
+      "-show_format",
+      "-show_packets"
+    ],
+    "tests": [
+      {
+        "line": "ffprobe -show_stream",
+        "candidates": [
+          "-show_streams"
+        ]
+      },
+      {
+        "line": "ffprobe --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ffprobe -- -show_streams",
+        "candidates": []
+      }
+    ]
+  }
+}

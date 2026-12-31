@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "cdk",
+    "command": "cdk",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "云基础设施",
+    "example": "cdk deploy",
+    "group": "cloud",
+    "format": 1,
+    "tool": "cdk 2.1153.0 | cdk deploy",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cdk",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "deploy"
+      },
+      {
+        "name": "diff"
+      },
+      {
+        "name": "synth"
+      },
+      {
+        "name": "destroy"
+      }
+    ],
+    "tests": [
+      {
+        "line": "cdk deplo",
+        "candidates": [
+          "deploy"
+        ]
+      },
+      {
+        "line": "cdk --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cdk -- deploy",
+        "candidates": []
+      },
+      {
+        "line": "cdk invalid deploy",
+        "candidates": []
+      }
+    ]
+  }
+}

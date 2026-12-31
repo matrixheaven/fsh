@@ -2,15 +2,15 @@
   "manifest": {
     "id": "tsc",
     "command": "tsc",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "tsc 7.1.2 | tsc --project",
     "description": "TypeScript 编译器",
     "example": "tsc --project",
-    "limits": "Static subset only; no project, host or remote queries",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "web",
     "format": 1
   },

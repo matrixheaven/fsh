@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "eza",
+    "command": "eza",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "文件列表",
+    "example": "eza --long",
+    "group": "terminal",
+    "format": 1,
+    "tool": "eza 0.23.5 | eza --long",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "eza",
+    "files": "never",
+    "options": [
+      "--long",
+      "--all",
+      "--tree"
+    ],
+    "tests": [
+      {
+        "line": "eza --lon",
+        "candidates": [
+          "--long"
+        ]
+      },
+      {
+        "line": "eza --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "eza -- --long",
+        "candidates": []
+      }
+    ]
+  }
+}

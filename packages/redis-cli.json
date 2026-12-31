@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "redis-cli",
+    "command": "redis-cli",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "Redis终端",
+    "example": "redis-cli --scan",
+    "group": "database",
+    "format": 1,
+    "tool": "redis-cli 7.2.5 | redis-cli --scan",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "redis-cli",
+    "files": "never",
+    "options": [
+      "--scan",
+      "--stat",
+      "--raw"
+    ],
+    "tests": [
+      {
+        "line": "redis-cli --sca",
+        "candidates": [
+          "--scan"
+        ]
+      },
+      {
+        "line": "redis-cli --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "redis-cli -- --scan",
+        "candidates": []
+      }
+    ]
+  }
+}

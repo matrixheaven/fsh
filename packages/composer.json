@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "composer",
+    "command": "composer",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "PHP依赖",
+    "example": "composer install",
+    "group": "backend",
+    "format": 1,
+    "tool": "composer 2.5.5-1+deb12u5 | composer install",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "composer",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "install"
+      },
+      {
+        "name": "update"
+      },
+      {
+        "name": "require"
+      },
+      {
+        "name": "dump-autoload"
+      }
+    ],
+    "tests": [
+      {
+        "line": "composer instal",
+        "candidates": [
+          "install"
+        ]
+      },
+      {
+        "line": "composer --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "composer -- install",
+        "candidates": []
+      },
+      {
+        "line": "composer invalid install",
+        "candidates": []
+      }
+    ]
+  }
+}

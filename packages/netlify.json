@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "netlify",
+    "command": "netlify",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "站点部署",
+    "example": "netlify deploy",
+    "group": "cloud",
+    "format": 1,
+    "tool": "netlify 27.33.0 | netlify deploy",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "netlify",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "deploy"
+      },
+      {
+        "name": "dev"
+      },
+      {
+        "name": "login"
+      },
+      {
+        "name": "sites"
+      }
+    ],
+    "tests": [
+      {
+        "line": "netlify deplo",
+        "candidates": [
+          "deploy"
+        ]
+      },
+      {
+        "line": "netlify --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "netlify -- deploy",
+        "candidates": []
+      },
+      {
+        "line": "netlify invalid deploy",
+        "candidates": []
+      }
+    ]
+  }
+}

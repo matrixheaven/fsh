@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "sox",
+    "command": "sox",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "音频转换",
+    "example": "sox --norm",
+    "group": "media",
+    "format": 1,
+    "tool": "sox 14.4.2+git20190427-3.5 | sox --norm",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "sox",
+    "files": "never",
+    "options": [
+      "--norm",
+      "--no-clobber",
+      "--show-progress"
+    ],
+    "tests": [
+      {
+        "line": "sox --nor",
+        "candidates": [
+          "--norm"
+        ]
+      },
+      {
+        "line": "sox --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "sox -- --norm",
+        "candidates": []
+      }
+    ]
+  }
+}

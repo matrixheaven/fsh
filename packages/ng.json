@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "ng",
+    "command": "ng",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "前端框架",
+    "example": "ng build",
+    "group": "web",
+    "format": 1,
+    "tool": "ng 22.3.2 | ng build",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ng",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "build"
+      },
+      {
+        "name": "serve"
+      },
+      {
+        "name": "test"
+      },
+      {
+        "name": "new"
+      }
+    ],
+    "tests": [
+      {
+        "line": "ng buil",
+        "candidates": [
+          "build"
+        ]
+      },
+      {
+        "line": "ng --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ng -- build",
+        "candidates": []
+      },
+      {
+        "line": "ng invalid build",
+        "candidates": []
+      }
+    ]
+  }
+}

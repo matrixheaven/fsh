@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "scala",
+    "command": "scala",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "Scala运行时",
+    "example": "scala -classpath",
+    "group": "backend",
+    "format": 1,
+    "tool": "scala 2.11.12-5 | scala -classpath",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "scala",
+    "files": "never",
+    "options": [
+      {
+        "name": "-classpath",
+        "takes": "text"
+      },
+      "-savecompiled",
+      "-nocompdaemon"
+    ],
+    "tests": [
+      {
+        "line": "scala -classpat",
+        "candidates": [
+          "-classpath"
+        ]
+      },
+      {
+        "line": "scala --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "scala -- -classpath",
+        "candidates": []
+      },
+      {
+        "line": "scala -classpath --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

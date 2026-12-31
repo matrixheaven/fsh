@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "alembic",
+    "command": "alembic",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "数据库迁移",
+    "example": "alembic upgrade",
+    "group": "database",
+    "format": 1,
+    "tool": "alembic 1.20.1 | alembic upgrade",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "alembic",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "upgrade"
+      },
+      {
+        "name": "downgrade"
+      },
+      {
+        "name": "revision"
+      },
+      {
+        "name": "current"
+      }
+    ],
+    "tests": [
+      {
+        "line": "alembic upgrad",
+        "candidates": [
+          "upgrade"
+        ]
+      },
+      {
+        "line": "alembic --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "alembic -- upgrade",
+        "candidates": []
+      },
+      {
+        "line": "alembic invalid upgrade",
+        "candidates": []
+      }
+    ]
+  }
+}

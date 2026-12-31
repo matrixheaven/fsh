@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "id": "robocopy",
+    "command": "robocopy",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "目录复制",
+    "example": "robocopy /mir",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "robocopy Windows Server 2025 | robocopy /mir",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "robocopy",
+    "files": "never",
+    "tests": [
+      {
+        "line": "robocopy /mi",
+        "candidates": [
+          "/mir"
+        ]
+      },
+      {
+        "line": "robocopy --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "robocopy -- /mir",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/mir",
+      "/mov",
+      "/purge",
+      "/copyall"
+    ]
+  }
+}

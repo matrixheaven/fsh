@@ -2,15 +2,15 @@
   "manifest": {
     "id": "kustomize",
     "command": "kustomize",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "kustomize v5.4.2 | kustomize build",
     "description": "组合 Kubernetes 配置",
-    "example": "kustomize build --enable-helm",
-    "limits": "Static subset only; no project, host or remote queries",
+    "example": "kustomize build",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "containers",
     "format": 1
   },
@@ -53,8 +53,14 @@
         "description": "组合 Kubernetes 配置 · build",
         "options": [
           "--enable-helm",
-          "--output",
-          "--load-restrictor"
+          {
+            "name": "--output",
+            "takes": "file"
+          },
+          {
+            "name": "--load-restrictor",
+            "takes": "text"
+          }
         ]
       },
       {

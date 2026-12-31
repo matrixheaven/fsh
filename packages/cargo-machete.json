@@ -1,0 +1,42 @@
+{
+  "manifest": {
+    "id": "cargo-machete",
+    "command": "cargo-machete",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "依赖清理",
+    "example": "cargo-machete --with-metadata",
+    "group": "rust",
+    "format": 1,
+    "tool": "cargo-machete 0.10.1 | cargo-machete --with-metadata",
+    "limits": "直接调用二进制的参数。不会扩充 cargo 内置子命令。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cargo-machete",
+    "files": "never",
+    "options": [
+      "--with-metadata",
+      "--ignore"
+    ],
+    "tests": [
+      {
+        "line": "cargo-machete --with-metadat",
+        "candidates": [
+          "--with-metadata"
+        ]
+      },
+      {
+        "line": "cargo-machete --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cargo-machete -- --with-metadata",
+        "candidates": []
+      }
+    ]
+  }
+}

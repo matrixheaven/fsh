@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "addr2line",
+    "command": "addr2line",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "地址定位",
+    "example": "addr2line --functions",
+    "group": "cpp",
+    "format": 1,
+    "tool": "addr2line GNU Binutils 2.44 | addr2line --functions",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "addr2line",
+    "files": "never",
+    "options": [
+      "--functions",
+      "--demangle",
+      "--inlines"
+    ],
+    "tests": [
+      {
+        "line": "addr2line --function",
+        "candidates": [
+          "--functions"
+        ]
+      },
+      {
+        "line": "addr2line --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "addr2line -- --functions",
+        "candidates": []
+      }
+    ]
+  }
+}

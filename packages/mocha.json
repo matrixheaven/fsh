@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "mocha",
+    "command": "mocha",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "测试执行",
+    "example": "mocha --reporter",
+    "group": "frontend",
+    "format": 1,
+    "tool": "mocha 12.0.3 | mocha --reporter",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "mocha",
+    "files": "never",
+    "options": [
+      {
+        "name": "--reporter",
+        "takes": "text"
+      },
+      {
+        "name": "--timeout",
+        "takes": "text"
+      },
+      "--bail"
+    ],
+    "tests": [
+      {
+        "line": "mocha --reporte",
+        "candidates": [
+          "--reporter"
+        ]
+      },
+      {
+        "line": "mocha --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "mocha -- --reporter",
+        "candidates": []
+      },
+      {
+        "line": "mocha --reporter --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

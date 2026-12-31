@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "ffplay",
+    "command": "ffplay",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "媒体播放",
+    "example": "ffplay -autoexit",
+    "group": "media",
+    "format": 1,
+    "tool": "ffplay 7:5.1.9-0+deb12u1 | ffplay -autoexit",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ffplay",
+    "files": "never",
+    "options": [
+      "-autoexit",
+      "-nodisp",
+      {
+        "name": "-volume",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "ffplay -autoexi",
+        "candidates": [
+          "-autoexit"
+        ]
+      },
+      {
+        "line": "ffplay --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ffplay -- -autoexit",
+        "candidates": []
+      },
+      {
+        "line": "ffplay -volume --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

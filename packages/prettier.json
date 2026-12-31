@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "prettier",
+    "command": "prettier",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "代码格式",
+    "example": "prettier --write",
+    "group": "frontend",
+    "format": 1,
+    "tool": "prettier 3.10.3 | prettier --write",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "prettier",
+    "files": "never",
+    "options": [
+      "--write",
+      "--check",
+      {
+        "name": "--config",
+        "takes": "file"
+      }
+    ],
+    "tests": [
+      {
+        "line": "prettier --writ",
+        "candidates": [
+          "--write"
+        ]
+      },
+      {
+        "line": "prettier --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "prettier -- --write",
+        "candidates": []
+      },
+      {
+        "line": "prettier --config --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

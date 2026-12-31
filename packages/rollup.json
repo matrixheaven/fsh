@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "rollup",
+    "command": "rollup",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "模块打包",
+    "example": "rollup --file",
+    "group": "frontend",
+    "format": 1,
+    "tool": "rollup 5.2.1 | rollup --file",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "rollup",
+    "files": "never",
+    "options": [
+      {
+        "name": "--file",
+        "takes": "file"
+      },
+      {
+        "name": "--format",
+        "takes": "text"
+      },
+      "--silent"
+    ],
+    "tests": [
+      {
+        "line": "rollup --fil",
+        "candidates": [
+          "--file"
+        ]
+      },
+      {
+        "line": "rollup --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "rollup -- --file",
+        "candidates": []
+      },
+      {
+        "line": "rollup --file --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

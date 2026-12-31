@@ -2,15 +2,15 @@
   "manifest": {
     "id": "helm",
     "command": "helm",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "helm v3.16.3 | helm install --dry-run",
     "description": "Kubernetes 应用发布",
     "example": "helm install --dry-run",
-    "limits": "Static subset only; no project, host or remote queries",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "containers",
     "format": 1
   },

@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "convert",
+    "command": "convert",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "图像转换",
+    "example": "convert -resize",
+    "group": "media",
+    "format": 1,
+    "tool": "convert 8:6.9.11.60+dfsg-1.6+deb12u11 | convert -resize",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。 ImageMagick 6，不含 magick 前缀。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "convert",
+    "files": "never",
+    "options": [
+      {
+        "name": "-resize",
+        "takes": "text"
+      },
+      {
+        "name": "-rotate",
+        "takes": "text"
+      },
+      {
+        "name": "-quality",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "convert -resiz",
+        "candidates": [
+          "-resize"
+        ]
+      },
+      {
+        "line": "convert --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "convert -- -resize",
+        "candidates": []
+      },
+      {
+        "line": "convert -resize --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

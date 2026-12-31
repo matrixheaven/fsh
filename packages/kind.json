@@ -2,15 +2,15 @@
   "manifest": {
     "id": "kind",
     "command": "kind",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "kind v0.24.0 | kind create cluster --name",
     "description": "本地 Kubernetes 集群",
     "example": "kind create cluster --name",
-    "limits": "Static subset only; no project, host or remote queries",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "containers",
     "format": 1
   },

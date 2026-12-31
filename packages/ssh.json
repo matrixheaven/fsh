@@ -2,15 +2,15 @@
   "manifest": {
     "id": "ssh",
     "command": "ssh",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "ssh 1:9.2p1-2+deb12u10 | ssh -p",
     "description": "远程登录",
     "example": "ssh -p",
-    "limits": "Static subset only; no project, host or remote queries",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "tools",
     "format": 1
   },
@@ -19,10 +19,22 @@
     "command": "ssh",
     "files": "paths",
     "options": [
-      "-p",
-      "-i",
-      "-J",
-      "-L",
+      {
+        "name": "-p",
+        "takes": "text"
+      },
+      {
+        "name": "-i",
+        "takes": "file"
+      },
+      {
+        "name": "-J",
+        "takes": "text"
+      },
+      {
+        "name": "-L",
+        "takes": "text"
+      },
       "-N",
       "-T",
       "-v",

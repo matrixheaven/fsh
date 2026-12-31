@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "mpv",
+    "command": "mpv",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "媒体播放",
+    "example": "mpv --fullscreen",
+    "group": "media",
+    "format": 1,
+    "tool": "mpv 0.35.1-4 | mpv --fullscreen",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "mpv",
+    "files": "never",
+    "options": [
+      "--fullscreen",
+      "--no-video",
+      "--pause"
+    ],
+    "tests": [
+      {
+        "line": "mpv --fullscree",
+        "candidates": [
+          "--fullscreen"
+        ]
+      },
+      {
+        "line": "mpv --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "mpv -- --fullscreen",
+        "candidates": []
+      }
+    ]
+  }
+}

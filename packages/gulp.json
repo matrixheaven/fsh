@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "gulp",
+    "command": "gulp",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "构建任务",
+    "example": "gulp --tasks",
+    "group": "frontend",
+    "format": 1,
+    "tool": "gulp 3.1.0 | gulp --tasks",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "gulp",
+    "files": "never",
+    "options": [
+      "--tasks",
+      {
+        "name": "--gulpfile",
+        "takes": "file"
+      },
+      {
+        "name": "--cwd",
+        "takes": "directory"
+      }
+    ],
+    "tests": [
+      {
+        "line": "gulp --task",
+        "candidates": [
+          "--tasks"
+        ]
+      },
+      {
+        "line": "gulp --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "gulp -- --tasks",
+        "candidates": []
+      },
+      {
+        "line": "gulp --gulpfile --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

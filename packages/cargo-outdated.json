@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "id": "cargo-outdated",
+    "command": "cargo-outdated",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "版本检查",
+    "example": "cargo-outdated outdated --workspace",
+    "group": "rust",
+    "format": 1,
+    "tool": "cargo-outdated 0.20.0 | cargo-outdated outdated --workspace",
+    "limits": "直接调用二进制的参数。不会扩充 cargo 内置子命令。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cargo-outdated",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "outdated",
+        "options": [
+          "--workspace",
+          {
+            "name": "--depth",
+            "takes": "text"
+          }
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "line": "cargo-outdated outdated --workspac",
+        "candidates": [
+          "--workspace"
+        ]
+      },
+      {
+        "line": "cargo-outdated outdated --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cargo-outdated outdated -- --workspace",
+        "candidates": []
+      },
+      {
+        "line": "cargo-outdated --workspace",
+        "candidates": []
+      },
+      {
+        "line": "cargo-outdated outdated --depth --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

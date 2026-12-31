@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "tensorboard",
+    "command": "tensorboard",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "训练可视化",
+    "example": "tensorboard --logdir",
+    "group": "ai",
+    "format": 1,
+    "tool": "tensorboard 2.22.0 | tensorboard --logdir",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "tensorboard",
+    "files": "never",
+    "options": [
+      {
+        "name": "--logdir",
+        "takes": "directory"
+      },
+      {
+        "name": "--port",
+        "takes": "text"
+      },
+      {
+        "name": "--host",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "tensorboard --logdi",
+        "candidates": [
+          "--logdir"
+        ]
+      },
+      {
+        "line": "tensorboard --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "tensorboard -- --logdir",
+        "candidates": []
+      },
+      {
+        "line": "tensorboard --logdir --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

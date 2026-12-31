@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "pm2",
+    "command": "pm2",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "进程管理",
+    "example": "pm2 start",
+    "group": "backend",
+    "format": 1,
+    "tool": "pm2 7.1.4 | pm2 start",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "pm2",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "start"
+      },
+      {
+        "name": "stop"
+      },
+      {
+        "name": "restart"
+      },
+      {
+        "name": "logs"
+      }
+    ],
+    "tests": [
+      {
+        "line": "pm2 star",
+        "candidates": [
+          "start"
+        ]
+      },
+      {
+        "line": "pm2 --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "pm2 -- start",
+        "candidates": []
+      },
+      {
+        "line": "pm2 invalid start",
+        "candidates": []
+      }
+    ]
+  }
+}

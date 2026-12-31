@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "hf",
+    "command": "hf",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "模型仓库",
+    "example": "hf download",
+    "group": "ai",
+    "format": 1,
+    "tool": "hf 2.9.0 | hf download",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "hf",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "download"
+      },
+      {
+        "name": "upload"
+      },
+      {
+        "name": "auth"
+      },
+      {
+        "name": "repo"
+      }
+    ],
+    "tests": [
+      {
+        "line": "hf downloa",
+        "candidates": [
+          "download"
+        ]
+      },
+      {
+        "line": "hf --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "hf -- download",
+        "candidates": []
+      },
+      {
+        "line": "hf invalid download",
+        "candidates": []
+      }
+    ]
+  }
+}

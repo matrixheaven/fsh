@@ -2,15 +2,15 @@
   "manifest": {
     "id": "rg",
     "command": "rg",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",
     "author": "matrixheaven",
-    "tool": "common CLI syntax (unversioned)",
+    "tool": "rg 13.0.0-4+b2 | rg --hidden",
     "description": "递归搜索文本",
     "example": "rg --hidden",
-    "limits": "Static subset only; no project, host or remote queries",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
     "group": "tools",
     "format": 1
   },

@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "nano",
+    "command": "nano",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "文本编辑",
+    "example": "nano --linenumbers",
+    "group": "terminal",
+    "format": 1,
+    "tool": "nano 7.2-1+deb12u1 | nano --linenumbers",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "nano",
+    "files": "never",
+    "options": [
+      "--linenumbers",
+      "--mouse",
+      "--backup"
+    ],
+    "tests": [
+      {
+        "line": "nano --linenumber",
+        "candidates": [
+          "--linenumbers"
+        ]
+      },
+      {
+        "line": "nano --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "nano -- --linenumbers",
+        "candidates": []
+      }
+    ]
+  }
+}

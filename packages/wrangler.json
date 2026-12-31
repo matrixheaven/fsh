@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "wrangler",
+    "command": "wrangler",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "边缘应用",
+    "example": "wrangler deploy",
+    "group": "cloud",
+    "format": 1,
+    "tool": "wrangler 4.177.0 | wrangler deploy",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "wrangler",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "deploy"
+      },
+      {
+        "name": "dev"
+      },
+      {
+        "name": "login"
+      },
+      {
+        "name": "whoami"
+      }
+    ],
+    "tests": [
+      {
+        "line": "wrangler deplo",
+        "candidates": [
+          "deploy"
+        ]
+      },
+      {
+        "line": "wrangler --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "wrangler -- deploy",
+        "candidates": []
+      },
+      {
+        "line": "wrangler invalid deploy",
+        "candidates": []
+      }
+    ]
+  }
+}

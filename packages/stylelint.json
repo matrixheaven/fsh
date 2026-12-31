@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "stylelint",
+    "command": "stylelint",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "样式检查",
+    "example": "stylelint --fix",
+    "group": "frontend",
+    "format": 1,
+    "tool": "stylelint 18.3.0 | stylelint --fix",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "stylelint",
+    "files": "never",
+    "options": [
+      "--fix",
+      {
+        "name": "--config",
+        "takes": "file"
+      },
+      {
+        "name": "--formatter",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "stylelint --fi",
+        "candidates": [
+          "--fix"
+        ]
+      },
+      {
+        "line": "stylelint --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "stylelint -- --fix",
+        "candidates": []
+      },
+      {
+        "line": "stylelint --config --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

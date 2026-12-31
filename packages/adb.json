@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "adb",
+    "command": "adb",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "Android调试",
+    "example": "adb devices",
+    "group": "mobile",
+    "format": 1,
+    "tool": "adb 1:29.0.6-28 | adb devices",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "adb",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "devices"
+      },
+      {
+        "name": "shell"
+      },
+      {
+        "name": "install"
+      },
+      {
+        "name": "push"
+      }
+    ],
+    "tests": [
+      {
+        "line": "adb device",
+        "candidates": [
+          "devices"
+        ]
+      },
+      {
+        "line": "adb --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "adb -- devices",
+        "candidates": []
+      },
+      {
+        "line": "adb invalid devices",
+        "candidates": []
+      }
+    ]
+  }
+}

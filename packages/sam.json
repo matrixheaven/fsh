@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "sam",
+    "command": "sam",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "无服务器应用",
+    "example": "sam build",
+    "group": "cloud",
+    "format": 1,
+    "tool": "sam 1.176.0 | sam build",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "sam",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "build"
+      },
+      {
+        "name": "deploy"
+      },
+      {
+        "name": "local"
+      },
+      {
+        "name": "init"
+      }
+    ],
+    "tests": [
+      {
+        "line": "sam buil",
+        "candidates": [
+          "build"
+        ]
+      },
+      {
+        "line": "sam --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "sam -- build",
+        "candidates": []
+      },
+      {
+        "line": "sam invalid build",
+        "candidates": []
+      }
+    ]
+  }
+}

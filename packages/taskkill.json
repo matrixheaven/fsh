@@ -1,0 +1,48 @@
+{
+  "manifest": {
+    "id": "taskkill",
+    "command": "taskkill",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "终止任务",
+    "example": "taskkill /pid",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "taskkill Windows Server 2025 | taskkill /pid",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "taskkill",
+    "files": "never",
+    "tests": [
+      {
+        "line": "taskkill /pi",
+        "candidates": [
+          "/pid"
+        ]
+      },
+      {
+        "line": "taskkill --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "taskkill -- /pid",
+        "candidates": []
+      },
+      {
+        "line": "taskkill /pid --invalid-fsh25",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/pid",
+      "/im",
+      "/f",
+      "/t"
+    ]
+  }
+}
