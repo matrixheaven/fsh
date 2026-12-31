@@ -1,6 +1,6 @@
 # fsh completion packages
 
-17 组共 200 个候选包，正式签名目录 catalog-1 仍为 40 个。见[核验清单](inventory.json)与[变更报告](REVIEW.md)。使用 [fsh 补全包 v1](https://github.com/matrixheaven/fl-bash/blob/02079c5eb521b75b151b2cdae5cd1a6e1a9b26cb/completions/PACKAGES.md) 的开发构建。安装无需执行目标工具。
+正式签名目录 [catalog-2](https://github.com/matrixheaven/fsh-completions/releases/tag/catalog-2) 提供 17 组共 200 个可选包，其中 16 个限 Windows。见[核验清单](inventory.json)与[变更报告](REVIEW.md)。使用 [fsh 补全包 v1](https://github.com/matrixheaven/fl-bash/blob/02079c5eb521b75b151b2cdae5cd1a6e1a9b26cb/completions/PACKAGES.md) 的开发构建。安装无需执行目标工具。
 
 ## 贡献一条命令
 
