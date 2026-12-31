@@ -2,7 +2,7 @@
   "manifest": {
     "id": "kubectl",
     "command": "kubectl",
-    "version": "1.0.1",
+    "version": "1.2.1",
     "min_fsh": "2.4.0",
     "platform": "all",
     "license": "MIT",

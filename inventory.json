@@ -1243,7 +1243,7 @@
     "reference": "kubectl v1.31.0 | kubectl get --watch",
     "status": "review",
     "tests": "packages/kubectl.json#rule.tests",
-    "version": "1.0.1"
+    "version": "1.2.1"
   },
   "kustomize": {
     "digest": "b8b0600b75358cc35630ebb9cf5689ec7fd50e3047b5e492feecd32bd913e37b",
