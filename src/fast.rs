@@ -1,7 +1,4 @@
-//! In-process fast paths for built-in applets: avoids Windows process-spawn latency (~15-20 ms
-//! per command) by executing applets directly on the current thread (pipeline stages already run
-//! on dedicated threads). `sleep`, `xargs`, `find -exec`, and `env CMD` spawn child processes
-//! so Job Object termination and external environment isolation work as expected.
+//! Dispatch inside the selected tool process. Fast paths share the normal command parsers.
 use crate::applets::{fs_ops, small, sys_ops, text};
 use crate::shell::Io;
 use std::path::Path;

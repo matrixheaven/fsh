@@ -802,7 +802,7 @@ fn local_tz_offset_at(unix_secs: i64) -> (i64, String) {
 #[cfg(not(windows))]
 fn local_tz_offset_at(unix_secs: i64) -> (i64, String) {
     unsafe {
-        if let Ok(t) = libc::time_t::try_from(unix_secs) {
+        if let Some(t) = libc::time_t::try_from(unix_secs).ok() {
             let mut tm: libc::tm = std::mem::zeroed();
             if !libc::localtime_r(&t, &mut tm).is_null() {
                 let off = tm.tm_gmtoff as i64;

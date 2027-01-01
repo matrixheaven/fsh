@@ -283,15 +283,13 @@ pub enum J {
     Obj(Rc<JObj>),
 }
 
-/// Decode a bounded data fixture without invoking the jq evaluator.
-pub(crate) fn parse_fixture(input: &str) -> Result<J, String> {
-    parse_data(input, MAX_PARSE_DEPTH - 16)
-}
-
+// Legacy strict parser regression only. Completion data lives in fsh.
+#[cfg(test)]
 pub(crate) fn parse_rule(input: &str) -> Result<J, String> {
     parse_data(input, MAX_PARSE_DEPTH - 32)
 }
 
+#[cfg(test)]
 fn parse_data(input: &str, depth: usize) -> Result<J, String> {
     let mut parser = Parser::new(input.as_bytes());
     parser.strict_data = true;

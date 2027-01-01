@@ -994,7 +994,7 @@ pub(crate) fn spawn_with_io_keep(
         use std::os::fd::AsRawFd;
         use std::os::unix::process::CommandExt;
         use std::process::Stdio;
-        let _ = keep_desc;
+        let _ = (kind, keep_desc);
         let mk = |f: &Option<Fd>| -> std::io::Result<Stdio> {
             match f {
                 Some(f) => Ok(Stdio::from(f.try_clone()?)),

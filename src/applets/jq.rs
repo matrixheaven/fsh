@@ -1,4 +1,4 @@
-//! A minimal `jq` (flash-sh's own, used only when no real jq is on PATH).
+//! jq implementation for the optional PATH image.
 //!
 //! Filters: `.`, `.a.b`, `."a"`, `.[N]`, `.["k"]`, `.[]`, postfix `?`, `|`, `,`, `( )`, literals
 //! (numbers, strings, true/false/null), `[ ... ]`, `{k: v, "k": v, k}`, `$name`, comparisons
@@ -80,7 +80,7 @@ mod tests {
 }
 
 mod data;
-pub(crate) use data::*;
+use data::*;
 mod parser;
 use parser::*;
 mod output;

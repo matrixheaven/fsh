@@ -1,7 +1,6 @@
 //! A self-written `awk` (r4): the POSIX language plus the gawk bits agents use
 //! (`length(arr)`, `tolower`, `-v`, regex FS/RS, `printf %c`, `ENVIRON`, `getline` forms,
-//! `print > file`, `| getline`, `system`, `close`). Runs in-process on the shell's thread
-//! (see fast.rs) or as an applet process. Strings are UTF-8 and counted in characters
+//! `print > file`, `| getline`, `system`, `close`). Runs inside the selected tool process. Strings are UTF-8 and counted in characters
 //! (like gawk in a UTF-8 locale).
 use crate::shell::Io;
 use regex::Regex;
