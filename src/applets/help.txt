@@ -1,0 +1,610 @@
+awk,gawk [选项] '程序' [文件...]
+按记录处理文本。默认用空白分列，$0 是整行，$1 是第一列，NF 是列数，NR 是行号。
+  --csv, -k      按 CSV 读取引号、双引号转义和跨行字段，忽略 FS 和 RS。
+  -F 分隔符       指定列分隔符，如 -F ','。不处理 CSV 引号转义。
+  -v 名=值        在 BEGIN 之前赋值，可重复。
+  -f 文件         从文件读取程序。-e 程序 直接添加代码。
+  --posix、--traditional  兼容模式。gawk 仍使用内置解释器，不包含全部 GNU 扩展。
+  --version       显示版本。未给文件时读取标准输入。
+示例
+  printf 'A,2\nB,3\n' | awk -F, '{sum += $2} END {print sum}'  # 输出 5
+  gawk -v min=10 '$2 > min {print $1}' scores.txt
+
+base64 [选项] [文件]
+将二进制数据编码为文本，或还原为原始字节。省略文件时从标准输入读取。
+  -d, --decode          解码。二进制结果建议重定向到文件。
+  -i, --ignore-garbage  解码时跳过无关字符。
+  -w, --wrap 列数       每行最多输出多少字符。0 表示不换行。
+示例
+  printf 'hello' | base64 -w 0
+  printf 'aGVsbG8=' | base64 -d  # 输出 hello
+
+basename [选项] 路径 [后缀]
+去掉目录部分，只输出最后一个名字。不会访问或改动文件。
+  -a, --multiple    把每个参数都当作路径，否则第二个参数是要去掉的后缀。
+  -s, --suffix 文本  去掉匹配的末尾文本，同时启用 -a。
+  -z, --zero        用 NUL 结束每条结果。
+示例
+  basename 'src/main.rs' .rs  # 输出 main
+  basename -s .txt a.txt b.txt
+
+cat [选项] [文件...]
+按顺序输出文件内容。没有文件或遇到 - 时读取标准输入。
+  -n, --number           给每行编号。-b, --number-nonblank 只给非空行编号。
+  -s, --squeeze-blank    连续空行只保留一行。
+  -E, --show-ends        行末显示 $。-T, --show-tabs 把制表符显示为 ^I。
+  -v, --show-nonprinting 显示不可打印字符。-e 等于 -vE，-t 等于 -vT。
+  -A, --show-all         等于 -vET，适合排查隐藏字符。
+示例
+  cat -n README.md
+  cat a.txt b.txt > joined.txt  # 输出文件不能与输入文件相同
+
+cmp [选项] 文件1 文件2 [跳过1 [跳过2]]
+逐字节比较两个文件，默认报告第一处差异。一个文件可以用 - 表示标准输入。
+  -s, --silent         仅返回状态。-l, --verbose 列出所有不同字节。
+  -b, --print-bytes    同时显示字节对应字符。
+  -i, --ignore-initial N[:M]  分别跳过开头 N、M 字节。
+  -n, --bytes N        最多比较 N 字节。
+  状态 0 相同，1 不同，2 出错。
+示例
+  cmp -s a.bin b.bin && echo 相同
+
+comm [选项] 已排序文件1 已排序文件2
+按行比较两个已排序的文件。三列依次是仅左侧、仅右侧、两侧共有。
+  -1  -2  -3           隐藏对应列，可组合。例如 -12 只留共有行。
+  --check-order        检查排序。--nocheck-order 跳过检查。
+  --output-delimiter=文本  指定列分隔符。--total 在末尾显示统计。
+  -z                    使用 NUL 分隔记录。
+示例
+  comm -12 <(sort a.txt) <(sort b.txt)
+
+cp [选项] 源... 目标
+复制文件或目录。多个源需要目标目录。默认可能覆盖同名文件。
+  --reflink=never  读写复制。auto 可回退到普通复制，always 不支持。
+  -r, -R, --recursive   递归复制目录。-a, --archive 递归并尽量保留属性和链接。
+  -i, --interactive     覆盖前询问。-n, --no-clobber 跳过已有文件。
+  -f, --force           无法打开目标时尝试移除重建。--remove-destination 先移除目标。
+  -u, --update          只复制缺失或较新的文件。-v, --verbose 显示复制过程。
+  -p                    保留模式和时间。--preserve=mode,timestamps,links 可指定属性。
+  -L / -P / -H          跟随链接 / 不跟随 / 只跟随命令行链接。-d 保留链接关系。
+  -b, --backup          备份旧目标。-S, --suffix 后缀 设置备份后缀。
+  -t, --target-directory 目录  显式指定目标目录。-T 把目标当作普通路径。
+  --parents             在目标目录中保留源路径层级。
+示例
+  cp -i 'my notes.txt' backup.txt
+  cp -rv src backup/  # backup 已存在时复制到 backup/src
+
+cut 选择方式 [选项] [文件...]
+从每行提取字节、字符或字段。编号从 1 开始，列表可写 1,3-5,8-。
+  -b, --bytes 列表       按字节截取。-c, --characters 列表 按字符截取。
+  -f, --fields 列表      按字段提取，默认以制表符分隔。
+  -d, --delimiter 字符    更改字段分隔符。-s 省略没有分隔符的行。
+  --complement           取未选部分。--output-delimiter=文本 设置输出分隔符。
+  -z, --zero-terminated  用 NUL 分隔记录。
+示例
+  printf 'a:b:c\n' | cut -d: -f1,3  # 输出 a:c
+
+cygpath,unixpath,winpath [-u|-w|-m] [-a] [-p] 路径...
+在 Unix 与 Windows 路径写法之间转换。路径含空格时要加引号。
+  -u, --unix      输出 /c/dir 风格。cygpath 和 unixpath 默认使用此模式。
+  -w, --windows   输出 C:\dir 风格。winpath 默认使用此模式。
+  -m, --mixed     输出 C:/dir 风格。-a, --absolute 转成绝对路径。
+  -p, --path      将输入作为路径列表处理。-l, --long-name 仅兼容识别。
+示例
+  cygpath -w "$PWD"
+  unixpath 'C:\Users\demo'
+  winpath -a 'my folder'
+
+date [选项] [+格式]
+显示时间。默认使用当前时间，格式以 + 开头。
+  -u, --utc         使用 UTC。-d, --date 字符串 解析指定时间，如 @0。
+  -r, --reference 文件  使用修改时间。-f, --file 文件 逐行读取日期。
+  -I, --iso-8601    ISO 日期。-R, --rfc-email 邮件格式。--rfc-3339=seconds 含时区。
+  %Y 年  %m 月  %d 日  %H 时  %M 分  %S 秒  %s Unix 秒  %z 时区偏移
+示例
+  date '+%Y-%m-%d %H:%M:%S'
+  date -u -d @0 '+%Y-%m-%d'  # 输出 1970-01-01
+
+diff [选项] 路径1 路径2
+逐行比较文件或比较两个目录。状态 0 相同，1 有差异，2 出错。
+  -u, --unified       统一格式。-U N 指定上下文行数。-L 名称 改文件标签。
+  -c, --context       上下文格式。-C N 指定行数。--normal 普通格式。-e 输出 ed 脚本。
+  -y, --side-by-side  并排显示。-W 宽度 控制列宽，--suppress-common-lines 隐藏相同行。
+  -q, --brief         只报告是否不同。-s 同时报告相同文件。
+  -i, --ignore-case   忽略大小写。-w 忽略全部空白。-b 忽略空白数量差异。
+  -B                  忽略空行变化。-I 正则 忽略匹配行的变化。--strip-trailing-cr 去行尾 CR。
+  -r, --recursive     递归比较。-N 把缺失文件当作空文件。-x 模式 排除文件。
+  -a                  当作文本。-p 标出 C 函数，-F 正则 指定函数行。
+示例
+  diff -u old.txt new.txt
+  diff -qr dir1 dir2
+
+dirname [-z] 路径...
+输出父目录路径。没有目录部分时输出一个点，表示当前目录。
+  -z, --zero  用 NUL 代替换行，便于传递带换行符的路径。
+示例
+  dirname 'src/main.rs'  # 输出 src
+
+dos2unix,unix2dos [--stdout] [文件...]
+转换 UTF-8 文本的换行符。dos2unix 将 CRLF 转成 LF，unix2dos 转成 CRLF。
+  不给文件时从标准输入读取。指定文件时必须加 --stdout。
+  结果写到标准输出，原文件保持不变。请将输出重定向到另一个文件。
+示例
+  dos2unix --stdout windows.txt > linux.txt
+  unix2dos < linux.txt > windows-copy.txt
+
+du [选项] [路径...]
+统计目录占用空间。默认从当前目录开始。
+  -s, --summarize        每个参数只显示总计。-c, --total 另加汇总。
+  -h, --human-readable   自动使用 K、M、G 等单位。--si 使用 1000 进制。
+  -a, --all              同时列出文件。-d, --max-depth N 限制目录层数。
+  -b, --bytes            按表观字节数显示。-k 使用 KiB。-B 大小 指定块单位。
+  --apparent-size        统计逻辑大小。--inodes 统计节点。-l 重复计算硬链接。
+  -L / -P / -H           跟随链接 / 不跟随 / 只跟随参数中的链接。
+  -S                     不累加子目录。--threshold=大小 按大小筛选。
+  --exclude=模式         排除匹配项。-X 文件 读取排除列表。
+  -0, --null             用 NUL 结束输出。--files0-from=文件 读取 NUL 分隔路径。
+示例
+  du -sh .
+  du -h -d 1 --exclude='.git' .
+
+env [选项] [名称=值 ...] [命令 [参数...]]
+临时修改环境后启动命令。没有命令时列出环境，当前 Shell 的变量不变。
+  -i, --ignore-environment  从空环境开始。-u, --unset 名称 移除变量。
+  -C, --chdir 目录         切换工作目录。-S, --split-string 文本 拆分命令参数。
+  -0, --null              打印环境时以 NUL 分隔。
+示例
+  env MODE=test printenv MODE  # 输出 test
+  env -i MODE=dev
+
+envsubst [-v] [格式]
+从标准输入读取模板，替换 $NAME 和 ${NAME}。未设置的变量替换为空文本。
+  格式参数列出允许替换的变量，建议用单引号防止 Shell 提前展开。
+  -v, --variables  只列出格式中引用的变量名，不读取模板。
+示例
+  printf 'home=$HOME\n' | envsubst '$HOME'
+  envsubst -v '$HOME/$USER'
+
+expand [选项] [文件...]
+将制表符展开为空格。默认每 8 列设一个制表位。
+  -t, --tabs N或列表  指定间距或制表位。-i, --initial 只转换行首空白区。
+示例
+  printf 'a\tb\n' | expand -t 4
+
+expr 表达式
+计算整数或字符串表达式。每个操作数和运算符都要单独传入。
+  + - * / %          整数运算。乘号和括号需加引号或转义。
+  = != < <= > >=     比较。用引号包住 < 和 >，避免重定向。
+  字符串 : 正则      从开头匹配。length 字符串 求长度。
+  结果非空且非零返回 0，空或零返回 1。
+示例
+  expr 6 '*' 7  # 输出 42
+
+find [起点...] [条件和动作...]
+递归查找文件，默认起点为当前目录。没有输出动作时通常打印匹配路径。
+  -name 模式 / -iname 模式  按文件名匹配，后者忽略大小写。通配符必须加引号。
+  -path 模式 / -ipath 模式  匹配完整路径。-regex、-iregex 按正则匹配。
+  -type f|d|l          普通文件、目录、链接。-empty 匹配空文件或空目录。
+  -size +10M           大于 10 MiB。-size -5k 小于 5 KiB。-newer 文件 比较修改时间。
+  -mtime N / -mmin N   按修改时间的天数或分钟数筛选。-atime、-ctime 用访问或状态时间。
+  -mindepth N / -maxdepth N  限定层数。-depth 先处理子项。-prune 跳过子树。
+  -L / -P / -H         跟随链接 / 不跟随 / 只跟随起点链接。放在起点前。
+  -a / -o / !          与、或、非。相邻条件默认取与。用 \( 和 \) 分组。
+  -print / -print0     输出路径，以换行或 NUL 分隔。-printf 格式 自定义输出。
+  -exec 命令 {} \;     每个结果执行一次。{} + 批量传入。-quit 提前停止。
+  -delete              直接删除匹配项。先使用 -print 确认结果。
+示例
+  find src -type f -name '*.rs'
+  find . -name '*.txt' -print0 | xargs -0 -r wc -l
+
+fold [选项] [文件...]
+把长行折成多行，默认宽度为 80。
+  -w, --width N   指定宽度。-s, --spaces 尽量在空白处换行。
+  -b, --bytes     按字节数而非显示列计数。
+示例
+  printf 'one two three\n' | fold -s -w 8
+
+grep,egrep,fgrep [选项] 模式 [文件...]
+查找匹配的行。省略文件时读取标准输入。匹配返回 0，无匹配返回 1，出错返回 2。
+  -G 基本正则（grep 默认）  -E 扩展正则（egrep）  -F 固定文本（fgrep）
+  -P                  Perl 风格正则子集。-e 模式 可重复。-f 文件 每行一个模式。
+  -i, --ignore-case   忽略大小写。-v 反选。-w 匹配完整单词。-x 匹配整行。
+  -n, --line-number   显示行号。-H 显示文件名，-h 隐藏。-b 显示字节偏移。
+  -o, --only-matching 仅输出匹配片段。-c 统计匹配行。-m N 最多选取 N 行。
+  -l / -L             只列出匹配 / 不匹配的文件名。-q 只返回状态。-s 隐藏文件错误。
+  -A N / -B N / -C N  显示后面 / 前面 / 前后各 N 行上下文。
+  -r, -R, --recursive 递归搜索。--include=模式、--exclude=模式、--exclude-dir=模式 过滤路径。
+  -a / -I             按文本搜索二进制文件 / 视为不匹配。-U 保留原始字节。
+  -z / -Z             用 NUL 分隔输入记录 / 结束文件名。
+示例
+  grep -in 'error' app.log
+  grep -rn --include='*.rs' 'TODO' src
+  printf 'a.b\naxb\n' | fgrep 'a.b'  # 只输出 a.b
+  egrep 'warn|error' app.log
+
+gzip,gunzip [选项] [文件...]
+gzip 压缩为 .gz，gunzip 解压。省略文件时读取标准输入并写到标准输出。
+  -c, --stdout       输出到标准输出。-k, --keep 保留源文件。
+  -d, --decompress   解压。-t, --test 检查压缩数据。
+  -1 至 -9           压缩级别，从最快到最小。--fast 对应 -1，--best 对应 -9。
+  -n, --no-name      省略原名与时间。默认压缩文件会保存两者。
+  -N, --name         解压时恢复原名和时间。
+  -l, --list         校验并列出大小和压缩率，多成员按全部数据合计。
+  -f, --force        覆盖目标。-r, --recursive 递归处理目录。
+  -S, --suffix 后缀  更改 .gz 后缀。-v, --verbose 显示详情，-q, --quiet 隐藏警告。
+  --rsyncable        按内容分块压缩，便于增量同步，文件可能略大。
+  --synchronous      同步写入输出文件，不影响标准输出。
+  -V, --version      显示内置版本。状态 1 为错误，2 为警告。
+  直接处理文件时成功后默认删除源文件，首次使用建议加 -k。
+示例
+  gzip -k report.txt
+  gunzip -c report.txt.gz > copy.txt
+
+head [选项] [文件...]
+输出开头的内容。默认从每个文件取前 10 行，无文件时读标准输入。
+  -n, --lines N   取前 N 行。-n -N 排除最后 N 行。
+  -c, --bytes N   按字节取，可能截断多字节字符。
+  -q / -v         不显示 / 总是显示文件标题。-z 用 NUL 分隔记录。
+示例
+  head -n 5 app.log
+  seq 10 | head -n -2
+
+hostname
+打印本机名称。仅查询，不修改系统设置。
+示例
+  hostname
+  host=$(hostname)
+
+install [-D] [-m 八进制权限] 源文件... 目标路径
+复制文件，或用 install -d 目录... 创建目录。
+  -D                自动创建目标的父目录。多源要求目标为已有目录。
+  -d, --directory   创建目录及缺失的父目录。
+  -m, --mode 模式   指定 Unix 权限，如 755。Windows 不接受显式模式，使用系统访问控制。
+示例
+  install -d build/bin
+  install tool.sh build/bin/tool.sh
+
+join [选项] 文件1 文件2
+按相同字段合并两个已排序的文本文件。默认按空白分列，用第一列匹配。
+  -1 N / -2 N   分别指定两个文件的匹配列，从 1 开始。-j N 同时设置两边。
+  -t 字符       指定字段分隔符。-i 忽略大小写。--header 单独处理表头。
+  -a 1|2        保留指定文件未匹配的行。-v 1|2 仅输出该文件未匹配的行。
+  -o 列表       选择输出列，如 0,1.2,2.2，0 表示匹配字段。-e 文本 填补空字段。
+  -z            使用 NUL 分隔记录。
+示例
+  join users.txt scores.txt
+  join -t, -a 1 -e NA -o 0,1.2,2.2 users.csv scores.csv
+
+jq [选项] '过滤器' [文件...]
+查询或转换 JSON。点号代表当前值，.name 取字段，.[] 遍历元素。
+  -r, --raw-output      输出字符串时去掉 JSON 引号。-j 还去掉换行。--raw-output0 用 NUL 结束。
+  -c, --compact-output  紧凑输出。-S 排序对象键。-a 转义非 ASCII 字符。--indent N 设置缩进。
+  -n, --null-input      以 null 为输入运行一次。-R 逐行读纯文本。-s 将输入收集到一起。
+  -e, --exit-status     末值为 false 或 null 时返回 1，无结果时返回 4。
+  -f 文件               读取过滤器。--arg 名 值 传字符串，--argjson 名 值 传 JSON。
+  --rawfile 名 文件     读取文本变量。--slurpfile 名 文件 读取 JSON 数组变量。
+  优先使用 PATH 中的外部 jq。help jq 始终显示内置版说明，内置版只支持部分 jq 功能。
+示例
+  printf '{"name":"fsh"}\n' | jq -r '.name'
+  jq -n --arg name fsh '{tool:$name}'
+
+ln [选项] 目标 [链接名]
+创建硬链接。用 -s 创建符号链接，Windows 上可能需要开发者模式或相应权限。
+  -s, --symbolic   创建符号链接。-r 让符号链接使用相对路径。
+  -f / -i          覆盖已有目标 / 覆盖前询问。-n 不解引用指向目录的目标链接。
+  -t 目录          在指定目录创建链接。-T 将最后一个参数视为链接名。-v 显示操作。
+示例
+  ln data.txt copy.link
+  ln -s ../shared shared
+
+ls [选项] [路径...]
+列出文件或目录内容。省略路径时查看当前目录。
+  -a, --all             显示隐藏项。-A 排除 . 和 ..。-d 只列目录本身。-R 递归列出。
+  -l                    长格式。-h 用 K、M 等单位显示大小，常用组合为 -lh。
+  -g / -o / -G          长格式省略所有者 / 长格式省略组 / 隐藏组。-n 显示数字 ID。
+  -1 / -m               每行一项 / 逗号分隔。-Q 加双引号。-b 转义特殊字符。
+  -F / -p               添加类型标记 / 仅给目录加斜杠。-L 跟随符号链接。
+  -t / -S / -X / -v     按时间 / 大小 / 扩展名 / 版本排序。-r 反序。-U 不排序。
+  -u / -c               使用访问 / 状态变更时间。--full-time 显示完整时间。
+  -I 模式 / --hide=模式  过滤名称。--group-directories-first 目录排在前面。
+  --color=auto 或 never 兼容接受，内置版不着色。
+示例
+  ls -lah
+  ls -lt src | head -n 10
+
+md5sum,sha256sum [选项] [文件...]
+计算文件摘要。未指定文件时读取标准输入。用相同命令校验生成的清单。
+  -c, --check    按清单逐项校验。--quiet 仅报告异常。--status 只返回状态。
+  -w, --warn     警告清单格式错误。--strict 格式错误也算失败。
+  -b / -t        二进制 / 文本标记。-z 用 NUL 结束输出，不能和 -c 合用。
+示例
+  sha256sum archive.zip > checksums.txt
+  sha256sum -c checksums.txt
+  md5sum data.bin
+
+mkdir [选项] 目录...
+创建一个或多个目录。
+  -p, --parents   补齐父目录，已有目录不报错。
+  -m, --mode 模式 设置目录权限，受平台限制。-v 显示创建过程。
+示例
+  mkdir -p build/output
+  mkdir -v '项目 文件'
+
+mktemp [选项] [模板]
+创建临时文件并输出路径。模板用连续的 X 作为随机字符占位。
+  -d, --directory   创建临时目录。-p 目录 指定父目录。--suffix=文本 添加后缀。
+  -q, --quiet       隐藏错误提示。-u 只打印名称，不会预留该路径。
+示例
+  tmp=$(mktemp)
+  mktemp -d -p . work.XXXXXX
+
+mv [选项] 源... 目标
+移动或重命名文件和目录。多个源需要一个目标目录。
+  -i / -n / -f    覆盖前询问 / 不覆盖 / 强制覆盖。
+  -u, --update    仅在目标缺失或源较新时移动。-b 备份被覆盖的目标。
+  -t 目录         指定目标目录。-T 把目标当普通路径。-v 显示移动过程。
+示例
+  mv -i old.txt new.txt
+  mv -nv a.log b.log archive/
+
+nl [选项] [文件...]
+给文本行编号。默认只编号正文中的非空行。
+  -b 方式         正文编号方式。a 所有行，t 非空行，n 不编号，p正则 只编号匹配行。
+  -h / -f 方式    分别设置页眉、页脚编号方式。
+  -v N / -i N     起始编号 / 递增值。-w N 编号宽度。-s 文本 编号后的分隔符。
+  -n 格式         ln 左对齐，rn 右对齐，rz 右对齐并补零。
+示例
+  nl -ba notes.txt
+  printf 'a\nb\n' | nl -n rz -w 3 -s '  '
+
+nohup 命令 [参数...]
+运行命令并处理终端挂断。输出连到终端时会尝试追加到 nohup.out。
+  需要后台运行时在末尾加 &。建议显式指定日志文件。
+  Windows 作业生命周期仍可能使进程随宿主结束。
+示例
+  nohup sleep 10 > job.log 2>&1 &
+
+nproc [--all] [--ignore=N]
+打印处理器数量，常用于选择构建并行度。
+  --all        查询全部处理器。--ignore=N 从结果中扣除 N，至少返回 1。
+  --version    显示版本。
+示例
+  nproc
+  nproc --ignore=1
+
+od [选项] [文件...]
+按字节查看数据，适合检查 BOM、换行和不可见字符。
+  -A 进制       地址格式，x 十六进制，d 十进制，o 八进制，n 隐藏。
+  -j N / -N N   跳过开头 N 字节 / 最多读取 N 字节。
+  -t 格式       x1 单字节十六进制，u1 无符号十进制，c 字符。-h 或 -x 等同 x2 格式。
+  -v            显示重复行。--endian=big 或 little 指定多字节顺序。
+示例
+  printf 'A\r\n' | od -An -tx1
+  od -N 16 -t x1 data.bin
+
+paste [选项] [文件...]
+把不同文件的同一行横向拼接。默认以制表符分隔，- 代表标准输入。
+  -d, --delimiters 列表   循环使用指定分隔符。
+  -s, --serial            每个文件的多行拼成一行。-z 用 NUL 分隔记录。
+示例
+  paste names.txt scores.txt
+  seq 3 | paste -sd,
+
+printenv [-0] [变量名...]
+显示导出的环境变量。指定名称时只打印对应的值，未找到时返回非零。
+  -0, --null   用 NUL 代替换行，适合值中包含换行的情况。
+示例
+  printenv PATH
+  printenv HOME PATH
+
+readlink [选项] 路径...
+读取符号链接中存储的目标。默认不展开为绝对路径。
+  -f, --canonicalize   规范化路径，允许末项不存在。-e 要求全部存在。-m 允许缺失。
+  -n / -z              省略末尾换行 / 用 NUL 结束。-q 静默。
+示例
+  readlink current
+  readlink -f .
+
+realpath [选项] 路径...
+将路径展开为规范的绝对路径。
+  -e / -m        要求所有组成部分存在 / 允许路径缺失。
+  -L / -P        先处理 .. / 先解析符号链接。-s 不展开链接。
+  --relative-to=目录    输出相对于指定目录的路径。--relative-base=目录 限制相对输出范围。
+  -q             静默。-z 用 NUL 结束。
+示例
+  realpath .
+  realpath --relative-to=. src/main.rs
+
+rev [文件...]
+逐行反转 UTF-8 文本，保留组合字符的完整性。省略文件或使用 - 时读标准输入。
+示例
+  printf 'abc\n' | rev
+  rev notes.txt
+
+rm [选项] 路径...
+删除文件，不经过回收站。删除目录前请核对路径。
+  -r, -R, --recursive   连同目录内容一起删除。-d 删除空目录。
+  -i / -I               每次删除前询问 / 大批量或递归删除前询问。
+  -f, --force           忽略不存在的目标并取消询问。-v 显示删除过程。
+  --                    结束选项解析，适用于以短横线开头的文件名。
+示例
+  rm -i old.txt
+  rm -- -old.log
+
+rmdir [选项] 目录...
+删除空目录。目录中仍有文件时默认报错。
+  -p, --parents                 继续删除变空的父目录。-v 显示删除过程。
+  --ignore-fail-on-non-empty    忽略因目录非空导致的失败。
+示例
+  rmdir build/empty
+  rmdir -p tmp/a/b
+
+sed [选项] '脚本' [文件...]
+逐行编辑文本，默认把结果写到标准输出。s/旧/新/g 替换行内全部匹配。
+  -n, --quiet          关闭自动输出，常配合 p 打印选中的行。
+  -E, --regexp-extended  使用扩展正则。-e 脚本 可重复。-f 文件 读取编辑脚本。
+  -i[后缀]             直接改写文件，后缀紧跟 -i 时保留备份。建议先预览。
+  -s, --separate       各文件单独计行。-z 用 NUL 分隔记录。-u, --unbuffered 立即写出。
+  --sandbox            禁止脚本执行命令和使用 r/R/w/W 读写文件。
+  地址示例为 2,5（第 2 到 5 行）和 /错误/（匹配行）。d 删除，p 打印，q 退出。
+示例
+  sed -n '2,5p' notes.txt
+  sed -i.bak 's/debug=true/debug=false/g' app.conf
+
+seq [选项] [起点 [步长]] 终点
+按步长生成数字，默认起点和步长都是 1，倒序时指定负步长。
+  -s, --separator 文本   设置数字之间的分隔符，默认换行。
+  -w, --equal-width      补零至等宽。-f 格式 使用浮点输出格式。
+示例
+  seq -s, 1 2 9
+  seq 5 -1 1
+
+shuf [选项] [文件]
+随机打乱输入行，或从参数、整数范围中抽取。
+  -e, --echo           每个参数作为一项。-i 起点-终点 生成候选整数，含两端。
+  -n, --head-count N   最多输出 N 项。-r 允许重复抽取，省略 -n 时持续输出。
+  -o 文件              将结果写入文件。-z 用 NUL 分隔。
+示例
+  shuf -n 3 names.txt
+  shuf -i 1-100 -n 5
+
+sleep 时长...
+暂停指定时间。默认单位为秒，多个时长相加。
+  s 秒，m 分钟，h 小时，d 天。支持小数。
+  --version   显示版本。
+示例
+  sleep 0.5
+  sleep 1m 5s
+
+sort [选项] [文件...]
+对文本行排序。默认按整行比较，无文件时从标准输入读取。
+  -n / -g / -h    数值 / 通用浮点数 / 带 K、M 等单位的数值。-V 版本号。-M 月份。
+  -r, --reverse   倒序。-u 去掉相同排序键的重复项。-s 保留相同键的原顺序。-R 随机排序。
+  -t 字符         字段分隔符。-k 起点[,终点] 指定排序键，列号从 1 开始，可附 n、r 等。
+  -b / -f         忽略开头空白 / 忽略大小写。-d 字典序。-i 忽略不可打印字符。
+  -c / -C         检查是否有序 / 静默检查。-m 合并已排序文件。
+  -o 文件         写入指定文件。-z 用 NUL 分隔记录。
+示例
+  printf '10\n2\n' | sort -n
+  sort -t, -k2,2nr scores.csv
+
+split [选项] [文件 [输出前缀]]
+拆成多个小文件。默认每份 1000 行，前缀为 x。用 - 读取标准输入。
+  -l, --lines N    每份最多 N 行。-b 大小 按字节拆分，如 1M，可能截断行。
+  -t 字符          设置记录分隔符。-d 十进制编号。-x 十六进制编号。
+  --additional-suffix=后缀   在编号后追加后缀。请避免和已有文件重名。
+示例
+  split -l 500 -d app.log log-
+  split -b 1M archive.zip part-
+
+stat [选项] 文件...
+查看文件的类型、大小和时间等元数据。
+  -L, --dereference   跟随符号链接。-c 格式 自定义输出。
+  %n 文件名，%s 字节数，%F 类型，%Y 修改时间戳，%h 硬链接数，%a 八进制权限，%% 百分号。
+  %y 修改，%x 访问，%w 创建。大写为秒数。%i 文件号，%U/%G 所有者和组，Unix %u/%g 数字 ID。
+  Windows 的 %a 只反映只读属性，不能用于判断完整的访问权限。
+示例
+  stat README.md
+  stat -c '%n %s' data.bin
+
+tac [选项] [文件...]
+按相反顺序输出每个文件的记录，默认以换行分隔。
+  -s, --separator 文本   指定分隔符。-r 将分隔符解释成正则表达式。
+  -b, --before           把分隔符放在记录之前。
+示例
+  seq 3 | tac
+  tac app.log | head -n 5
+
+tail [选项] [文件...]
+输出末尾的内容，默认取最后 10 行。跟踪日志时按 Ctrl+C 停止。
+  -n, --lines N   最后 N 行。-n +N 从第 N 行起。-c 数量 按字节取。
+  -f, --follow    持续读取新增内容。-F 按名称跟踪并重试，适合日志轮换。
+  -q / -v         隐藏 / 总是显示文件标题。-z 用 NUL 分隔记录。
+示例
+  tail -n 20 app.log
+  tail -f app.log
+
+tee [选项] [文件...]
+将标准输入同时写到标准输出和指定文件。默认覆盖文件。
+  -a, --append   追加到文件末尾。-i 仅兼容接受，不改变中断处理。
+  -p             仅对非管道写入错误发出警告。--output-error=exit 遇写入错误就退出。
+示例
+  seq 5 | tee numbers.txt
+  date | tee -a run.log
+
+timeout [选项] 时长 命令 [参数...]
+限制命令运行时间。默认按秒，可加 s、m、h、d。超时通常返回 124，强制 KILL 时为 137。
+  -s, --signal 信号       到期发送的信号，默认 TERM。
+  -k, --kill-after 时长   首次发送信号后再等待多久才强制终止。
+  --preserve-status       保留子命令状态。--verbose 显示信号信息。
+  --foreground            兼容接受，不额外改变终端控制方式。
+示例
+  timeout 2s sleep 5
+  timeout -k 2s 30s cargo test
+
+touch [选项] 文件...
+更新文件时间，默认把访问和修改时间设为现在。文件不存在时创建空文件。
+  -a / -m         仅修改访问时间 / 修改时间。-c 不创建文件。-h 不跟随符号链接。
+  -r, --reference 文件   复制参考文件时间。-d 时间字符串 指定日期和时间。
+  -t 时间         使用 [[CC]YY]MMDDhhmm[.ss] 格式。
+示例
+  touch build.stamp
+  touch -c -r src.txt copy.txt
+
+tr [选项] 集合1 [集合2]
+从标准输入读取，替换、删除或压缩连续重复的字符。集合可写成 a-z 等范围。
+  -d, --delete            删除集合中的字符。-s 压缩最后一个集合中的连续重复字符。
+  -c, --complement        使用集合1 的补集。-t 将集合1 截到集合2 的长度。
+示例
+  printf 'hello\n' | tr 'a-z' 'A-Z'
+  printf 'a   b\n' | tr -s ' '
+
+uname [选项]
+打印系统信息，默认显示内核名称。
+  -a, --all   显示全部信息。-s 内核名称。-n 主机名。-m 机器架构。
+  -r          内核发行号。-v 内核版本信息。
+示例
+  uname -a
+  uname -m
+
+uniq [选项] [输入文件 [输出文件]]
+合并相邻的相同行。要统计整个文件中的重复行，先用 sort 排序。
+  -c, --count       在行前显示出现次数。-d 只显示重复行。-u 只显示出现一次的行。
+  -i, --ignore-case 忽略大小写。-f N 跳过前 N 个字段。-s N 再跳过 N 个字符。
+  -w N              最多比较 N 个字符。-z 用 NUL 分隔。
+示例
+  sort names.txt | uniq -c
+  printf 'a\na\nb\n' | uniq -d
+
+wc [选项] [文件...]
+统计文本，默认依次输出换行符数、单词数和字节数。
+  -l, --lines   换行符数，末行无换行符时不计入。-w 单词数。
+  -c, --bytes   字节数。-m 字符数。-L 最长行的显示宽度。
+  --files0-from=文件   从以 NUL 分隔的文件名清单读取路径，- 表示标准输入。
+示例
+  wc -l app.log
+  printf '你好' | wc -mc
+
+whoami
+打印当前运行命令的用户名称。
+  --version   显示版本。
+示例
+  whoami
+  user=$(whoami)
+
+xargs [选项] [命令 [固定参数...]]
+把输入拆成参数，分批追加到命令末尾执行。默认按空白分隔，并处理引号和反斜杠。
+  -0, --null          按 NUL 分隔，适用于包含空格或换行的文件名。-d 字符 自定义分隔符。
+  -a 文件             从文件读取参数。-I 标记 将命令中的标记替换为输入项。
+  -n N / -L N         每次最多 N 个参数 / N 行。-s N 限制命令长度。
+  -P N                最多并发运行 N 个进程，输出顺序可能变化。
+  -r                  空输入时不运行。-t 执行前打印命令。
+示例
+  find src -name '*.rs' -print0 | xargs -0 -r wc -l
+  printf 'a\nb\n' | xargs -n 1 echo
+
+yes [文本...]
+反复打印指定文本，每次一行。默认打印 y。按 Ctrl+C 停止，或用 head 限制行数。
+示例
+  yes | head -n 3
+  yes ok | head -n 3
