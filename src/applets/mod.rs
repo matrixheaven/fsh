@@ -216,6 +216,14 @@ pub fn run(args: Vec<String>) -> i32 {
 }
 fn run_inner(mut args: Vec<String>) -> i32 {
     let mut io = crate::shell::Io::from_std();
+    #[cfg(windows)]
+    if matches!(args[0].as_str(), "head" | "cat" | "tee")
+        && crate::shell::INHERITED_ENCODED.load(std::sync::atomic::Ordering::Relaxed)
+    {
+        let spec = std::env::var("FLASH_SH_EXTRA_FDS").ok();
+        std::env::remove_var("FLASH_SH_EXTRA_FDS");
+        io.adopt_inherited_extra_fds(spec.as_deref());
+    }
     // Device operands are a feature of the packaged readers. Never rewrite a
     // third-party command, a pattern, or a command with another stdin operand.
     if crate::shell::dev_special_enabled()

@@ -83,7 +83,7 @@ pub(super) fn match_long_opt<'a>(arg: &'a str, opts: &[&'static str]) -> Option<
 }
 
 /// Display column width for `wc -L` (0 for control/combining, 2 for East Asian Wide/Fullwidth/Emoji, 1 otherwise).
-fn char_display_width(ch: char) -> u64 {
+pub(super) fn char_display_width(ch: char) -> u64 {
     let u = ch as u32;
     if u < 0x20 || (0x7f..=0x9f).contains(&u) {
         return 0;
@@ -944,7 +944,9 @@ pub fn wc_with_ctx(args: &[String], io: &Io, cwd: &Path, ctx: Option<&str>) -> i
     }
     // A stream or directory sets a minimum width of seven, except for a
     // single count on one input, --total=only.
-    let width = if single || total_mode == WcTotal::Only {
+    // A list streamed over stdin has no up-front metadata for column widths.
+    let streamed_names = files0_from.as_deref().is_some_and(is_dev_stdin);
+    let width = if single || total_mode == WcTotal::Only || streamed_names {
         1usize
     } else {
         let mut max_v = tot_c;

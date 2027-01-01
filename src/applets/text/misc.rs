@@ -292,6 +292,11 @@ fn push_spaces(obuf: &mut Vec<u8>, mut n: u64) {
 
 #[allow(dead_code)]
 #[inline(never)]
+fn expand_width(unit: &[u8]) -> u64 {
+    std::str::from_utf8(unit).ok().and_then(|s| s.chars().next())
+        .map_or(unit.len() as u64, char_display_width)
+}
+
 pub fn expand(args: &[String], io: &Io, cwd: &Path) -> i32 {
     expand_with_locale(args, io, cwd, false)
 }
@@ -456,8 +461,8 @@ pub fn expand_with_locale(args: &[String], io: &Io, cwd: &Path, c_locale: bool) 
                     wp = 0;
                 }
                 obuf.extend_from_slice(&pending[..pending_len]);
-                if !c_locale && pending_len == need && std::str::from_utf8(&pending[..need]).is_ok() {
-                    col = col.saturating_add(1);
+                if !c_locale && pending_len == need {
+                    col = col.saturating_add(expand_width(&pending[..need]));
                 } else {
                     col = col.saturating_add(pending_len as u64);
                 }
@@ -670,11 +675,7 @@ pub fn expand_with_locale(args: &[String], io: &Io, cwd: &Path, c_locale: bool) 
                                         break;
                                     }
                                     obuf.extend_from_slice(&chunk[pos..end]);
-                                    if end - pos == need && std::str::from_utf8(&chunk[pos..end]).is_ok() {
-                                        col = col.saturating_add(1);
-                                    } else {
-                                        col = col.saturating_add((end - pos) as u64);
-                                    }
+                                    col = col.saturating_add(expand_width(&chunk[pos..end]));
                                     pos = end;
                                 }
                             }

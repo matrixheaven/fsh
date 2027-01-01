@@ -3155,6 +3155,13 @@ pub fn ln(args: &[String], io: &Io, cwd: &Path) -> i32 {
             }
             Err(e) => {
                 err_act(io, "ln: failed to create link", &lp_disp, &e);
+                #[cfg(windows)]
+                if sym && e.raw_os_error() == Some(1314) {
+                    io.err(crate::messages::tr(
+                        "ln: 请启用 Windows 开发者模式或申请创建符号链接的权限。硬链接共享文件内容，无法指向不存在的目标。\n",
+                        "ln: Enable Windows Developer Mode or request symlink privileges. A hard link shares file contents and requires an existing file.\n",
+                    ));
+                }
                 st = 1;
             }
         }
@@ -3199,6 +3206,8 @@ fn parse_ls_time_style(val: &str) -> Option<(LsTimeStyle, Option<String>)> {
 
 #[derive(Clone, Copy)]
 struct LsOpts {
+    inode: bool,
+    color: bool,
     all: bool,
     almost_all: bool,
     long: bool,
@@ -3403,7 +3412,7 @@ struct LsEntry {
 
 #[inline]
 fn ls_needs_full_meta(opts: LsOpts) -> bool {
-    if opts.long || matches!(opts.sort_by, LsSort::Time | LsSort::Size) {
+    if opts.inode || opts.long || matches!(opts.sort_by, LsSort::Time | LsSort::Size) {
         return true;
     }
     #[cfg(unix)]
@@ -3415,7 +3424,7 @@ fn ls_needs_full_meta(opts: LsOpts) -> bool {
 
 #[inline]
 fn ls_needs_ft(opts: LsOpts) -> bool {
-    opts.recursive || opts.classify || opts.slash_dir || opts.group_dirs_first || opts.deref || ls_needs_full_meta(opts)
+    opts.color || opts.recursive || opts.classify || opts.slash_dir || opts.group_dirs_first || opts.deref || ls_needs_full_meta(opts)
 }
 
 #[inline(never)]
@@ -3432,6 +3441,27 @@ fn fmt_ls_entry(
     now_secs: i64,
     ids: &mut LsIdCache,
 ) {
+    let identity = if opts.inode || (cfg!(windows) && opts.long) {
+        file_id_nlink(p, opts.deref)
+    } else { None };
+    if opts.inode {
+        if let Some((_, id, _)) = identity {
+            let _ = write!(out, "{id} ");
+        } else {
+            out.push_str("? ");
+        }
+    }
+    let print_name = |out: &mut String| {
+        let ft = cached_meta.map(|m| m.file_type()).or(cached_ft);
+        let color = match ft {
+            Some(t) if opts.color && t.is_symlink() => "\x1b[01;36m",
+            Some(t) if opts.color && t.is_dir() => "\x1b[01;34m",
+            _ => "",
+        };
+        out.push_str(color);
+        push_ls_name(out, name, opts.quote, opts.escape);
+        if !color.is_empty() { out.push_str("\x1b[0m"); }
+    };
     let mut fetched_meta: Option<fs::Metadata> = None;
     let suffix = if opts.classify {
         let ft = cached_meta.map(|m| m.file_type()).or(cached_ft).or_else(|| {
@@ -3471,7 +3501,7 @@ fn fmt_ls_entry(
         ""
     };
     if !opts.long {
-        push_ls_name(out, name, opts.quote, opts.escape);
+        print_name(out);
         out.push_str(suffix);
         if !opts.comma {
             out.push('\n');
@@ -3497,7 +3527,7 @@ fn fmt_ls_entry(
             if !opts.omit_owner { out.push(' '); out.push_str(id); }
             if !opts.omit_group { out.push(' '); out.push_str(id); }
             let _ = write!(out, " {:>8} {:>12} ", "1, 3", "Jan  1  1970");
-            push_ls_name(out, name, opts.quote, opts.escape);
+            print_name(out);
             out.push('\n');
             return;
         }
@@ -3535,7 +3565,7 @@ fn fmt_ls_entry(
             "rw-rw-rw-"
         };
         // No Unix account IDs here. Avoid a blocking domain lookup per file.
-        let links = file_id_nlink(p, opts.deref)
+        let links = identity
             .map_or_else(|| "?".to_owned(), |(_, _, count)| count.to_string());
         (s, links, "?", "?")
     };
@@ -3593,7 +3623,7 @@ fn fmt_ls_entry(
             }
         }
     }
-    push_ls_name(out, name, opts.quote, opts.escape);
+    print_name(out);
     out.push_str(suffix);
     if ftype == 'l' && !opts.deref {
         if let Ok(t) = fs::read_link(p) {
@@ -3844,6 +3874,7 @@ pub fn ls_with_ctx(args: &[String], io: &Io, cwd: &Path, ctx: Option<&str>) -> i
         None => (false, None),
     };
     let mut opts = LsOpts {
+        inode: false, color: false,
         all: false, almost_all: false, long: false, comma: false, quote: false, escape: false,
         omit_owner: false, omit_group: false,
         numeric_ids: false, deref: false, recursive: false, reverse: false,
@@ -3887,11 +3918,13 @@ pub fn ls_with_ctx(args: &[String], io: &Io, cwd: &Path, ctx: Option<&str>) -> i
                     hide_pats.push(v.clone());
                 }
                 s if s.starts_with("--hide=") => hide_pats.push(s[7..].to_string()),
-                "--color=never" | "--color=auto" => {}
-                "--color" | "--color=always" => {
-                    crate::applets::err_val(io, "ls", "unsupported option", &(a));
-                    return 2;
+                "--inode" => opts.inode = true,
+                "--color=never" => opts.color = false,
+                "--color=auto" => {
+                    use std::io::IsTerminal;
+                    opts.color = io.fds[1].as_deref().is_some_and(|out| out.is_terminal());
                 }
+                "--color" | "--color=always" => opts.color = true,
                 s if s.starts_with("--color=") => {
                     crate::applets::err_arg_for(io, "ls", &(&s[8..]), "--color");
                     return 2;
@@ -3965,7 +3998,8 @@ pub fn ls_with_ctx(args: &[String], io: &Io, cwd: &Path, ctx: Option<&str>) -> i
                                 ignore_pats.push(v);
                                 break;
                             }
-                            'C' | 'x' | 'q' | 'i' | 's' | 'H' | 'k' => {
+                            'i' => opts.inode = true,
+                            'C' | 'x' | 'q' | 's' | 'H' | 'k' => {
                                 io.errf(format_args!("ls: unsupported option '-{}'\n", c));
                                 return 2;
                             }
@@ -4945,6 +4979,8 @@ enum DuHuman {
 }
 
 struct DuCfg<'a> {
+    show_time: bool,
+    tz: Option<&'a str>,
     max_depth: Option<usize>,
     all: bool,
     apparent: bool,
@@ -4979,15 +5015,15 @@ fn du_walk(
     out: &mut String,
     io: &Io,
     st: &mut i32,
-) -> (u64, u64) {
+) -> (u64, u64, Option<SystemTime>) {
     if depth >= 256 {
         crate::applets::err_val(io, "du", "maximum directory nesting exceeded at", &(disp));
         *st = 1;
-        return (0, 0);
+        return (0, 0, None);
     }
     let base_name = p.file_name().map(|x| x.to_string_lossy()).unwrap_or_else(|| std::borrow::Cow::Borrowed(disp));
     if du_is_excluded(disp, &base_name, cfg.excludes) {
-        return (0, 0);
+        return (0, 0, None);
     }
     let follow = cfg.deref || (cfg.deref_args && depth == 0);
     let meta = match cached_meta {
@@ -4999,7 +5035,7 @@ fn du_walk(
                 Err(e) => {
                     err_act(io, "du: cannot access", disp, &e);
                     *st = 1;
-                    return (0, 0);
+                    return (0, 0, None);
                 }
             }
         }
@@ -5014,10 +5050,11 @@ fn du_walk(
         #[cfg(windows)]
         let id = file_id_nlink(p, follow).map(|(dev, ino, _)| (dev, ino));
         if id.is_some_and(|key| !seen.insert(key)) {
-            return (0, 0);
+            return (0, 0, None);
         }
     }
     let own_units = du_units(p, &meta, cfg.inodes, cfg.apparent);
+    let mut latest = if cfg.show_time { meta.modified().ok() } else { None };
     let mut total = own_units;
     let mut sub_total = own_units;
     if is_dir {
@@ -5026,14 +5063,14 @@ fn du_walk(
             if ancestors.contains(c) {
                 crate::applets::err_val(io, "du", "warning: circular directory structure at", &(disp));
                 *st = 1;
-                return (0, 0);
+                return (0, 0, None);
             }
             ancestors.push(c.clone());
         }
         match fs::read_dir(p) {
             Ok(rd) => {
                 let children_hidden = cfg.max_depth.is_some_and(|md| depth >= md);
-                if children_hidden && cfg.excludes.is_empty() {
+                if children_hidden && cfg.excludes.is_empty() && !cfg.show_time {
                     // Nothing inside this subtree will be printed individually: skip sorting and leaf string allocs.
                     for ent in rd.flatten() {
                         let ft = ent.file_type().ok();
@@ -5058,7 +5095,7 @@ fn du_walk(
                             let name = ent.file_name().into_string().unwrap_or_else(|os| os.to_string_lossy().into_owned());
                             let child_disp = join_disp(disp, &name);
                             let child_p = path::win_verbatim_if_trailing(ent.path());
-                            let (cp, cf) = du_walk(&child_disp, &child_p, Some(m), depth + 1, cfg, ancestors, seen, out, io, st);
+                            let (cp, cf, _) = du_walk(&child_disp, &child_p, Some(m), depth + 1, cfg, ancestors, seen, out, io, st);
                             total += cp;
                             sub_total += cf;
                             continue;
@@ -5066,7 +5103,7 @@ fn du_walk(
                         let name = ent.file_name().into_string().unwrap_or_else(|os| os.to_string_lossy().into_owned());
                         let child_disp = join_disp(disp, &name);
                         let child_p = path::win_verbatim_if_trailing(ent.path());
-                        let (cp, cf) = du_walk(&child_disp, &child_p, None, depth + 1, cfg, ancestors, seen, out, io, st);
+                        let (cp, cf, _) = du_walk(&child_disp, &child_p, None, depth + 1, cfg, ancestors, seen, out, io, st);
                         total += cp;
                         sub_total += cf;
                     }
@@ -5081,9 +5118,10 @@ fn du_walk(
                         #[cfg(not(windows))]
                         let cm: Option<fs::Metadata> = None;
                         let child_p = path::win_verbatim_if_trailing(ent.path());
-                        let (cp, cf) = du_walk(&child_disp, &child_p, cm, depth + 1, cfg, ancestors, seen, out, io, st);
+                        let (cp, cf, mtime) = du_walk(&child_disp, &child_p, cm, depth + 1, cfg, ancestors, seen, out, io, st);
                         total += cp;
                         sub_total += cf;
+                        latest = latest.max(mtime);
                     }
                 }
             }
@@ -5103,19 +5141,30 @@ fn du_walk(
         Some((true, t)) => total <= t,
     };
     if show && pass_thresh {
-        write_du_line(out, total, disp, cfg.inodes, cfg.human, cfg.block_size, cfg.sep);
+        write_du_line(out, total, disp, cfg, latest);
     }
     let parent_contrib = if is_dir && cfg.separate_dirs { 0 } else { total };
-    (parent_contrib, sub_total)
+    (parent_contrib, sub_total, latest)
 }
 
-fn write_du_line(out: &mut String, total: u64, disp: &str, inodes: bool, human: DuHuman, block_size: u64, sep: char) {
-    match human {
+fn write_du_line(out: &mut String, total: u64, disp: &str, cfg: &DuCfg<'_>, latest: Option<SystemTime>) {
+    let (inodes, block_size, sep) = (cfg.inodes, cfg.block_size, cfg.sep);
+    match cfg.human {
         DuHuman::Binary => out.push_str(&human_size(total)),
         DuHuman::Si => out.push_str(&human_size_si(total)),
         DuHuman::None => {
             let units = if inodes || total == 0 { total } else { (total + block_size - 1) / block_size };
             let _ = write!(out, "{}", units);
+        }
+    }
+    if cfg.show_time {
+        out.push('\t');
+        if let Some(mtime) = latest {
+            let (secs, ns) = systime_to_epoch(mtime);
+            let (off, zone, _) = sys_ops::resolve_tz_at(cfg.tz, false, secs);
+            out.push_str(&sys_ops::format_date("%Y-%m-%d %H:%M", secs, ns, off, &zone));
+        } else {
+            out.push('?');
         }
     }
     let _ = write!(out, "\t{}{}", disp, sep);
@@ -5125,6 +5174,7 @@ fn write_du_line(out: &mut String, total: u64, disp: &str, inodes: bool, human: 
 pub fn du_with_block_env(args: &[String], io: &Io, cwd: &Path, env_bs: Option<&str>) -> i32 {
     let (mut all, mut apparent, mut inodes, mut total_flag, mut deref, mut deref_args, mut zero, mut count_links, mut separate_dirs) =
         (false, false, false, false, false, false, false, false, false);
+    let mut show_time = false;
     let mut human = DuHuman::None;
     let mut max_depth: Option<usize> = None;
     let mut saw_summarize = false;
@@ -5143,6 +5193,7 @@ pub fn du_with_block_env(args: &[String], io: &Io, cwd: &Path, env_bs: Option<&s
             if a == "--summarize" { max_depth = Some(0); saw_summarize = true; }
             else if a == "--all" { all = true; }
             else if a == "--apparent-size" { apparent = true; }
+            else if a == "--time" || a == "--time=mtime" { show_time = true; }
             else if a == "--inodes" { inodes = true; }
             else if a == "--human-readable" { human = DuHuman::Binary; }
             else if a == "--si" { human = DuHuman::Si; }
@@ -5355,7 +5406,9 @@ pub fn du_with_block_env(args: &[String], io: &Io, cwd: &Path, env_bs: Option<&s
         paths.push(".".into());
     }
     let compiled_excludes: Vec<crate::pattern::Pattern> = exclude_pats.iter().map(|p| crate::pattern::compile_str(p)).collect();
+    let tz = show_time.then(|| std::env::var("TZ").ok()).flatten();
     let cfg = DuCfg {
+        show_time, tz: tz.as_deref(),
         max_depth,
         all,
         apparent,
@@ -5372,15 +5425,17 @@ pub fn du_with_block_env(args: &[String], io: &Io, cwd: &Path, env_bs: Option<&s
     };
     let mut out = String::new();
     let mut grand = 0u64;
+    let mut latest = None;
     let mut ancestors = Vec::new();
     let mut seen = DuSeen::default();
     for p in paths {
         let rp = path::resolve(cwd, &p);
-        let (_, sub) = du_walk(&p, &rp, None, 0, &cfg, &mut ancestors, &mut seen, &mut out, io, &mut st);
+        let (_, sub, mtime) = du_walk(&p, &rp, None, 0, &cfg, &mut ancestors, &mut seen, &mut out, io, &mut st);
         grand += sub;
+        latest = latest.max(mtime);
     }
     if total_flag {
-        write_du_line(&mut out, grand, "total", cfg.inodes, cfg.human, cfg.block_size, cfg.sep);
+        write_du_line(&mut out, grand, "total", &cfg, latest);
     }
     if !out.is_empty() && !io.out(&out) {
         return 141;

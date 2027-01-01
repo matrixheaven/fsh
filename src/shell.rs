@@ -307,7 +307,7 @@ impl Io {
                 let Ok(raw_val) = h_s.parse::<usize>() else {
                     continue;
                 };
-                if fd_num < 3 || fd_num > 1023 || raw_val == 0 {
+                if !(1024..1088).contains(&fd_num) || raw_val == 0 {
                     continue;
                 }
                 let raw_h = raw_val as HANDLE;

@@ -481,6 +481,55 @@ pub fn nl_with_locale(args: &[String], io: &Io, cwd: &Path, c_locale: bool) -> i
 
 // ========================================================================= fold
 
+// Preserve graphemes even when a single wide character exceeds the width.
+// Invalid bytes pass through individually. Keep a separate column count after
+// the last blank so -s can wrap without decoding a long suffix repeatedly.
+fn fold_utf8(line: &[u8], width: usize, spaces: bool, out: &mut Vec<u8>) {
+    use unicode_segmentation::UnicodeSegmentation;
+    let (mut start, mut pos, mut col, mut after) = (0, 0, 0usize, 0usize);
+    let mut last_blank = None;
+    let mut unit = |raw: &[u8], columns: usize| {
+        let advance = |col: usize| match raw {
+            b"\t" => col + (8 - col % 8),
+            b"\r" => 0,
+            b"\x08" => col.saturating_sub(1),
+            _ => col + columns,
+        };
+        if pos != start && advance(col) > width {
+            if let Some(split) = last_blank.take() {
+                out.extend_from_slice(&line[start..split]);
+                out.push(b'\n');
+                start = split;
+                col = after;
+            }
+            if pos != start && advance(col) > width {
+                out.extend_from_slice(&line[start..pos]);
+                out.push(b'\n');
+                start = pos;
+                col = 0;
+            }
+        }
+        col = advance(col);
+        pos += raw.len();
+        if spaces && matches!(raw, b" " | b"\t") {
+            last_blank = Some(pos);
+            after = 0;
+        } else if last_blank.is_some() {
+            after = advance(after);
+        }
+    };
+    for chunk in line.utf8_chunks() {
+        for cluster in chunk.valid().graphemes(true) {
+            let columns = cluster.chars().map(char_display_width).sum::<u64>();
+            unit(cluster.as_bytes(), columns as usize);
+        }
+        for byte in chunk.invalid() {
+            unit(std::slice::from_ref(byte), 1);
+        }
+    }
+    out.extend_from_slice(&line[start..]);
+}
+
 #[inline(never)]
 pub fn fold(args: &[String], io: &Io, cwd: &Path) -> i32 {
     let mut width = 80usize;
@@ -553,6 +602,7 @@ pub fn fold(args: &[String], io: &Io, cwd: &Path) -> i32 {
     if files.is_empty() { files.push("-".into()); }
     let Some(mut out) = out_writer(io) else { return 1 };
     let mut st = 0;
+    let utf8 = !by_bytes && !is_c_locale_env();
     let mut chunk_buf = vec![0u8; 256 * 1024];
     let mut scratch = Vec::with_capacity(256 * 1024 + 32 * 1024);
     let fold_bytes = |mut cur: &[u8], dst: &mut Vec<u8>| {
@@ -703,7 +753,14 @@ pub fn fold(args: &[String], io: &Io, cwd: &Path) -> i32 {
             let chunk_has_ctrl = !by_bytes && memchr::memchr3(b'\t', b'\r', 0x08, chunk).is_some();
             let chunk_has_cr_bs = chunk_has_ctrl && memchr::memchr2(b'\r', 0x08, chunk).is_some();
             let mut start = 0usize;
-            if !chunk_has_ctrl {
+            if utf8 && !chunk.is_ascii() {
+                for nl in memchr::memchr_iter(b'\n', chunk) {
+                    fold_utf8(&chunk[start..nl], width, spaces, &mut scratch);
+                    scratch.push(b'\n');
+                    start = nl + 1;
+                }
+                fold_utf8(&chunk[start..], width, spaces, &mut scratch);
+            } else if !chunk_has_ctrl {
                 for nl in memchr::memchr_iter(b'\n', chunk) {
                     fold_bytes(&chunk[start..nl], &mut scratch);
                     scratch.push(b'\n');

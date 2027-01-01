@@ -23,4 +23,12 @@ The image uses its executable name for dispatch. Keep the selected links and fsh
 
 Cargo uses the local runtime/ crate and this checkout’s Cargo.lock. After cargo fetch --locked, builds and tests can run with --offline, without Git or a shell checkout. Keep the runtime version and sources identical across repositories when updating the shared code. The command launch adapter in src/shell.rs does not parse shell programs.
 
-The installer and cross-repository workflow regressions are maintained in fsh. Changes to command names also require updating its static completion data. MIT license, see LICENSE and NOTICE.
+The installer and shell integration tests are maintained in fsh. Changes to command names also require updating its static completion data. MIT license, see LICENSE and NOTICE.
+
+## Windows workflow tests
+
+[Workflow results, limitations and reproduction steps](docs/WORKFLOWS-v2.7.md) cover S201–S208. The tests use disposable directories and report skipped checks when a reference program, trusted share or permission is unavailable.
+
+~~~powershell
+python -B -X utf8 tests/workflows27.py ../fsh/target/release/flash-sh.exe target/release/fsh-tools.exe --jobs ../fsh/tests/windows -v
+~~~

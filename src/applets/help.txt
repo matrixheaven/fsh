@@ -4,7 +4,7 @@ awk,gawk [选项] '程序' [文件...]
   -F 分隔符       指定列分隔符，如 -F ','。不处理 CSV 引号转义。
   -v 名=值        在 BEGIN 之前赋值，可重复。
   -f 文件         从文件读取程序。-e 程序 直接添加代码。
-  --posix、--traditional  兼容模式。gawk 仍使用内置解释器，不包含全部 GNU 扩展。
+  --posix、--traditional  仅识别，不切换方言。gawk 使用同一解释器，不包含全部 GNU 扩展。
   --version       显示版本。未给文件时读取标准输入。
 示例
   printf 'A,2\nB,3\n' | awk -F, '{sum += $2} END {print sum}'  # 输出 5
@@ -125,12 +125,13 @@ dirname [-z] 路径...
 示例
   dirname 'src/main.rs'  # 输出 src
 
-dos2unix,unix2dos [--stdout] [文件...]
+dos2unix,unix2dos [--stdout] [文件...] | -n 输入 新文件
 转换 UTF-8 文本的换行符。dos2unix 将 CRLF 转成 LF，unix2dos 转成 CRLF。
-  不给文件时从标准输入读取。指定文件时必须加 --stdout。
-  结果写到标准输出，原文件保持不变。请将输出重定向到另一个文件。
+  默认从标准输入读取。用 --stdout 将文件转换到标准输出。不要重定向到源文件。
+  -n, --newfile 输入 新文件   一次转换一个文件。已有目标不会被覆盖。
+  输出目录须支持硬链接。含 NUL 或非法 UTF-8 的输入会报错。
 示例
-  dos2unix --stdout windows.txt > linux.txt
+  dos2unix -n windows.txt linux.txt
   unix2dos < linux.txt > windows-copy.txt
 
 du [选项] [路径...]
@@ -143,6 +144,7 @@ du [选项] [路径...]
   -L / -P / -H           跟随链接 / 不跟随 / 只跟随参数中的链接。
   -S                     不累加子目录。--threshold=大小 按大小筛选。
   --exclude=模式         排除匹配项。-X 文件 读取排除列表。
+  --time[=mtime]         显示各子树内的最近修改时间，包括目录本身。
   -0, --null             用 NUL 结束输出。--files0-from=文件 读取 NUL 分隔路径。
 示例
   du -sh .
@@ -166,7 +168,7 @@ envsubst [-v] [格式]
   envsubst -v '$HOME/$USER'
 
 expand [选项] [文件...]
-将制表符展开为空格。默认每 8 列设一个制表位。
+将制表符展开为空格。默认每 8 列设一个制表位。UTF-8 按显示宽度计算，C 区域按字节计。
   -t, --tabs N或列表  指定间距或制表位。-i, --initial 只转换行首空白区。
 示例
   printf 'a\tb\n' | expand -t 4
@@ -200,7 +202,7 @@ find [起点...] [条件和动作...]
 fold [选项] [文件...]
 把长行折成多行，默认宽度为 80。
   -w, --width N   指定宽度。-s, --spaces 尽量在空白处换行。
-  -b, --bytes     按字节数而非显示列计数。
+  -b, --bytes     按字节计。默认 UTF-8 模式保留完整字素，C 区域按单字节处理。
 示例
   printf 'one two three\n' | fold -s -w 8
 
@@ -307,7 +309,8 @@ ls [选项] [路径...]
   -t / -S / -X / -v     按时间 / 大小 / 扩展名 / 版本排序。-r 反序。-U 不排序。
   -u / -c               使用访问 / 状态变更时间。--full-time 显示完整时间。
   -I 模式 / --hide=模式  过滤名称。--group-directories-first 目录排在前面。
-  --color=auto 或 never 兼容接受，内置版不着色。
+  -i, --inode           显示文件号。无法取得的字段（如 Windows 用户 ID）显示为 ?。
+  --color[=方式]        目录和符号链接着色。可选 always（仅写 --color 时）、auto（仅终端）、never。
 示例
   ls -lah
   ls -lt src | head -n 10
@@ -360,7 +363,7 @@ nl [选项] [文件...]
 nohup 命令 [参数...]
 运行命令并处理终端挂断。输出连到终端时会尝试追加到 nohup.out。
   需要后台运行时在末尾加 &。建议显式指定日志文件。
-  Windows 作业生命周期仍可能使进程随宿主结束。
+  Windows 作业会在命令或宿主退出时清理后代进程。
 示例
   nohup sleep 10 > job.log 2>&1 &
 
@@ -483,7 +486,11 @@ sort [选项] [文件...]
   -t 字符         字段分隔符。-k 起点[,终点] 指定排序键，列号从 1 开始，可附 n、r 等。
   -b / -f         忽略开头空白 / 忽略大小写。-d 字典序。-i 忽略不可打印字符。
   -c / -C         检查是否有序 / 静默检查。-m 合并已排序文件。
-  -o 文件         写入指定文件。-z 用 NUL 分隔记录。
+  -o 文件         覆盖指定文件。-z 用 NUL 分隔记录。
+  --parallel=N    限制内存排序的工作线程数，小输入可能使用更少线程。
+  -S, --buffer-size=大小   分块排序，默认单位 KiB，支持后缀 b、K、M、G。
+  -T, --temporary-directory=目录   在最后指定的目录暂存，默认每块目标 8 MiB。
+  指定 -S 或 -T 会单线程归并。长行与额外开销可能让内存占用超过分块目标。
 示例
   printf '10\n2\n' | sort -n
   sort -t, -k2,2nr scores.csv
@@ -526,7 +533,8 @@ tail [选项] [文件...]
 
 tee [选项] [文件...]
 将标准输入同时写到标准输出和指定文件。默认覆盖文件。
-  -a, --append   追加到文件末尾。-i 仅兼容接受，不改变中断处理。
+  -a, --append   追加到文件末尾。
+  -i, --ignore-interrupts  让 tee 忽略 SIGINT（Windows 上的 Ctrl+C）。
   -p             仅对非管道写入错误发出警告。--output-error=exit 遇写入错误就退出。
 示例
   seq 5 | tee numbers.txt
@@ -537,7 +545,7 @@ timeout [选项] 时长 命令 [参数...]
   -s, --signal 信号       到期发送的信号，默认 TERM。
   -k, --kill-after 时长   首次发送信号后再等待多久才强制终止。
   --preserve-status       保留子命令状态。--verbose 显示信号信息。
-  --foreground            兼容接受，不额外改变终端控制方式。
+  --foreground            不支持。返回 125，不启动命令。
 示例
   timeout 2s sleep 5
   timeout -k 2s 30s cargo test
@@ -578,6 +586,7 @@ uniq [选项] [输入文件 [输出文件]]
 
 wc [选项] [文件...]
 统计文本，默认依次输出换行符数、单词数和字节数。
+  --total=方式  auto（默认）、always、never、only（只输出无标签的总计）。
   -l, --lines   换行符数，末行无换行符时不计入。-w 单词数。
   -c, --bytes   字节数。-m 字符数。-L 最长行的显示宽度。
   --files0-from=文件   从以 NUL 分隔的文件名清单读取路径，- 表示标准输入。

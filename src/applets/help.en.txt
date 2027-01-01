@@ -5,7 +5,7 @@ Read records and run a program. By default fields are separated by whitespace.
   -F SEP   Set the field separator. This does not handle CSV quoting.
   -v K=V   Assign a variable before BEGIN. Repeat for more variables.
   -f FILE  Read program text from FILE. -e CODE adds inline program text.
-  --posix, --traditional  Compatibility modes. --version prints the version.
+  --posix, --traditional  Accepted without switching dialects. --version prints the version.
   gawk uses the built-in interpreter with a subset of GNU extensions.
 Examples
   printf 'A,2\nB,3\n' | awk -F, '{sum += $2} END {print sum}'  # prints 5
@@ -126,12 +126,13 @@ Print the parent directory of each path. Print . when there is no directory comp
 Examples
   dirname 'src/main.rs'  # prints src
 
-dos2unix,unix2dos [--stdout] [FILE...]
+dos2unix,unix2dos [--stdout] [FILE...] | -n INPUT NEW_OUTPUT
 Convert UTF-8 line endings. dos2unix converts CRLF to LF and unix2dos converts LF to CRLF.
-  Read stdin by default. File operands require --stdout.
-  Output goes to stdout. Redirect to a different file to keep the original intact.
+  Read stdin by default. Use --stdout to stream files. Never redirect to the input file.
+  -n, --newfile INPUT NEW_OUTPUT  Convert one file without overwriting an existing name.
+  The output directory must support hard links. NUL and invalid UTF-8 are rejected.
 Examples
-  dos2unix --stdout windows.txt > linux.txt
+  dos2unix -n windows.txt linux.txt
   unix2dos < linux.txt > windows-copy.txt
 
 du [OPTIONS] [PATH...]
@@ -144,6 +145,7 @@ Report disk usage starting at the current directory by default.
   -L / -P / -H      Follow all links, none, or only command-line links.
   -S                Exclude subdirectory totals. --threshold=SIZE filters by size.
   --exclude=GLOB    Skip matching names. -X FILE reads exclusions.
+  --time[=mtime]    Show the latest modification time in each subtree, including the directory.
   -0, --null        End output with NUL. --files0-from=FILE reads NUL-separated paths.
 Examples
   du -sh .
@@ -167,7 +169,7 @@ Examples
   envsubst -v '$HOME/$USER'
 
 expand [OPTIONS] [FILE...]
-Convert tabs to spaces. Tab stops default to every eight columns.
+Convert tabs to spaces every eight columns. UTF-8 uses display widths, C counts bytes.
   -t, --tabs N or LIST  Set spacing or explicit stops. -i converts leading tabs only.
 Examples
   printf 'a\tb\n' | expand -t 4
@@ -201,7 +203,7 @@ Examples
 fold [OPTIONS] [FILE...]
 Wrap long lines at 80 columns by default.
   -w, --width N   Set width. -s prefers breaks at spaces.
-  -b, --bytes     Count bytes instead of display columns.
+  -b, --bytes     Count bytes. Default UTF-8 mode keeps graphemes together. C counts single bytes.
 Examples
   printf 'one two three\n' | fold -s -w 8
 
@@ -308,7 +310,8 @@ List files or directory contents. With no paths, list the current directory.
   -t / -S / -X / -v  Sort by time, size, extension or version. -r reverses. -U skips sorting.
   -u / -c           Use access or change time. --full-time shows full timestamps.
   -I GLOB / --hide=GLOB  Filter names. --group-directories-first puts directories first.
-  --color=auto and --color=never are accepted without adding color.
+  -i, --inode       Print the file ID. Unavailable fields such as Windows user IDs show ?.
+  --color[=WHEN]    Color directories and symlinks. Use always (default with flag), auto (terminal), or never.
 Examples
   ls -lah
   ls -lt src | head -n 10
@@ -361,7 +364,7 @@ Examples
 nohup COMMAND [ARG...]
 Run a command with hangup handling. Terminal output is redirected to nohup.out when possible.
   Append & to run in the background. Redirect explicitly to choose a log file.
-  On Windows, the host job lifetime may still limit the process lifetime.
+  Windows keeps descendants in a job until the command or its host exits.
 Examples
   nohup sleep 10 > job.log 2>&1 &
 
@@ -484,7 +487,11 @@ Sort lines by the entire line by default. With no files, read stdin.
   -t CHAR         Set the field separator. -k START[,END] selects a key from field 1 onward. Append n or r for ordering.
   -b / -f         Ignore leading blanks or case. -d uses dictionary order. -i ignores nonprinting characters.
   -c / -C         Check order with or without diagnostics. -m merges sorted files.
-  -o FILE         Write to FILE. -z separates records with NUL.
+  -o FILE         Overwrite FILE. -z separates records with NUL.
+  --parallel=N    Limit in-memory sorting workers. Small inputs can use fewer workers.
+  -S, --buffer-size=SIZE  Sort in blocks. Default unit KiB, suffix b, K, M or G.
+  -T, --temporary-directory=DIR  Use the last DIR for runs. Block target defaults to 8 MiB.
+  -S or -T uses single-threaded merging. Long lines and overhead can exceed SIZE.
 Examples
   printf '10\n2\n' | sort -n
   sort -t, -k2,2nr scores.csv
@@ -527,7 +534,8 @@ Examples
 
 tee [OPTIONS] [FILE...]
 Copy stdin to stdout and each named file. Existing files are overwritten by default.
-  -a, --append    Append instead. -i is accepted without changing interrupt handling.
+  -a, --append    Append instead of overwriting.
+  -i, --ignore-interrupts  Ignore SIGINT (Ctrl+C on Windows) in tee only.
   -p              Warn on non-pipe write errors. --output-error=exit stops on write errors.
 Examples
   seq 5 | tee numbers.txt
@@ -538,7 +546,7 @@ Limit command runtime. Use seconds or suffixes s, m, h, d. Timeout normally retu
   -s, --signal SIGNAL     Signal at timeout, default TERM.
   -k, --kill-after TIME   Wait this long after the first signal before forcing termination.
   --preserve-status       Keep the child status. --verbose reports signals.
-  --foreground            Accepted for compatibility without changing terminal control.
+  --foreground            Unsupported. Returns 125 without starting the command.
 Examples
   timeout 2s sleep 5
   timeout -k 2s 30s cargo test
@@ -579,6 +587,7 @@ Examples
 
 wc [OPTIONS] [FILE...]
 Count newlines, words and bytes by default, in that order.
+  --total=WHEN  auto (default), always, never, or only (totals without a label).
   -l, --lines   Count newlines. A final unterminated line adds none. -w counts words.
   -c, --bytes   Count bytes. -m counts characters. -L reports maximum display width.
   --files0-from=FILE   Read NUL-separated paths from FILE or use - for stdin.

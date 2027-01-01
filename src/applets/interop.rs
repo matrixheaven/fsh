@@ -96,11 +96,11 @@ fn nohup(args: &[String]) -> i32 {
             return code;
         }
     };
-    let start = |cmd: &mut std::process::Command, failed_create: &mut bool| -> io::Result<_> {
+    let result = (|| -> io::Result<std::process::ExitStatus> {
+        let mut streams = shell::Io::from_std();
         if io::stdin().is_terminal() {
-            cmd.stdin(std::process::Stdio::null());
+            streams.fds[0] = None;
         }
-        let mut log = None;
         if io::stdout().is_terminal() {
             let open = |p: &std::path::Path| {
                 let mut o = OpenOptions::new();
@@ -115,57 +115,51 @@ fn nohup(args: &[String]) -> i32 {
                 Some(h) => open(&path::resolve(&sh.cwd, &h)),
                 None => Err(e),
             })?;
-            cmd.stdout(file.try_clone()?);
-            log = Some(file);
+            streams.fds[1] = Some(std::sync::Arc::new(file));
         }
         if io::stderr().is_terminal() {
-            if let Some(file) = log {
-                cmd.stderr(file);
-            } else {
-                #[cfg(windows)]
-                {
-                    use std::os::windows::io::AsHandle;
-                    cmd.stderr(io::stdout().as_handle().try_clone_to_owned()?);
-                }
-                #[cfg(unix)]
-                {
-                    use std::os::fd::AsFd;
-                    cmd.stderr(io::stdout().as_fd().try_clone_to_owned()?);
-                }
-            }
+            streams.fds[2] = streams.fds[1].clone();
         }
         #[cfg(unix)]
         {
             use std::os::unix::process::CommandExt;
+            use std::process::Stdio;
+            let endpoint = |i: usize| -> io::Result<Stdio> {
+                Ok(match &streams.fds[i] {
+                    Some(file) => Stdio::from(file.try_clone()?),
+                    None => Stdio::null(),
+                })
+            };
+            cmd.stdin(endpoint(0)?)
+                .stdout(endpoint(1)?)
+                .stderr(endpoint(2)?);
             unsafe {
-                cmd.pre_exec(|| {
-                    if libc::signal(libc::SIGHUP, libc::SIG_IGN) == libc::SIG_ERR {
-                        return Err(io::Error::last_os_error());
-                    }
-                    Ok(())
-                });
+                if libc::signal(libc::SIGHUP, libc::SIG_IGN) == libc::SIG_ERR {
+                    return Err(io::Error::last_os_error());
+                }
             }
+            // Replace the wrapper so signals and status belong to the real command.
+            Err(cmd.exec())
         }
         #[cfg(windows)]
         {
-            use std::os::windows::process::CommandExt;
-            cmd.creation_flags(
-                windows_sys::Win32::System::Threading::CREATE_NEW_PROCESS_GROUP
-                    | windows_sys::Win32::System::Threading::CREATE_NO_WINDOW,
-            );
+            // Detach only this wrapper, after replacing console endpoints. Use
+            // the standard supervised launch so a killed wrapper or a short-lived
+            // root cannot leave unowned descendants on the host.
+            unsafe {
+                windows_sys::Win32::System::Console::FreeConsole();
+            }
+            let mut child = shell::spawn_with_io_keep(
+                &mut cmd,
+                &streams,
+                crate::proc::CommandKind::External,
+                Some(false),
+            )?;
+            let result = child.wait();
+            crate::proc::unregister(child.id());
+            result
         }
-        // Separate a launch failure from errors waiting for a running script.
-        let mut child = cmd.spawn().inspect_err(|_| *failed_create = true)?;
-        child.wait()
-    };
-    #[cfg(windows)]
-    let result = if crate::powershell::script(&cmd) {
-        crate::powershell::launch(&cmd, start)
-    } else {
-        start(&mut cmd, &mut false)
-    };
-    #[cfg(not(windows))]
-    let result = start(&mut cmd, &mut false);
+    })();
     match result {
         Ok(st) => crate::proc::status_code(st),
         Err(e) => {

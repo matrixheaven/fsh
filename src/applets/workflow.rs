@@ -1,7 +1,7 @@
 use super::{err_io, err_msg, err_unrec_opt};
 use crate::{path, shell::Io};
 use std::fs::File;
-use std::io::{self, BufRead, BufReader};
+use std::io::{self, BufRead, BufReader, BufWriter, Write};
 use std::path::Path;
 use unicode_segmentation::UnicodeSegmentation;
 
@@ -61,8 +61,46 @@ fn transform(
     }
 }
 
+// Publish only a complete conversion. A hard link creates the requested new
+// name atomically and fails if an existing file or link won a race with us.
+fn convert_new(name: &str, src: &str, dst: &str, cwd: &Path) -> io::Result<()> {
+    let dest = path::resolve_checked(cwd, dst)?;
+    if dest.symlink_metadata().is_ok() {
+        return Err(io::ErrorKind::AlreadyExists.into());
+    }
+    let source = File::open(path::resolve_checked(cwd, src)?)?;
+    if !source.metadata()?.is_file() {
+        return Err(io::Error::other("expected a regular input file"));
+    }
+    let mut tmp = dest.clone();
+    for n in 0..64 {
+        tmp.set_file_name(format!(".fsh-convert-{}-{n}", std::process::id()));
+        let output = match crate::umask::open_create(
+            &tmp,
+            std::fs::OpenOptions::new().write(true).create_new(true),
+        ) {
+            Ok(output) => output,
+            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e),
+        };
+        let result = (|| {
+            let mut writer = BufWriter::new(output);
+            transform(&mut BufReader::new(source), name, |row| {
+                writer.write_all(row)
+            })?;
+            writer.flush()?;
+            drop(writer);
+            std::fs::hard_link(&tmp, &dest)
+        })();
+        let cleanup = std::fs::remove_file(&tmp);
+        return result.and(cleanup);
+    }
+    Err(io::ErrorKind::AlreadyExists.into())
+}
+
 pub fn run(name: &str, args: &[String], io: &Io, cwd: &Path) -> i32 {
     let mut stdout = name == "rev";
+    let mut new_file = false;
     let mut done = false;
     let mut files = Vec::new();
     for a in args {
@@ -72,17 +110,31 @@ pub fn run(name: &str, args: &[String], io: &Io, cwd: &Path) -> i32 {
                 let msg = if name == "rev" {
                     "Usage: rev [FILE|-]...\nReverse each UTF-8 line by grapheme cluster.\n"
                 } else {
-                    "Usage: dos2unix|unix2dos [--stdout] [FILE|-]...\nConvert UTF-8 line endings to stdout. FILE operands require --stdout.\nNeither command modifies files in place.\n"
+                    "Usage: dos2unix|unix2dos [--stdout] [FILE|-]...\nConvert UTF-8 line endings to stdout. Use --stdout or -n INPUT NEW_OUTPUT.\nNeither command modifies files in place.\n"
                 };
                 return if io.out(msg) { 0 } else { 141 };
             }
             "--stdout" if !done => stdout = true,
+            "-n" | "--newfile" if !done && name != "rev" => new_file = true,
             a if !done && a.starts_with('-') && a != "-" => {
                 err_unrec_opt(io, name, a);
                 return 1;
             }
             a => files.push(a),
         }
+    }
+    if new_file {
+        if stdout || files.len() != 2 || files.contains(&"-") {
+            err_msg(io, name, "expected -n INPUT NEW_OUTPUT without --stdout");
+            return 1;
+        }
+        return match convert_new(name, files[0], files[1], cwd) {
+            Ok(()) => 0,
+            Err(e) => {
+                err_io(io, name, &format!("{} -> {}", files[0], files[1]), &e);
+                1
+            }
+        };
     }
     if !stdout && files.iter().any(|&a| a != "-") {
         err_msg(

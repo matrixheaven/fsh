@@ -55,6 +55,11 @@ pub fn run(sh: &mut Shell, argv: &[String], temps: &[(String, String)], io: &Io)
             } else if a == "--verbose" {
                 verbose = true;
             } else if a == "--foreground" {
+                err(crate::messages::tr(
+                    "不支持 --foreground，去掉此参数可让 timeout 管理整个子进程组",
+                    "--foreground is unavailable. Omit it to supervise the entire process tree",
+                ));
+                return 125;
             } else if a == "--signal" {
                 i += 1;
                 match argv.get(i).and_then(|v| parse_signal(v)) {

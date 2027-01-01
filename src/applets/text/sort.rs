@@ -1,3 +1,4 @@
+mod spill;
 use super::*;
 
 // ========================================================================= sort
@@ -977,8 +978,7 @@ fn topk_push(data: &[u8], heap: &mut Vec<PlainRec>, k: usize, rec: PlainRec, rev
     }
 }
 
-fn sort_plain_records(data: &[u8], recs: &mut Vec<PlainRec>, rev: bool, limit: Option<usize>, unique: bool) {
-    let avail = std::thread::available_parallelism().map_or(1, |n| n.get());
+fn sort_plain_records(data: &[u8], recs: &mut Vec<PlainRec>, rev: bool, limit: Option<usize>, unique: bool, avail: usize) {
     let depth = if recs.len() >= 262_144 && avail >= 8 {
         3
     } else if recs.len() >= 65_536 && avail >= 4 {
@@ -1867,6 +1867,9 @@ pub fn sort_limit_with_ctx(args: &[String], limit: Option<usize>, io: &Io, cwd: 
     let mut check = false;
     let mut check_quiet = false;
     let mut merge = false;
+    let mut workers = usize::MAX;
+    let mut buffer = None;
+    let mut temp_dir = None;
     let mut zero = false;
     let mut out_file: Option<String> = None;
     let mut files0_from: Option<String> = None;
@@ -1933,9 +1936,31 @@ pub fn sort_limit_with_ctx(args: &[String], limit: Option<usize>, io: &Io, cwd: 
                 else if v.len() == 1 { delim = Some(v.as_bytes()[0]); }
                 else if v.is_empty() { io.err("sort: empty tab\n"); return 2; }
                 else { io.errf(format_args!("sort: multi-character tab '{}'\n", v)); return 2; }
-            } else if a.starts_with("--buffer-size") || a.starts_with("--parallel") || a.starts_with("--temporary-directory") {
-                if !a.contains('=') { i += 1; }
-            } else if !a.starts_with("--") {
+            } else if let Some(long) = a.strip_prefix("--") {
+                let (option, inline) = long.split_once('=').map_or((long, None), |(k,v)| (k, Some(v)));
+                if !matches!(option, "buffer-size" | "parallel" | "temporary-directory") {
+                    crate::applets::err_unrec_opt(io, "sort", a);
+                    return 2;
+                }
+                let value = inline.or_else(|| { i += 1; args.get(i).map(String::as_str) }).unwrap_or("");
+                match option {
+                    "parallel" => {
+                        let Some(n) = value.parse::<usize>().ok().filter(|&n| n > 0) else {
+                            crate::applets::err_arg_for(io, "sort", value, "--parallel");
+                            return 2;
+                        };
+                        workers = n;
+                    }
+                    "buffer-size" => {
+                        let Some(size) = spill::size(value) else {
+                            crate::applets::err_arg_for(io, "sort", value, "--buffer-size");
+                            return 2;
+                        };
+                        buffer = Some(size);
+                    }
+                    _ => temp_dir = Some(value),
+                }
+            } else {
                 let bs = a.as_bytes();
                 let mut k = 1;
                 while k < bs.len() {
@@ -1988,16 +2013,23 @@ pub fn sort_limit_with_ctx(args: &[String], limit: Option<usize>, io: &Io, cwd: 
                             break;
                         }
                         b'S' | b'T' => {
-                            if k + 1 == bs.len() { i += 1; }
+                            let value = if k + 1 < bs.len() { &a[k + 1..] }
+                                else { i += 1; args.get(i).map_or("", String::as_str) };
+                            if bs[k] == b'S' {
+                                let Some(size) = spill::size(value) else {
+                                    crate::applets::err_arg_for(io, "sort", value, "-S");
+                                    return 2;
+                                };
+                                buffer = Some(size);
+                            } else {
+                                temp_dir = Some(value);
+                            }
                             break;
                         }
                         c => { crate::applets::err_invalid_opt(io, "sort", c as char); return 2; }
                     }
                     k += 1;
                 }
-            } else {
-                crate::applets::err_unrec_opt(io, "sort", a);
-                return 2;
             }
         } else {
             files.push(a.to_string());
@@ -2031,6 +2063,55 @@ pub fn sort_limit_with_ctx(args: &[String], limit: Option<usize>, io: &Io, cwd: 
     if files.is_empty() && files0_from.is_none() { files.push("-".into()); }
     let sep = if zero { 0u8 } else { b'\n' };
 
+    stable |= unique;
+
+    let rand_seed = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos() as u64
+        ^ ((std::process::id() as u64) << 32)
+        ^ (&keys as *const Vec<KeySpec> as u64);
+
+    let last_rev = gflags.reverse;
+    let cmp_keys = |a: &[u8], b: &[u8]| -> Ordering {
+        if keys.is_empty() {
+            PreKey::build(a, &gflags, rand_seed, num_loc).cmp_with(&PreKey::build(b, &gflags, rand_seed, num_loc), gflags.reverse, num_loc)
+        } else {
+            for ks in &keys {
+                let fl = if ks.has_own_flags { &ks.flags } else { &gflags };
+                let ka = extract_key(a, ks, delim, fl.ignore_blanks);
+                let kb = extract_key(b, ks, delim, fl.ignore_blanks);
+                let ord = PreKey::build(ka, fl, rand_seed, num_loc).cmp_with(&PreKey::build(kb, fl, rand_seed, num_loc), fl.reverse, num_loc);
+                if ord != Ordering::Equal { return ord; }
+            }
+            Ordering::Equal
+        }
+    };
+    let cmp_full = |a: &[u8], b: &[u8]| -> Ordering {
+        let ord = cmp_keys(a, b);
+        if ord != Ordering::Equal || stable {
+            ord
+        } else {
+            let lr = a.cmp(b);
+            if last_rev { lr.reverse() } else { lr }
+        }
+    };
+    if temp_dir == Some("") {
+        io.err("sort: missing temporary directory\n");
+        return 2;
+    }
+    if buffer.is_some() || temp_dir.is_some() {
+        let dir = temp_dir.map_or_else(std::env::temp_dir, |p| path::resolve(cwd, p));
+        let opts = spill::Settings {
+            sep, merge, unique, check, check_quiet,
+            dir, target: buffer.unwrap_or(8 * 1024 * 1024),
+        };
+        return spill::run(&opts, &files, out_file, io, cwd, &cmp_full);
+    }
+    // Empty --files0-from still needs to create or truncate -o, without
+    // falling through into the single-buffer optimization.
+    if files.is_empty() {
+        if check { return 0; }
+        return write_sort_out(out_file, io, cwd, &mut |w| w.flush());
+    }
+    let avail = std::thread::available_parallelism().map_or(1, |n| n.get()).min(workers);
     let mut bufs: Vec<Vec<u8>> = Vec::with_capacity(files.len());
     for f in &files {
         match read_all_input(f, io, cwd, "sort") {
@@ -2083,7 +2164,6 @@ pub fn sort_limit_with_ctx(args: &[String], limit: Option<usize>, io: &Io, cwd: 
                 if start < data.len() {
                     v.push(make_fold_rec(data, start, data.len() - start));
                 }
-                let avail = std::thread::available_parallelism().map_or(1, |n| n.get());
                 let depth = if v.len() >= 262_144 && avail >= 8 { 3 }
                     else if v.len() >= 65_536 && avail >= 4 { 2 }
                     else if v.len() >= 32_768 && avail >= 2 { 1 }
@@ -2157,7 +2237,7 @@ pub fn sort_limit_with_ctx(args: &[String], limit: Option<usize>, io: &Io, cwd: 
                 if top_k.is_some() {
                     par_sort_plain(data, &mut v, &mut [], 0, gflags.reverse);
                 } else {
-                    sort_plain_records(data, &mut v, gflags.reverse, eff_limit, unique);
+                    sort_plain_records(data, &mut v, gflags.reverse, eff_limit, unique, avail);
                 }
                 v
             };
@@ -2185,36 +2265,6 @@ pub fn sort_limit_with_ctx(args: &[String], limit: Option<usize>, io: &Io, cwd: 
             else { lines.extend(split_records(b, sep)); }
         }
     }
-    stable |= unique;
-
-    let rand_seed = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos() as u64
-        ^ ((std::process::id() as u64) << 32)
-        ^ (&lines as *const Vec<&[u8]> as u64);
-
-    let last_rev = gflags.reverse;
-    let cmp_keys = |a: &[u8], b: &[u8]| -> Ordering {
-        if keys.is_empty() {
-            PreKey::build(a, &gflags, rand_seed, num_loc).cmp_with(&PreKey::build(b, &gflags, rand_seed, num_loc), gflags.reverse, num_loc)
-        } else {
-            for ks in &keys {
-                let fl = if ks.has_own_flags { &ks.flags } else { &gflags };
-                let ka = extract_key(a, ks, delim, fl.ignore_blanks);
-                let kb = extract_key(b, ks, delim, fl.ignore_blanks);
-                let ord = PreKey::build(ka, fl, rand_seed, num_loc).cmp_with(&PreKey::build(kb, fl, rand_seed, num_loc), fl.reverse, num_loc);
-                if ord != Ordering::Equal { return ord; }
-            }
-            Ordering::Equal
-        }
-    };
-    let cmp_full = |a: &[u8], b: &[u8]| -> Ordering {
-        let ord = cmp_keys(a, b);
-        if ord != Ordering::Equal || stable {
-            ord
-        } else {
-            let lr = a.cmp(b);
-            if last_rev { lr.reverse() } else { lr }
-        }
-    };
     // Check mode (-c / -C) uses the same tie-break as sorting and merging.
     if check {
         if plain_bytes {
@@ -2420,7 +2470,6 @@ pub fn sort_limit_with_ctx(args: &[String], limit: Option<usize>, io: &Io, cwd: 
     } else {
         let width = keys.len().max(1);
         let single = keys.first().filter(|k| k.has_own_flags).map_or(&gflags, |k| &k.flags);
-        let avail = std::thread::available_parallelism().map_or(1, |n| n.get());
         let par_depth = |n: usize| -> u8 {
             if n >= 262_144 && avail >= 8 { 3 }
             else if n >= 65_536 && avail >= 4 { 2 }

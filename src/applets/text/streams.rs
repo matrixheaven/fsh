@@ -7,6 +7,7 @@ pub fn tee(args: &[String], io: &Io, cwd: &Path) -> i32 {
     #[derive(Clone, Copy, PartialEq, Eq)]
     enum TeeErr { Default, Warn, WarnNopipe, Exit, ExitNopipe }
     let mut append = false;
+    let mut ignore_interrupts = false;
     let mut mode = TeeErr::Default;
     let mut files = Vec::new();
     let mut done = false;
@@ -14,7 +15,7 @@ pub fn tee(args: &[String], io: &Io, cwd: &Path) -> i32 {
         if !done && a == "--" { done = true; }
         else if !done && a.starts_with('-') && a != "-" {
             if a == "-a" || a == "--append" { append = true; }
-            else if a == "-i" || a == "--ignore-interrupts" {}
+            else if a == "-i" || a == "--ignore-interrupts" { ignore_interrupts = true; }
             else if a == "-p" || a == "--output-error" || a == "--output-error=warn-nopipe" { mode = TeeErr::WarnNopipe; }
             else if a == "--output-error=warn" { mode = TeeErr::Warn; }
             else if a == "--output-error=exit" { mode = TeeErr::Exit; }
@@ -26,7 +27,7 @@ pub fn tee(args: &[String], io: &Io, cwd: &Path) -> i32 {
                 for c in a[1..].chars() {
                     match c {
                         'a' => append = true,
-                        'i' => {}
+                        'i' => ignore_interrupts = true,
                         'p' => mode = TeeErr::WarnNopipe,
                         _ => { crate::applets::err_invalid_opt(io, "tee", c); return 1; }
                     }
@@ -38,6 +39,33 @@ pub fn tee(args: &[String], io: &Io, cwd: &Path) -> i32 {
         } else {
             files.push(a.clone());
         }
+    }
+    #[cfg(windows)]
+    static CTRL_C: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    #[cfg(windows)]
+    unsafe extern "system" fn interrupt(event: u32) -> i32 {
+        if event != 0 { return 0; }
+        CTRL_C.store(true, std::sync::atomic::Ordering::Release);
+        1
+    }
+    // Each tee is a standalone process. Never change the parent shell's handler.
+    if ignore_interrupts {
+        #[cfg(windows)]
+        let failed = unsafe {
+            use windows_sys::Win32::System::Console::SetConsoleCtrlHandler;
+            SetConsoleCtrlHandler(None, 0) == 0 || SetConsoleCtrlHandler(Some(interrupt), 1) == 0
+        };
+        #[cfg(unix)]
+        let failed = unsafe { libc::signal(libc::SIGINT, libc::SIG_IGN) == libc::SIG_ERR };
+        if failed {
+            crate::applets::err_io(io, "tee", "SIGINT", &std::io::Error::last_os_error());
+            return 1;
+        }
+    }
+    // Observe EPIPE in userspace so -p can still finish writing other outputs.
+    #[cfg(unix)]
+    if mode != TeeErr::Default {
+        unsafe { libc::signal(libc::SIGPIPE, libc::SIG_IGN); }
     }
     let exit_on_err = matches!(mode, TeeErr::Exit | TeeErr::ExitNopipe);
     let ignore_pipe = matches!(mode, TeeErr::WarnNopipe | TeeErr::ExitNopipe);
@@ -86,8 +114,21 @@ pub fn tee(args: &[String], io: &Io, cwd: &Path) -> i32 {
         *st = 1;
         if exit_on_err { Some(1) } else { None }
     };
+    // Console ReadFile can return zero on Ctrl+C. The handler runs on another
+    // thread, possibly just after the read. Never retry actual pipe EOF.
+    #[cfg(windows)]
+    let console = ignore_interrupts && std::io::IsTerminal::is_terminal(inp);
     while alive_count > 0 {
         let n = match inp.read(&mut buf) {
+            #[cfg(windows)]
+            Ok(0) if console => {
+                let until = std::time::Instant::now() + Duration::from_millis(100);
+                while !CTRL_C.swap(false, std::sync::atomic::Ordering::AcqRel) {
+                    if std::time::Instant::now() >= until { return st; }
+                    std::thread::sleep(Duration::from_millis(1));
+                }
+                continue;
+            }
             Ok(0) => break,
             Ok(n) => n,
             Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
