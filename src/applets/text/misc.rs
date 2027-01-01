@@ -189,14 +189,24 @@ pub fn yes(args: &[String], io: &Io) -> i32 {
 
 // ========================================================================= expand
 
-struct ExpandTabs {
+pub(crate) struct ExpandTabs {
     stops: Vec<u64>,
     extend: Option<u64>,
     increment: Option<u64>,
 }
 
 impl ExpandTabs {
-    fn spaces_at(&self, col: u64) -> u64 {
+    pub(crate) fn for_unexpand(spec: &str) -> Option<Self> {
+        let mut tabs = Self { stops: vec![], extend: None, increment: None };
+        parse_expand_tabs(spec, &mut tabs.stops, &mut tabs.extend, &mut tabs.increment, &Io::default()).then_some(tabs)
+    }
+
+    pub(crate) fn exhausted(&self, col: u64) -> bool {
+        self.stops.len() > 1 && self.extend.is_none() && self.increment.is_none()
+            && self.stops.last().is_some_and(|&last| col >= last)
+    }
+
+    pub(crate) fn spaces_at(&self, col: u64) -> u64 {
         if self.stops.is_empty() {
             if let Some(ext) = self.extend {
                 return ext - (col % ext);

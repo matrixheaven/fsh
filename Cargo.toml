@@ -1,4 +1,5 @@
 [package]
+default-run = "fsh-tools"
 name = "fsh-tools"
 version = "2.7.0"
 edition = "2021"
@@ -22,6 +23,8 @@ regex = { version = "1", default-features = false, features = ["std", "perf", "u
 rustc-hash = "2"
 md-5 = { version = "0.11", default-features = false }
 sha2 = { version = "0.11", default-features = false }
+sha1 = { version = "0.11", default-features = false }
+data-encoding = "2.12"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
@@ -50,3 +53,6 @@ opt-level = 3
 [profile.dev]
 debug = 0
 opt-level = 1
+
+[profile.release.package.sha1]
+opt-level = 3

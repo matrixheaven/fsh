@@ -1,0 +1,28 @@
+{
+  "version": "2.7.0",
+  "owner": "Copyright (c) 2026 LarryE135 and fsh-tools contributors",
+  "source": "https://github.com/matrixheaven/fsh-tools (checkout the listed revision, then cargo build --locked --release)",
+  "changes": "Derived from https://github.com/LarryE135/fl-bash v1.2.3. Separate PATH programs, Windows Unicode I/O, optional checksum, text and file commands. No vendored uutils code.",
+  "distribution": "Windows user, no elevation. MIT, retain LICENSE and NOTICE. Rust dependencies as locked in Cargo.lock, unmodified. PATH alternatives are external and unmanaged.",
+  "native": [
+    "Windows kernel32 and user32 APIs are supplied by Windows. Setup uses the system .NET Framework 4.x. No external data files or upstream CLI binaries are bundled."
+  ],
+  "assets": [],
+  "crates": {
+    "data-encoding": [
+      "2.12.0",
+      "https://github.com/ia0/data-encoding/tree/3dbc50e85c25cb4782552c6e84d0079a8a2b0c12/lib",
+      "base32"
+    ],
+    "sha1": [
+      "0.11.0",
+      "https://github.com/RustCrypto/hashes/tree/2f00175af936de46b3ddefe65c4de93cb4e876e4/sha1",
+      "sha1sum"
+    ],
+    "sha2": [
+      "0.11.1",
+      "https://github.com/RustCrypto/hashes/tree/138dc5a05b93f8e49cda177fc6cfd7cc43673e5d/sha2",
+      "sha512sum, sha256sum"
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 # fsh-tools
 
-Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See [tools.txt](tools.txt) for all 71 entry points. The Windows installer in the main repository selects all commands by default. A shell-only installation has no tools image.
+Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See [tools.txt](tools.txt) for the 71 default entry points and [components.json](components.json) for the eight opt-in commands. The Windows installer preserves selection on upgrade. A shell-only installation has no tools image.
 
-## Planned additions
+## Optional commands
 
 [Roadmap 2.8](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) tracks [command proposals](tools/) and [library evaluations](integrations/). These directories contain planning notes only. The installer still uses [tools.txt](tools.txt).
 
@@ -27,7 +27,7 @@ The image uses its executable name for dispatch. Keep the selected links and fsh
 
 The tools write UTF-8 text to the Windows console through `WriteConsoleW`. They leave the shared code page unchanged. The console writer joins split UTF-8 characters and displays malformed input as U+FFFD. Pipes and redirected files bypass the console writer, so binary data stays intact.
 
-After staging the full installation, run the [console regression](https://github.com/matrixheaven/fsh/blob/main/tests/windows/tool_encoding.py) from this directory. It checks all 71 commands in English and Chinese on code pages 936 and 65001.
+After staging the full installation, run the [console regression](https://github.com/matrixheaven/fsh/blob/main/tests/windows/tool_encoding.py) from this directory. It checks the staged commands in English and Chinese on code pages 936 and 65001.
 
 ~~~powershell
 python -B -X utf8 ../fsh/tests/windows/tool_encoding.py target/test-install/fsh.exe --bin target/test-install/bin --all-tools

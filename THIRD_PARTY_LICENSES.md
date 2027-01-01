@@ -12,6 +12,7 @@
 | cpufeatures | 0.3.1 | fsh-tools | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils |
 | crc32fast | 1.5.6 | fsh-tools | MIT OR Apache-2.0 | https://github.com/srijs/rust-crc32fast |
 | crypto-common | 0.2.2 | fsh-tools | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
+| data-encoding | 2.12.0 | fsh-tools | MIT | https://github.com/ia0/data-encoding |
 | digest | 0.11.3 | fsh-tools | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
 | flate2 | 1.1.11 | fsh-tools | MIT OR Apache-2.0 | https://github.com/rust-lang/flate2-rs |
 | hybrid-array | 0.4.15 | fsh-tools | MIT OR Apache-2.0 | https://github.com/RustCrypto/hybrid-array |
@@ -23,6 +24,7 @@
 | regex-automata | 0.4.19 | fsh-tools | MIT OR Apache-2.0 | https://github.com/rust-lang/regex |
 | regex-syntax | 0.8.12 | fsh-tools | MIT OR Apache-2.0 | https://github.com/rust-lang/regex |
 | rustc-hash | 2.1.3 | fsh-tools | Apache-2.0 OR MIT | https://github.com/rust-lang/rustc-hash |
+| sha1 | 0.11.0 | fsh-tools | MIT OR Apache-2.0 | https://github.com/RustCrypto/hashes |
 | sha2 | 0.11.1 | fsh-tools | MIT OR Apache-2.0 | https://github.com/RustCrypto/hashes |
 | simd-adler32 | 0.3.10 | fsh-tools | MIT | https://github.com/mcountryman/simd-adler32 |
 | typenum | 1.20.1 | fsh-tools | MIT OR Apache-2.0 | https://github.com/paholg/typenum |

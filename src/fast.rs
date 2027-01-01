@@ -193,8 +193,8 @@ pub fn try_run_stateless(argv: &[String], cwd: &Path, tz: Option<&str>, io: &Io)
         "diff" => Some(crate::applets::diff::run(args.to_vec(), io, cwd.to_path_buf())),
         "jq" if !jq_needs_shell_env(args) => Some(crate::applets::jq::run(args.to_vec(), io, cwd.to_path_buf())),
         "cygpath" | "winpath" | "unixpath" => Some(crate::path::cygpath_as(&argv[0], args, io, cwd)),
-        "md5sum" => Some(crate::applets::sums::run(crate::applets::sums::Algo::Md5, args.to_vec(), io, cwd.to_path_buf())),
-        "sha256sum" => Some(crate::applets::sums::run(crate::applets::sums::Algo::Sha256, args.to_vec(), io, cwd.to_path_buf())),
+        "md5sum" => Some(crate::applets::sums::run(crate::applets::sums::Algo::MD5, args.to_vec(), io, cwd.to_path_buf())),
+        "sha256sum" => Some(crate::applets::sums::run(crate::applets::sums::Algo::SHA256, args.to_vec(), io, cwd.to_path_buf())),
         "nproc" => Some(small::nproc_with_omp(args, io, tz)),
         "cmp" => Some(small::cmp_with_locale(args, io, cwd, tz == Some("C"))),
         "find" if !find_needs_subprocess(args) => {

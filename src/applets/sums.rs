@@ -1,4 +1,4 @@
-//! Self-written `md5sum` / `sha256sum` (GNU output format, `-c` check mode).
+//! Shared MD5, SHA-1, SHA-256 and SHA-512 front end (GNU output format, `-c` check mode).
 //! Replaces the uutils versions, which pull in a large checksum framework (dozens of CRC
 //! tables, BLAKE2/3, SHA-3, SM3) that flash-sh never uses.
 use crate::shell::Io;
@@ -6,24 +6,20 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 #[derive(Clone, Copy)]
-pub enum Algo {
-    Md5,
-    Sha256,
+pub struct Algo {
+    name: &'static str,
+    tag: &'static str,
+    len: usize,
+    hash: fn(&mut dyn Read) -> std::io::Result<String>,
 }
 
 impl Algo {
-    fn name(self) -> &'static str {
-        match self {
-            Algo::Md5 => "md5sum",
-            Algo::Sha256 => "sha256sum",
-        }
-    }
-    fn hex_len(self) -> usize {
-        match self {
-            Algo::Md5 => 32,
-            Algo::Sha256 => 64,
-        }
-    }
+    fn name(self) -> &'static str { self.name }
+    fn hex_len(self) -> usize { self.len }
+    pub const MD5: Self = Self { name: "md5sum", tag: "MD5", len: 32, hash: digest::<md5::Md5> };
+    pub const SHA256: Self = Self { name: "sha256sum", tag: "SHA256", len: 64, hash: digest::<sha2::Sha256> };
+    pub const SHA1: Self = Self { name: "sha1sum", tag: "SHA1", len: 40, hash: digest::<sha1::Sha1> };
+    pub const SHA512: Self = Self { name: "sha512sum", tag: "SHA512", len: 128, hash: digest::<sha2::Sha512> };
 }
 
 fn hex(b: &[u8]) -> String {
@@ -37,33 +33,15 @@ fn hex(b: &[u8]) -> String {
 }
 
 #[inline(never)]
-fn digest(algo: Algo, r: &mut dyn Read) -> std::io::Result<String> {
-    use md5::Digest;
+fn digest<D: md5::Digest>(r: &mut dyn Read) -> std::io::Result<String> {
     let mut buf = vec![0u8; 256 * 1024];
-    match algo {
-        Algo::Md5 => {
-            let mut h = md5::Md5::new();
-            loop {
-                let n = r.read(&mut buf)?;
-                if n == 0 {
-                    break;
-                }
-                h.update(&buf[..n]);
-            }
-            Ok(hex(&h.finalize()))
-        }
-        Algo::Sha256 => {
-            let mut h = sha2::Sha256::new();
-            loop {
-                let n = r.read(&mut buf)?;
-                if n == 0 {
-                    break;
-                }
-                h.update(&buf[..n]);
-            }
-            Ok(hex(&h.finalize()))
-        }
+    let mut h = D::new();
+    loop {
+        let n = r.read(&mut buf)?;
+        if n == 0 { break; }
+        h.update(&buf[..n]);
     }
+    Ok(hex(&h.finalize()))
 }
 
 fn is_dev_stdin(p: &str) -> bool {
@@ -86,7 +64,7 @@ impl Ctx<'_> {
             return match self.io.fds[0].as_deref() {
                 Some(f) => {
                     let mut f = f;
-                    digest(self.algo, &mut f).map_err(|e| (false, crate::shell::io_err_text(&e)))
+                    (self.algo.hash)(&mut f).map_err(|e| (false, crate::shell::io_err_text(&e)))
                 }
                 None => Err((false, "Bad file descriptor".into())),
             };
@@ -97,7 +75,7 @@ impl Ctx<'_> {
         }
         let mut f = std::fs::File::open(&p)
             .map_err(|e| (e.kind() == std::io::ErrorKind::NotFound, crate::shell::io_err_text(&e)))?;
-        digest(self.algo, &mut f).map_err(|e| (false, crate::shell::io_err_text(&e)))
+        (self.algo.hash)(&mut f).map_err(|e| (false, crate::shell::io_err_text(&e)))
     }
     fn hash_operand(&self, name: &str) -> Result<String, String> {
         self.hash_operand_kind(name).map_err(|(_, e)| e)
@@ -229,10 +207,7 @@ pub fn run(algo: Algo, args: Vec<String>, io: &Io, cwd: PathBuf) -> i32 {
     };
     let mut out = std::io::BufWriter::new(&*out_fd);
     let mut st = 0;
-    let algo_upper = match algo {
-        Algo::Md5 => "MD5",
-        Algo::Sha256 => "SHA256",
-    };
+    let algo_upper = algo.tag;
     if !check {
         let eol: &[u8] = if zero { b"\0" } else { b"\n" };
         for f in &files {
@@ -262,7 +237,8 @@ pub fn run(algo: Algo, args: Vec<String>, io: &Io, cwd: PathBuf) -> i32 {
         }
         return match out.flush() {
             Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => 141,
-            _ => st,
+            Err(_) => 1,
+            Ok(()) => st,
         };
     }
     // --check
@@ -362,7 +338,9 @@ pub fn run(algo: Algo, args: Vec<String>, io: &Io, cwd: PathBuf) -> i32 {
                 }
             }
         }
-        let _ = out.flush();
+        if let Err(e) = out.flush() {
+            return if e.kind() == std::io::ErrorKind::BrokenPipe { 141 } else { 1 };
+        }
         if valid_lines == 0 {
             ctx.errf(format_args!("{}: no properly formatted checksum lines found", disp_list));
             overall_fail = true;

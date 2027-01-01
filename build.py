@@ -1,8 +1,9 @@
 """Build the standalone image and optionally stage an isolated PATH fixture."""
 
-
 import argparse
 import os
+import json
+import hashlib
 from pathlib import Path
 import shutil
 import subprocess as sp
@@ -14,6 +15,11 @@ parser.add_argument(
     "--stage-shell",
     type=Path,
     help="Build an isolated target/test-install tree with all commands",
+)
+parser.add_argument(
+    "--all-tools",
+    action="store_true",
+    help="Include opt-in components in the test tree",
 )
 args = parser.parse_args()
 names = (root / "tools.txt").read_text("utf8").split()
@@ -29,21 +35,37 @@ sp.run(
 )
 if not args.test:
     suffix = ".exe" if os.name == "nt" else ""
-    shutil.copy2(
-        root / "target/release" / ("fsh-tools" + suffix),
-        root / "target" / ("fsh-tools" + suffix),
-    )
+    components = json.loads((root / "components.json").read_text("utf8"))
+    for group in components:
+        payload = group["payload"] + suffix
+        shutil.copy2(root / "target/release" / payload, root / "target" / payload)
+
+    seal = {}
+    for group in components:
+        file = root / "target" / (group["payload"] + suffix)
+        seal[file.name] = hashlib.sha256(file.read_bytes()).hexdigest()
+    (root / "target/payloads.json").write_text(json.dumps(seal), encoding="ascii")
 
     if args.stage_shell:
-        install = root / "target" / "test-install"
+        install = root / "target" / ("test-all" if args.all_tools else "test-install")
         bin_dir = install / "bin"
         bin_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy2(args.stage_shell, install / ("fsh" + suffix))
-        image = bin_dir / ("fsh-tools" + suffix)
-        image.unlink(missing_ok=True)
-        shutil.copy2(root / "target" / image.name, image)
-        for name in names:
-            link = bin_dir / (name + suffix)
-            link.unlink(missing_ok=True)
-            link.hardlink_to(image)
+        entries = []
+        for group in components:
+            if not group["default"] and not args.all_tools:
+                continue
+            image = bin_dir / (group["payload"] + suffix)
+            image.unlink(missing_ok=True)
+            shutil.copy2(root / "target" / image.name, image)
+            commands = group["commands"]
+            for name in names if commands == "tools.txt" else commands:
+                entries.append(name)
+                if group["kind"] == "shared":
+                    link = bin_dir / (name + suffix)
+                    link.unlink(missing_ok=True)
+                    link.hardlink_to(image)
+        (install / "commands.txt").write_text(
+            "\n".join(entries) + "\n", encoding="ascii"
+        )
         print(bin_dir)

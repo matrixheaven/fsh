@@ -1,21 +1,21 @@
 # 2.8 · 可选命令索引
 
-[开发顺序和验收条件](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) · [底层库](../integrations/) · [当前可安装的 71 个命令](../tools.txt)
+[开发顺序和验收条件](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) · [底层库](../integrations/) · [默认 71 个命令](../tools.txt)
 
-这里有 41 个候选入口，含 9 个便捷别名。每个目录只放开发说明。构建和安装仍读取 `tools.txt`，不会扫描本目录。
+41 个规划入口中已有 8 个可选装，其余 33 个仍在规划。安装器按 [components.json](../components.json) 和 `tools.txt` 交付，不扫描这些目录。
 
 实现时补充用户场景、兼容范围、回归命令、来源版本、修改记录、许可和安装成本。核对完整分发物后再开放安装。保留原作者声明，未采用的候选只列作评估记录。
 
 | 命令 | 任务 | 形态 | 首轮验收 |
 |---|---|---|---|
-| [base32](base32/) | [S229](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 命令候选 | 编码任意字节，解码后逐字节一致。覆盖填充、换行宽度、非法字符与断管。 |
-| [cksum](cksum/) | [S229](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 命令候选 | 对照空文件、二进制流和多文件的 CRC、长度、文件名与退出码，区别于普通 CRC32 输出。 |
-| [sha1sum](sha1sum/) | [S230](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 命令候选 | 兼容历史校验清单，验证文本与二进制标记、坏行、找不到文件及混合成功状态。 |
-| [sha512sum](sha512sum/) | [S230](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 命令候选 | 对照长文件、标准输入和含反斜杠的中文文件名。核对校验模式与错误输出。 |
-| [numfmt](numfmt/) | [S231](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 命令候选 | 覆盖 SI、IEC、舍入、指定字段、无效数值及区域设置。 |
-| [unexpand](unexpand/) | [S231](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 命令候选 | 覆盖首部和行内空格、自定义制表位、混合制表符、中文与 CRLF。 |
-| [csplit](csplit/) | [S232](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 命令候选 | 按行号和正则切片，区分匹配失败与写入失败，保护已有输出并核对清理策略。 |
-| [truncate](truncate/) | [S232](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 命令候选 | 覆盖扩展、缩短、相对长度与不创建模式。遇无效长度时原文件不变。 |
+| [base32](base32/) | [S229](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 可选安装 | 编码任意字节，解码后逐字节一致。覆盖填充、换行宽度、非法字符与断管。 |
+| [cksum](cksum/) | [S229](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 可选安装 | 对照空文件、二进制流和多文件的 CRC、长度、文件名与退出码，区别于普通 CRC32 输出。 |
+| [sha1sum](sha1sum/) | [S230](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 可选安装 | 兼容历史校验清单，验证文本与二进制标记、坏行、找不到文件及混合成功状态。 |
+| [sha512sum](sha512sum/) | [S230](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 可选安装 | 对照长文件、标准输入和含反斜杠的中文文件名。核对校验模式与错误输出。 |
+| [numfmt](numfmt/) | [S231](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 可选安装 | 覆盖 SI、IEC、舍入、指定字段、无效数值及区域设置。 |
+| [unexpand](unexpand/) | [S231](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 可选安装 | 覆盖首部和行内空格、自定义制表位、混合制表符、中文与 CRLF。 |
+| [csplit](csplit/) | [S232](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 可选安装 | 按行号和正则切片，区分匹配失败与写入失败，保护已有输出并核对清理策略。 |
+| [truncate](truncate/) | [S232](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) | 可选安装 | 覆盖扩展、缩短、相对长度与不创建模式。遇无效长度时原文件不变。 |
 | [ps](ps/) | [S233](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) | 命令候选 | 用已知父子进程核对 PID、PPID、退出竞态及不可读字段。标明 Windows 进程视图。 |
 | [df](df/) | [S234](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) | 命令候选 | 对照卷总量、用户可用量和卷剩余。默认不探测失联共享，显式路径有错误边界。 |
 | [free](free/) | [S235](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) | 命令候选 | 同一时段核对物理内存与提交量。区分可用和空闲，无法取得的字段明确标示。 |

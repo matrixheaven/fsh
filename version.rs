@@ -48,7 +48,7 @@ pub fn embed(name: &str, description: &str) {
             .expect("PE version components must fit u16")
     });
     let dir = PathBuf::from(env::var_os("OUT_DIR").unwrap());
-    let rc = dir.join("version.rc");
+    let rc = dir.join(format!("{name}.rc"));
     fs::write(
         &rc,
         format!(
@@ -65,7 +65,7 @@ BEGIN
  BEGIN
   BLOCK "040904B0"
   BEGIN
-   VALUE "ProductName", "{name}\0"
+   VALUE "ProductName", "fsh-tools\0"
    VALUE "FileDescription", "{description}\0"
    VALUE "FileVersion", "{version}\0"
    VALUE "ProductVersion", "{version}\0"
@@ -83,7 +83,7 @@ END
     )
     .unwrap();
     let gnu = env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("gnu");
-    let out = dir.join(if gnu { "version.o" } else { "version.res" });
+    let out = dir.join(format!("{name}.{}", if gnu { "o" } else { "res" }));
     let mut command = if gnu {
         let mut c = Command::new(env::var_os("WINDRES").unwrap_or_else(|| "windres".into()));
         c.args(["-O", "coff", "-i"]).arg(rc).arg("-o").arg(&out);
@@ -100,9 +100,5 @@ END
             .success(),
         "failed to compile VERSIONINFO"
     );
-    println!(
-        "cargo:rustc-link-arg-bin={}={}",
-        env::var("CARGO_PKG_NAME").unwrap(),
-        out.display()
-    );
+    println!("cargo:rustc-link-arg-bin={name}={}", out.display());
 }

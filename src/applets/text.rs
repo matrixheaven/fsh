@@ -165,3 +165,5 @@ mod expr;
 pub(crate) use expr::*;
 mod misc;
 pub(crate) use misc::*;
+
+pub(crate) fn display_width(c: char) -> u64 { char_display_width(c) }
