@@ -115,7 +115,7 @@ fn nohup(args: &[String]) -> i32 {
                 Some(h) => open(&path::resolve(&sh.cwd, &h)),
                 None => Err(e),
             })?;
-            streams.fds[1] = Some(std::sync::Arc::new(file));
+            streams.fds[1] = Some(std::sync::Arc::new(file.into()));
         }
         if io::stderr().is_terminal() {
             streams.fds[2] = streams.fds[1].clone();

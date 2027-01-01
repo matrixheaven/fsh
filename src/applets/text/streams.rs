@@ -70,12 +70,12 @@ pub fn tee(args: &[String], io: &Io, cwd: &Path) -> i32 {
     let exit_on_err = matches!(mode, TeeErr::Exit | TeeErr::ExitNopipe);
     let ignore_pipe = matches!(mode, TeeErr::WarnNopipe | TeeErr::ExitNopipe);
     let mut st = 0;
-    let mut outs: Vec<(String, File, bool)> = Vec::new();
+    let mut outs: Vec<(String, Stream, bool)> = Vec::new();
     for f in &files {
         let stream = stream_fd(f, io);
         if stream.is_some() || dev_out_fd(f).is_some() {
             match stream.or_else(|| io.get_fd(dev_out_fd(f)?)).and_then(|fh| fh.try_clone().ok()) {
-                Some(fh) => outs.push((f.clone(), fh, true)),
+                Some(fh) => outs.push((f.clone(), fh.into(), true)),
                 None => {
                     crate::applets::err_path_msg(io, "tee", f, "Bad file descriptor");
                     if exit_on_err { return 1; }
@@ -87,7 +87,7 @@ pub fn tee(args: &[String], io: &Io, cwd: &Path) -> i32 {
         let p = path::resolve(cwd, f);
         let res = crate::umask::open_create(&p, OpenOptions::new().create(true).write(true).append(append).truncate(!append));
         match res {
-            Ok(fh) => outs.push((f.clone(), fh, true)),
+            Ok(fh) => outs.push((f.clone(), fh.into(), true)),
             Err(e) => {
                 crate::applets::err_io(io, "tee", f, &e);
                 if exit_on_err { return 1; }
@@ -117,7 +117,7 @@ pub fn tee(args: &[String], io: &Io, cwd: &Path) -> i32 {
     // Console ReadFile can return zero on Ctrl+C. The handler runs on another
     // thread, possibly just after the read. Never retry actual pipe EOF.
     #[cfg(windows)]
-    let console = ignore_interrupts && std::io::IsTerminal::is_terminal(inp);
+    let console = ignore_interrupts && std::io::IsTerminal::is_terminal(inp as &File);
     while alive_count > 0 {
         let n = match inp.read(&mut buf) {
             #[cfg(windows)]
@@ -715,7 +715,7 @@ pub fn paste(args: &[String], io: &Io, cwd: &Path) -> i32 {
     let mut st = 0;
     let mut row_buf: Vec<u8> = Vec::with_capacity(256 * 1024 + 4096);
     #[inline(always)]
-    fn append_record(rd: &mut BufReader<&File>, sep: u8, dst: &mut Vec<u8>) -> std::io::Result<bool> {
+    fn append_record(rd: &mut BufReader<impl Read>, sep: u8, dst: &mut Vec<u8>) -> std::io::Result<bool> {
         let mut got = false;
         loop {
             let avail = match rd.fill_buf() {
@@ -735,7 +735,7 @@ pub fn paste(args: &[String], io: &Io, cwd: &Path) -> i32 {
             rd.consume(n);
         }
     }
-    let flush_prefix = |out: &mut &File, row_buf: &mut Vec<u8>, prefix_len: usize| -> std::io::Result<()> {
+    let flush_prefix = |out: &mut &Stream, row_buf: &mut Vec<u8>, prefix_len: usize| -> std::io::Result<()> {
         if prefix_len > 0 {
             out.write_all(&row_buf[..prefix_len])?;
             row_buf.drain(..prefix_len);

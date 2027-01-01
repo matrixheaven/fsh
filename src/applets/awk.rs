@@ -42,7 +42,7 @@ impl std::io::BufRead for AwkRd {
 }
 
 enum AwkOut<'a> {
-    File(std::io::BufWriter<&'a std::fs::File>),
+    File(std::io::BufWriter<&'a crate::shell::Stream>),
     Mem(Vec<u8>),
 }
 

@@ -621,7 +621,7 @@ fn tail_follow_drain(
     show_hdr: bool,
     header_first: &mut bool,
     last_printed: &mut Option<usize>,
-    out: &mut BufWriter<&File>,
+    out: &mut BufWriter<&Stream>,
     fbuf: &mut [u8],
     any_new: &mut bool,
 ) -> Result<(), std::io::Error> {

@@ -676,7 +676,7 @@ fn run_impl(args: Vec<String>, inproc: Option<(&crate::shell::Io, &Path)>) -> i3
         let mut cio = io.clone();
         if arg_file.is_none() || is_arg_stdin {
             let null_path = if cfg!(windows) { "NUL" } else { "/dev/null" };
-            cio.fds[0] = std::fs::File::open(null_path).ok().map(Arc::new);
+            cio.fds[0] = std::fs::File::open(null_path).ok().map(|file| Arc::new(file.into()));
         }
         (cio, cwd)
     });

@@ -1003,6 +1003,6 @@ pub(super) enum OutTarget {
 }
 
 pub(super) enum OutStream {
-    File(std::io::BufWriter<std::fs::File>),
+    File(std::io::BufWriter<crate::shell::Stream>),
     Cmd(crate::proc::Child, std::fs::File),
 }

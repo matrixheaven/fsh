@@ -120,7 +120,7 @@ fn allocated_kib(native: &str, m: &std::fs::Metadata) -> u64 {
 }
 
 struct Ctx<'a> {
-    out: std::io::BufWriter<&'a std::fs::File>,
+    out: std::io::BufWriter<&'a crate::shell::Stream>,
     io: &'a crate::shell::Io,
     status: i32,
     quit: bool,
@@ -804,7 +804,7 @@ pub fn run_inproc_with_ctx(args: Vec<String>, io: &crate::shell::Io, cwd: std::p
     run_common(args, out_fd, io, &cwd, c_locale, tz)
 }
 
-fn run_common<'a>(args: Vec<String>, out_fd: &'a std::fs::File, io: &'a crate::shell::Io, cwd: &Path, c_locale: bool, tz: Option<String>) -> i32 {
+fn run_common<'a>(args: Vec<String>, out_fd: &'a crate::shell::Stream, io: &'a crate::shell::Io, cwd: &Path, c_locale: bool, tz: Option<String>) -> i32 {
     let mut i = 0;
     let mut follow = FollowMode::Never;
     while i < args.len() {

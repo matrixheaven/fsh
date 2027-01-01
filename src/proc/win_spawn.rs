@@ -7,7 +7,7 @@ mod tests;
 use super::{CommandKind, CommandTree};
 use crate::shell::Io;
 use std::fs::OpenOptions;
-use std::io;
+use std::io::{self, IsTerminal};
 use std::mem::{size_of, size_of_val};
 use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::os::windows::process::ExitStatusExt;
@@ -307,7 +307,7 @@ fn spawn_one(cmd: &Command, io: &Io, kind: CommandKind, keep_desc: Option<bool>,
     let background = super::in_interactive_session()
         && matches!(kind, CommandKind::Background);
     let detach_input = background
-        && io.get_fd(0).is_some_and(|fd| std::io::IsTerminal::is_terminal(fd.as_ref()));
+        && io.get_fd(0).is_some_and(|fd| fd.is_terminal());
     let mut detached;
     let io = if detach_input {
         detached = io.clone();
@@ -328,7 +328,7 @@ fn spawn_one(cmd: &Command, io: &Io, kind: CommandKind, keep_desc: Option<bool>,
     let mut child = create(&launch, &streams, tree, false, background, failed_create)?;
     child.detached_input = detach_input;
     child.console_repl = !background && super::interactive_foreground()
-        && (0..3).all(|i| io.get_fd(i).is_some_and(|f| std::io::IsTerminal::is_terminal(f.as_ref())))
+        && (0..3).all(|i| io.get_fd(i).is_some_and(|f| f.is_terminal()))
         && python_repl(cmd);
     Ok(child)
 }

@@ -2805,7 +2805,7 @@ fn run_inner(args: Vec<String>, io: &crate::shell::Io, mem: Option<(&[u8], &mut 
                     continue;
                 }
                 let convert = !o.binary_raw && !o.zero && super::pipe_text::grep_pipe(fd);
-                let input = super::pipe_text::Lines::wrap(fd, convert);
+                let input = super::pipe_text::Lines::wrap(fd as &std::fs::File, convert);
                 let mut inp = Input::Buf(std::io::BufReader::with_capacity(256 * 1024, input));
                 // A normalized pipe must not lose another CR during regex matching.
                 let raw = o.binary_raw;
@@ -2913,7 +2913,7 @@ fn walk(
     }
 }
 
-struct ErrSink<'a>(Option<&'a std::fs::File>);
+struct ErrSink<'a>(Option<&'a crate::shell::Stream>);
 
 impl Write for ErrSink<'_> {
     fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {

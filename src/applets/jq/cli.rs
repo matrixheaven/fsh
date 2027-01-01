@@ -370,7 +370,7 @@ fn run_core(
                 }
             }
             _ => {
-                io.errf(format_args!("jq: error: unsupported option {} (use external jq via PATH, unset FLASH_SH_JQ)\n", a));
+                io.errf(format_args!("jq: error: unsupported option {} (use an external jq by absolute path or place it earlier on PATH)\n", a));
                 return 2;
             }
         }
@@ -380,7 +380,7 @@ fn run_core(
         return 2;
     };
     if ["import ", "include ", "module "].iter().any(|s| filter.trim_start().starts_with(s)) {
-        io.err("jq: error: modules require external jq on PATH; unset FLASH_SH_JQ\n");
+        io.err("jq: error: modules require external jq by absolute path or earlier on PATH\n");
         return 3;
     }
     let prog = match compile(&filter) {

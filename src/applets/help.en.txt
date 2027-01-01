@@ -6,7 +6,7 @@ Read records and run a program. By default fields are separated by whitespace.
   -v K=V   Assign a variable before BEGIN. Repeat for more variables.
   -f FILE  Read program text from FILE. -e CODE adds inline program text.
   --posix, --traditional  Accepted without switching dialects. --version prints the version.
-  gawk uses the built-in interpreter with a subset of GNU extensions.
+  awk and gawk use the same interpreter with a subset of GNU extensions.
 Examples
   printf 'A,2\nB,3\n' | awk -F, '{sum += $2} END {print sum}'  # prints 5
   gawk -v min=10 '$2 > min {print $1}' scores.txt
@@ -46,7 +46,6 @@ Compare files byte by byte. Report the first difference by default. Use - for st
   -b, --print-bytes       Show differing characters as well.
   -i, --ignore-initial N[:M]  Skip N and M initial bytes respectively.
   -n, --bytes N           Compare at most N bytes.
-  Exit status is 0 for equal, 1 for different and 2 for an error.
 Examples
   cmp -s a.bin b.bin && echo equal
 
@@ -107,7 +106,7 @@ Examples
   date -u -d @0 '+%Y-%m-%d'  # prints 1970-01-01
 
 diff [OPTIONS] PATH1 PATH2
-Compare files line by line or compare directories. Exit 0 if equal, 1 if different, 2 on error.
+Compare files line by line or compare directories.
   -u, --unified       Unified diff. -U N sets context lines. -L NAME sets a label.
   -c, --context       Context diff. -C N sets context. --normal uses plain format. -e emits ed commands.
   -y, --side-by-side  Show columns. -W N sets width. --suppress-common-lines hides equal lines.
@@ -179,7 +178,6 @@ Evaluate integer or string expressions. Pass each operand and operator separatel
   + - * / %   Arithmetic. Quote the multiplication sign and parentheses.
   = != < <= > >=   Compare operands. Quote < and > to prevent redirection.
   STRING : REGEX   Match from the start. length STRING returns its length.
-  Exit 0 for a nonempty, nonzero result and 1 for empty or zero.
 Examples
   expr 6 '*' 7  # prints 42
 
@@ -208,7 +206,7 @@ Examples
   printf 'one two three\n' | fold -s -w 8
 
 grep,egrep,fgrep [OPTIONS] PATTERN [FILE...]
-Print lines matching a pattern. Exit 0 on a match, 1 on no match and 2 on error.
+Print lines matching a pattern. Read standard input when no file is given.
   -G / -E / -F   Basic regex, extended regex (egrep), or fixed strings (fgrep).
   -P             Perl-style regex subset. Repeat -e PATTERN or read patterns with -f FILE.
   -i, --ignore-case  Ignore case. -v inverts matches. -w matches words. -x matches whole lines.
@@ -237,8 +235,7 @@ Compress to .gz with gzip or decompress with gunzip. With no files, read stdin a
   -S, --suffix SUF   Change .gz suffix. -v, --verbose adds details. -q, --quiet hides warnings.
   --rsyncable        Flush compression at content boundaries for incremental sync.
   --synchronous      Use synchronous file writes. No effect on stdout.
-  -V, --version      Show built-in version. Exit 1 on error, 2 on warning.
-  File mode removes the source after success unless you specify -k.
+  -V, --version      Show the fsh-tools version.
 Examples
   gzip -k report.txt
   gunzip -c report.txt.gz > copy.txt
@@ -286,7 +283,8 @@ Query or transform JSON. A dot selects the current value, .name a field and .[] 
   -e, --exit-status    Exit 1 for a final false or null, 4 for no result.
   -f FILE              Read a filter. --arg NAME VALUE binds text, --argjson NAME VALUE binds JSON.
   --rawfile NAME FILE  Bind file text. --slurpfile NAME FILE binds an array of JSON values.
-  An external jq on PATH takes priority. Use help jq for the built-in subset.
+  The fsh-tools version of jq cannot import modules. Run type -a jq in fsh to see the search order.
+  For modules, run a compatible jq by absolute path or put its directory before fsh's bin on PATH.
 Examples
   printf '{"name":"fsh"}\n' | jq -r '.name'
   jq -n --arg name fsh '{tool:$name}'

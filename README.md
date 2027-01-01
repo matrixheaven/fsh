@@ -19,6 +19,16 @@ On Linux supply the executable without the .exe suffix and use a colon-separated
 
 The image uses its executable name for dispatch. Keep the selected links and fsh-tools.exe together under bin, with fsh.exe one directory above. Some operations such as awk system(), sed e, xargs and find -exec launch the companion shell. External commands resolve via PATH. Place another implementation earlier or use its absolute path. Run each command with --help for supported options. The tools implement subsets of the corresponding Unix utilities.
 
+### Windows text output
+
+The tools write UTF-8 text to the Windows console through `WriteConsoleW`. They leave the shared code page unchanged. The console writer joins split UTF-8 characters and displays malformed input as U+FFFD. Pipes and redirected files bypass the console writer, so binary data stays intact.
+
+After staging the full installation, run the [console regression](https://github.com/matrixheaven/fsh/blob/main/tests/windows/tool_encoding.py) from this directory. It checks all 71 commands in English and Chinese on code pages 936 and 65001.
+
+~~~powershell
+python -B -X utf8 ../fsh/tests/windows/tool_encoding.py target/test-install/fsh.exe --bin target/test-install/bin --all-tools
+~~~
+
 ## Source and compatibility
 
 Cargo uses the local runtime/ crate and this checkout’s Cargo.lock. After cargo fetch --locked, builds and tests can run with --offline, without Git or a shell checkout. Keep the runtime version and sources identical across repositories when updating the shared code. The command launch adapter in src/shell.rs does not parse shell programs.

@@ -190,17 +190,17 @@ pub fn uniq_with_ctx(args: &[String], io: &Io, cwd: &Path, ctx: Option<&str>) ->
     } else {
         None
     };
-    let out_owned: Option<File> = match files.get(1).map(|s| s.as_str()) {
+    let out_owned: Option<Stream> = match files.get(1).map(|s| s.as_str()) {
         Some(of) if of != "-" && out_dev_fd.is_none() => {
             let p = path::resolve(cwd, of);
             match File::create(&p) {
-                Ok(f) => Some(f),
+                Ok(f) => Some(f.into()),
                 Err(e) => { crate::applets::err_io(io, "uniq", of, &e); return 1; }
             }
         }
         _ => None,
     };
-    let out_ref: &File = match out_owned.as_ref() {
+    let out_ref: &Stream = match out_owned.as_ref() {
         Some(f) => f,
         None => match io.fds[out_dev_fd.unwrap_or(1)].as_deref() { Some(f) => f, None => return 1 },
     };
@@ -362,7 +362,7 @@ pub fn uniq_with_ctx(args: &[String], io: &Io, cwd: &Path, ctx: Option<&str>) ->
         (ks, ks + len_b)
     }
 
-    let write_counted = |out: &mut BufWriter<&File>, cnt: u64, line: &[u8]| -> std::io::Result<()> {
+    let write_counted = |out: &mut BufWriter<&Stream>, cnt: u64, line: &[u8]| -> std::io::Result<()> {
         if count {
             write!(out, "{:7} ", cnt)?;
         }

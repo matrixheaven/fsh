@@ -375,7 +375,7 @@ pub fn nl_with_locale(args: &[String], io: &Io, cwd: &Path, c_locale: bool) -> i
     let sep_bytes = sep_s.as_bytes();
     let pad_spaces = [b' '; 64];
     let pad_zeros = [b'0'; 64];
-    let write_pad = |out: &mut BufWriter<&File>, chs: &[u8; 64], mut n: usize| -> std::io::Result<()> {
+    let write_pad = |out: &mut BufWriter<&Stream>, chs: &[u8; 64], mut n: usize| -> std::io::Result<()> {
         while n > 0 {
             let k = n.min(64);
             out.write_all(&chs[..k])?;
@@ -1152,7 +1152,7 @@ pub fn join_with_locale(args: &[String], io: &Io, cwd: &Path, c_locale: bool) ->
             io: &Io,
             name: &str,
             out_batch: &mut Vec<u8>,
-            out: &mut BufWriter<&File>,
+            out: &mut BufWriter<&Stream>,
         ) -> Result<bool, ()> {
             if let Some(rel) = memchr::memchr(self.rec_sep, &self.buf[self.pos..self.valid]) {
                 let st = self.pos;
@@ -1175,7 +1175,7 @@ pub fn join_with_locale(args: &[String], io: &Io, cwd: &Path, c_locale: bool) ->
             io: &Io,
             name: &str,
             out_batch: &mut Vec<u8>,
-            out: &mut BufWriter<&File>,
+            out: &mut BufWriter<&Stream>,
         ) -> Result<bool, ()> {
             if !self.eof {
                 let rem = self.valid - self.pos;
@@ -1286,7 +1286,7 @@ pub fn join_with_locale(args: &[String], io: &Io, cwd: &Path, c_locale: bool) ->
         JoinFmt::Default => None,
     };
 
-    let mut write_pair = |out: &mut BufWriter<&File>, out_batch: &mut Vec<u8>, l1: Option<&[u8]>, l2: Option<&[u8]>, key: &[u8]| -> std::io::Result<()> {
+    let mut write_pair = |out: &mut BufWriter<&Stream>, out_batch: &mut Vec<u8>, l1: Option<&[u8]>, l2: Option<&[u8]>, key: &[u8]| -> std::io::Result<()> {
         if let Some(sc) = spec_cols {
             if let Some(a1) = l1 { join_split_ranges(a1, &delim, &mut rng1); } else { rng1.clear(); }
             if let Some(a2) = l2 { join_split_ranges(a2, &delim, &mut rng2); } else { rng2.clear(); }

@@ -5,7 +5,7 @@ use super::*;
 pub(super) struct Env {
     pub(super) vars: Vec<(String, J)>,
     pub(super) env_vars: Option<Rc<Vec<(String, String)>>>,
-    pub(super) stderr_fd: Option<std::sync::Arc<std::fs::File>>,
+    pub(super) stderr_fd: Option<crate::shell::Fd>,
     pub(super) inputs: Option<Rc<std::cell::RefCell<std::collections::VecDeque<J>>>>,
 }
 

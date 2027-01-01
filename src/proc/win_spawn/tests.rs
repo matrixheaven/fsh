@@ -10,7 +10,7 @@ use windows_sys::Win32::System::JobObjects::{
 fn whitelist_deduplicates_merged_streams() -> io::Result<()> {
     let mut io = Io::default();
     let (_reader, writer) = crate::shell::make_pipe()?;
-    io.fds[1] = Some(Arc::new(writer));
+    io.fds[1] = Some(Arc::new(writer.into()));
     io.fds[2] = io.fds[1].clone();
     let streams = Stdio::new(&io, false)?;
     assert_eq!(streams.copies.len(), 2); // NUL for closed stdin, one shared writer

@@ -1661,7 +1661,7 @@ impl<'a> Interp<'a> {
         } else if let Some(fd_num) = awk_dev_fd(key) {
             if let Some(fd) = self.io.get_fd(fd_num) {
                 match fd.try_clone() {
-                    Ok(f) => OutStream::File(std::io::BufWriter::with_capacity(64 * 1024, f)),
+                    Ok(f) => OutStream::File(std::io::BufWriter::with_capacity(64 * 1024, f.into())),
                     Err(e) => return Err(Ctl::Err(format!("can't redirect to `{}' ({})", key, crate::shell::io_err_text(&e)))),
                 }
             } else if cfg!(windows) || fd_num <= 2 {
@@ -1674,7 +1674,7 @@ impl<'a> Interp<'a> {
                     crate::umask::open_create(&p, std::fs::OpenOptions::new().write(true).create(true).truncate(true))
                 };
                 match f {
-                    Ok(f) => OutStream::File(std::io::BufWriter::with_capacity(64 * 1024, f)),
+                    Ok(f) => OutStream::File(std::io::BufWriter::with_capacity(64 * 1024, f.into())),
                     Err(e) => return Err(Ctl::Err(format!("can't redirect to `{}' ({})", key, crate::shell::io_err_text(&e)))),
                 }
             }
@@ -1686,7 +1686,7 @@ impl<'a> Interp<'a> {
                 crate::umask::open_create(&p, std::fs::OpenOptions::new().write(true).create(true).truncate(true))
             };
             match f {
-                Ok(f) => OutStream::File(std::io::BufWriter::with_capacity(64 * 1024, f)),
+                Ok(f) => OutStream::File(std::io::BufWriter::with_capacity(64 * 1024, f.into())),
                 Err(e) => return Err(Ctl::Err(format!("can't redirect to `{}' ({})", key, crate::shell::io_err_text(&e)))),
             }
         };

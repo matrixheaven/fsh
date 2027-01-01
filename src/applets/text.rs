@@ -3,7 +3,7 @@
 //! `nl`, `fold`, `join`, `split`, `shuf`, `base64`, `od`, `seq`, `expr`, `basename`, `dirname`, `yes`, `expand`.
 use crate::applets::grep::{bre_to_ere, ere_to_rust};
 use crate::path;
-use crate::shell::{Fd, Io};
+use crate::shell::{Fd, Io, Stream};
 use std::cmp::Ordering;
 use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, ErrorKind, Read, Seek, SeekFrom, Write};

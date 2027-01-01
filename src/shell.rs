@@ -5,7 +5,16 @@ use std::io::{Read, Write};
 use std::path::PathBuf;
 use std::sync::Arc;
 
-pub type Fd = Arc<File>;
+#[cfg(windows)]
+pub use crate::stream::Stream;
+#[cfg(not(windows))]
+pub type Stream = File;
+pub type Fd = Arc<Stream>;
+
+fn share(file: File) -> Fd {
+    Arc::new(file.into())
+}
+
 pub static INHERITED_ENCODED: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
 
@@ -272,9 +281,9 @@ pub fn encode_os_str(os: &std::ffi::OsStr, already_encoded: bool) -> String {
 impl Io {
     pub fn from_std() -> Io {
         let mut io = Io::default();
-        io.fds[0] = dup_std(0).map(Arc::new);
-        io.fds[1] = dup_std(1).map(Arc::new);
-        io.fds[2] = dup_std(2).map(Arc::new);
+        io.fds[0] = dup_std(0).map(share);
+        io.fds[1] = dup_std(1).map(share);
+        io.fds[2] = dup_std(2).map(share);
         io
     }
 
@@ -320,7 +329,7 @@ impl Io {
                 };
                 if ok != 0 && !dup.is_null() && dup != INVALID_HANDLE_VALUE {
                     let f = unsafe { File::from_raw_handle(dup as RawHandle) };
-                    self.set_fd(fd_num, Some(Arc::new(f)));
+                    self.set_fd(fd_num, Some(share(f)));
                 }
                 if !std_raw.contains(&raw_h) && !to_close.contains(&raw_h) {
                     to_close.push(raw_h);
@@ -336,7 +345,7 @@ impl Io {
                 let fl = unsafe { libc::fcntl(fd, libc::F_GETFD) };
                 if fl >= 0 && (fl & libc::FD_CLOEXEC) == 0 {
                     if let Some(f) = dup_std(fd) {
-                        self.set_fd(fd as usize, Some(Arc::new(f)));
+                        self.set_fd(fd as usize, Some(share(f)));
                     }
                 }
             }
@@ -349,7 +358,7 @@ impl Io {
                         let fl = unsafe { libc::fcntl(fd, libc::F_GETFD) };
                         if fl >= 0 && (fl & libc::FD_CLOEXEC) == 0 {
                             if let Some(f) = dup_std(fd) {
-                                self.set_fd(fd as usize, Some(Arc::new(f)));
+                                self.set_fd(fd as usize, Some(share(f)));
                             }
                         }
                     }
@@ -458,7 +467,7 @@ struct OutBuf {
     data: Vec<u8>,
     since: Option<std::time::Instant>,
     /// last "is this a pipe?" answer; the Weak keeps the allocation (and so the address) unique
-    kind: Option<(std::sync::Weak<File>, bool)>,
+    kind: Option<(std::sync::Weak<Stream>, bool)>,
 }
 
 impl OutBuf {
@@ -963,7 +972,7 @@ pub(crate) fn spawn_piped(
         (write, read)
     };
     let mut streams = io.clone();
-    streams.fds[fd] = Some(Arc::new(child_end));
+    streams.fds[fd] = Some(share(child_end));
     let child = spawn_with_io(cmd, &streams, proc::CommandKind::External)?;
     Ok((child, parent_end))
 }
@@ -1457,7 +1466,7 @@ pub fn dev_pipe(random: bool) -> Option<Fd> {
             }
         }
     });
-    Some(Arc::new(r))
+    Some(share(r))
 }
 
 /// Fill buf from the operating system's CSPRNG.

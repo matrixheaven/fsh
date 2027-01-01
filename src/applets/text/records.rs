@@ -178,7 +178,7 @@ pub(super) fn read_record(rd: &mut BufReader<&File>, sep: u8, buf: &mut Vec<u8>)
 #[inline(never)]
 pub(super) fn read_rec_err(
     rd: &mut BufReader<&File>, sep: u8, buf: &mut Vec<u8>,
-    io: &Io, cmd: &str, name: &str, out: &mut BufWriter<&File>,
+    io: &Io, cmd: &str, name: &str, out: &mut BufWriter<&Stream>,
 ) -> Result<bool, ()> {
     match read_record_ex(rd, sep, buf, true) {
         Ok(Some(_)) => Ok(true),
@@ -192,7 +192,7 @@ pub(super) fn read_rec_err(
 }
 
 #[inline(never)]
-pub(super) fn stream_copy_n(mut f: &File, out: &mut BufWriter<&File>, mut limit: Option<u64>) -> Result<std::io::Result<()>, std::io::Error> {
+pub(super) fn stream_copy_n(mut f: &File, out: &mut BufWriter<&Stream>, mut limit: Option<u64>) -> Result<std::io::Result<()>, std::io::Error> {
     let mut buf = vec![0u8; 256 * 1024];
     loop {
         let want = match limit {
@@ -248,7 +248,7 @@ pub(super) fn rfind_nth_line_start(mut f: &File, base: u64, len: u64, sep: u8, n
 }
 
 #[inline(never)]
-pub(super) fn out_writer(io: &Io) -> Option<BufWriter<&File>> {
+pub(super) fn out_writer(io: &Io) -> Option<BufWriter<&Stream>> {
     io.fds[1].as_deref().map(|f| BufWriter::with_capacity(64 * 1024, f))
 }
 
@@ -338,7 +338,7 @@ fn cat_is_self_output(rd: &File, out_isreg: bool, out_id: Option<(u64, u64)>) ->
 }
 
 #[inline(never)]
-fn cat_plain(files: &[&str], io: &Io, cwd: &Path, mut out_fd: &File) -> i32 {
+fn cat_plain(files: &[&str], io: &Io, cwd: &Path, mut out_fd: &Stream) -> i32 {
     let mut st = 0;
     let out_isreg = is_regular_disk_file(out_fd);
     let out_id = if out_isreg { file_id_of_file(out_fd) } else { None };

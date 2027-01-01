@@ -11,6 +11,8 @@ mod pattern;
 mod powershell;
 mod proc;
 mod shell;
+#[cfg(windows)]
+mod stream;
 mod timeout;
 mod umask;
 
