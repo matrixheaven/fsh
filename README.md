@@ -23,6 +23,8 @@ The image uses its executable name for dispatch. Keep the selected links and fsh
 
 Cargo uses the local runtime/ crate and this checkout’s Cargo.lock. After cargo fetch --locked, builds and tests can run with --offline, without Git or a shell checkout. Keep the runtime version and sources identical across repositories when updating the shared code. The command launch adapter in src/shell.rs does not parse shell programs.
 
+On Windows, pair the shell and the tools image with the same [Cargo package version](Cargo.toml). The installer checks the embedded product and file versions before packaging. For results from older builds, use the SHA-256 hashes in the workflow report to identify the tested pair.
+
 The installer and shell integration tests are maintained in fsh. Changes to command names also require updating its static completion data. MIT license, see LICENSE and NOTICE.
 
 ## Windows workflow tests

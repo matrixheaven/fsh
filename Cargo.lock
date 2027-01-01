@@ -90,7 +90,7 @@ dependencies = [
 
 [[package]]
 name = "fsh-tools"
-version = "2.3.0"
+version = "2.7.0"
 dependencies = [
  "flate2",
  "fsh-runtime",
