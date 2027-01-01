@@ -2,6 +2,10 @@
 
 Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See [tools.txt](tools.txt) for all 71 entry points. The Windows installer in the main repository selects all commands by default. A shell-only installation has no tools image.
 
+## Planned additions
+
+[Roadmap 2.8](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) tracks [command proposals](tools/) and [library evaluations](integrations/). These directories contain planning notes only. The installer still uses [tools.txt](tools.txt).
+
 ## Build and test
 
 Use stable Rust. Python 3.10+ is optional for staging a test installation. From this directory on Windows:
