@@ -6,6 +6,14 @@ use std::path::PathBuf;
 mod codec;
 mod format;
 mod split;
+#[cfg(windows)]
+mod system;
+#[cfg(windows)]
+pub use system::run as system;
+#[cfg(not(windows))]
+pub fn system(_: &str, _: Vec<String>, _: &mut dyn Write) -> Result<i32> {
+    Err("Windows only".into())
+}
 
 type Result<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
 type Entry = fn(&str, Vec<String>, &mut dyn Write) -> Result<i32>;
@@ -61,16 +69,18 @@ fn help(
     details: &str,
     example: &str,
 ) -> Result<bool> {
+    let short = !matches!(name, "df" | "free");
     if !args
         .iter()
         .take_while(|s| *s != "--")
-        .any(|s| matches!(s.as_str(), "-h" | "--help"))
+        .any(|s| s == "--help" || short && s == "-h")
     {
         return Ok(false);
     }
     writeln!(
         out,
-        "Usage: {name} {usage}\n{details}\n  -h, --help  {}\n{}  {name} {example}\n{}",
+        "Usage: {name} {usage}\n{details}\n  {}--help  {}\n{}  {name} {example}\n{}",
+        if short { "-h, " } else { "" },
         tr("显示帮助", "Show help"),
         tr("示例", "Examples"),
         tr(

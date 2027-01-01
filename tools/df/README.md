@@ -1,8 +1,10 @@
 # `df`
 
-[S234](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) · [命令索引](../) · 命令候选，尚未在 fsh 安装器开放。
+[S234](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) · [命令索引](../) · Windows x64 可选安装
 
-对照卷总量、用户可用量和卷剩余。默认不探测失联共享，显式路径有错误边界。
+`df -h C: .` 查看盘符、目录或文件所在的卷。`-b` 输出字节。默认只列本地固定盘符，移动盘、目录挂载点和 UNC 请显式传入。每批最多 26 项共用 3 秒期限。Size 和 Avail 来自调用者视角，Used 为两者之差。VolumeFree 为整卷剩余量。配额差异有固定用例，尚未改变真实 NTFS 用户配额。
+
+运行 `df --help` 查看中英文参数。由 fsh-tools 维护 [Rust 实现](../../src/extra/system.rs)，使用 Microsoft windows-sys 0.61.2。三个命令共享一份 fsh-system.exe。按 [Windows 验收记录](https://github.com/matrixheaven/fsh/blob/main/docs/compat/system-v2.8.md) 复跑，含包体、平台、原始读数与限制。
 
 ## 候选与参考
 

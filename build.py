@@ -36,6 +36,11 @@ sp.run(
 if not args.test:
     suffix = ".exe" if os.name == "nt" else ""
     components = json.loads((root / "components.json").read_text("utf8"))
+    if os.name == "nt":
+        import sys
+        sp.run([sys.executable, root / "tools/less/build.py"], check=True)
+    else:
+        components = [g for g in components if g.get("platform") != "windows"]
     for group in components:
         payload = group["payload"] + suffix
         shutil.copy2(root / "target/release" / payload, root / "target" / payload)

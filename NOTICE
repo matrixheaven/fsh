@@ -8,3 +8,8 @@ Upstream: https://github.com/LarryE135/fl-bash (v1.2.3)
 See Cargo.lock for resolved versions, THIRD_PARTY_LICENSES.md for the
 locked component inventory and THIRD_PARTY_LICENSE_TEXTS.txt for upstream
 URLs, license texts and copyright notices.
+
+Optional Windows pager: less 710, Copyright (C) 1984-2026 Mark Nudelman.
+Includes Henry Spencer's regexp.c, Copyright (c) 1986 University of Toronto.
+https://www.greenwoodsoftware.com/less/less-710.tar.gz
+See fsh-tools/tools/less/NOTICE and the installer's SOURCES.txt for terms.

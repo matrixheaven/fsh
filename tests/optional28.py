@@ -201,7 +201,7 @@ def check():
     )
     assert run("csplit", ["lines", "2", "/[/"])[0] and not Path("xx00").exists()
     for group in json.loads((ROOT / "components.json").read_text("utf8")):
-        if group["default"]:
+        if group["default"] or group.get("platform") == "windows":
             continue
         for name in group["commands"]:
             assert name in CASES

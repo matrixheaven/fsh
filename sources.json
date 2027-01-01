@@ -5,9 +5,24 @@
   "changes": "Derived from https://github.com/LarryE135/fl-bash v1.2.3. Separate PATH programs, Windows Unicode I/O, optional checksum, text and file commands. No vendored uutils code.",
   "distribution": "Windows user, no elevation. MIT, retain LICENSE and NOTICE. Rust dependencies as locked in Cargo.lock, unmodified. PATH alternatives are external and unmanaged.",
   "native": [
-    "Windows kernel32 and user32 APIs are supplied by Windows. Setup uses the system .NET Framework 4.x. No external data files or upstream CLI binaries are bundled."
+    "Windows kernel32, ntdll, shell32 and user32 supplied by the OS. Setup uses .NET Framework 4.x.",
+    "ps, df, free | windows-sys 0.61.2 | Microsoft | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs | unmodified"
   ],
-  "assets": [],
+  "assets": [
+    {
+      "kind": "port",
+      "owner": "Mark Nudelman and contributors (regexp.c: University of Toronto, Henry Spencer)",
+      "url": "https://www.greenwoodsoftware.com/less/less-710.tar.gz",
+      "revision": "710",
+      "license": "Less License and regexp.c notice",
+      "notice": "tools/less/NOTICE",
+      "changes": "MSVC build with /Brepro linker flag and fsh-tools VERSIONINFO resource. No source edits.",
+      "source": "tools/less/less-710.tar.gz in the listed fsh-tools revision. Build with python build.py on Windows x64.",
+      "path": "tools/less/less-710.tar.gz",
+      "sha256": "d1008fb78dcae1323ddab664bcb352a61f022b1b131bd8018548e021d975ec7a",
+      "distribution": "Independent less.exe. Retain copyright and notices."
+    }
+  ],
   "crates": {
     "data-encoding": [
       "2.12.0",

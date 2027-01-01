@@ -1,8 +1,10 @@
 # `free`
 
-[S235](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) · [命令索引](../) · 命令候选，尚未在 fsh 安装器开放。
+[S235](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) · [命令索引](../) · Windows x64 可选安装
 
-同一时段核对物理内存与提交量。区分可用和空闲，无法取得的字段明确标示。
+`free -h -s 0.5 -c 3` 每半秒显示一次，共三次。`-b` 使用字节。Used 等于 Total 减 Available，Free 只含空闲页和清零页。Windows 原生页列表布局不符时显示 N/A。Commit 和 Limit 是提交量与上限。不推算 Linux 的 shared、buff/cache 或 Swap。
+
+运行 `free --help` 查看中英文参数。由 fsh-tools 维护 [Rust 实现](../../src/extra/system.rs)，使用 Microsoft windows-sys 0.61.2。三个命令共享一份 fsh-system.exe。按 [Windows 验收记录](https://github.com/matrixheaven/fsh/blob/main/docs/compat/system-v2.8.md) 复跑，含包体、平台、原始读数与限制。
 
 ## 候选与参考
 

@@ -3,6 +3,8 @@
 按各仓库 Cargo.lock 汇总，包括平台专用、构建时和可选依赖。实际链接范围用 cargo tree --locked -e normal --target 目标三元组 核对。
 各组件选用 MIT 许可。unicode-ident 另附 Unicode-3.0。见[完整声明](THIRD_PARTY_LICENSE_TEXTS.txt)。
 
+独立程序 less 710 使用 Less License，附带 regexp.c 声明。见[随包来源和许可](https://github.com/matrixheaven/fsh-tools/blob/main/tools/less/NOTICE)及安装目录 SOURCES.txt。
+
 | crate | 版本 | 所属仓库 | 许可表达式 | 上游 |
 |---|---|---|---|---|
 | adler2 | 2.0.1 | fsh-tools | 0BSD OR MIT OR Apache-2.0 | https://github.com/oyvindln/adler2 |

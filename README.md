@@ -1,14 +1,14 @@
 # fsh-tools
 
-Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See [tools.txt](tools.txt) for the 71 default entry points and [components.json](components.json) for the eight opt-in commands. The Windows installer preserves selection on upgrade. A shell-only installation has no tools image.
+Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See [tools.txt](tools.txt) for the 71 default entry points and [components.json](components.json) for the 12 opt-in commands on Windows. The Windows installer preserves selection on upgrade. A shell-only installation has no tools image.
 
 ## Optional commands
 
-[Roadmap 2.8](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) tracks [command proposals](tools/) and [library evaluations](integrations/). These directories contain planning notes only. The installer still uses [tools.txt](tools.txt).
+[Roadmap 2.8](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) tracks [command proposals](tools/) and [library evaluations](integrations/). Windows also offers [ps](tools/ps/), [df](tools/df/), [free](tools/free/) and [less](tools/less/). Only entries in the component manifest are installable.
 
 ## Build and test
 
-Use stable Rust. Python 3.10+ is optional for staging a test installation. From this directory on Windows:
+Use stable Rust. For Windows staging use Python 3.12+, Visual Studio x64 C++ tools and Windows SDK. The MSVC build uses the pinned less source archive offline. Add `--all-tools` to stage optional commands. From this directory on Windows:
 
 ~~~powershell
 cargo build --release --locked
@@ -42,6 +42,8 @@ On Windows, pair the shell and the tools image with the same [Cargo package vers
 The installer and shell integration tests are maintained in fsh. Changes to command names also require updating its static completion data. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for project credits.
 
 ### Upstream credits
+
+[less 710](tools/less/) is a separate program by Mark Nudelman, with Henry Spencer’s regular expression engine. It retains its original CLI and console handling. See [notices](tools/less/NOTICE) and [distribution records](sources.json).
 
 The Windows APIs use Microsoft's [windows-rs](https://github.com/microsoft/windows-rs) bindings. Compression uses [flate2](https://github.com/rust-lang/flate2-rs) with [miniz_oxide](https://github.com/Frommi/miniz_oxide). Other components include [regex](https://github.com/rust-lang/regex) and [RustCrypto hashes](https://github.com/RustCrypto/hashes). See the [locked versions and source links](THIRD_PARTY_LICENSES.md) and [full notices](THIRD_PARTY_LICENSE_TEXTS.txt).
 

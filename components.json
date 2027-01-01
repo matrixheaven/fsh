@@ -2,5 +2,7 @@
   {"payload":"fsh-tools","kind":"shared","default":true,"commands":"tools.txt","source":"src/applets","dependencies":["fsh","fsh-runtime"]},
   {"payload":"fsh-checks","kind":"shared","default":false,"commands":["base32","cksum","sha1sum","sha512sum"],"source":"src/extra/codec.rs + src/applets/sums.rs","dependencies":["data-encoding","sha1","sha2"]},
   {"payload":"fsh-text","kind":"shared","default":false,"commands":["numfmt","unexpand","csplit"],"source":"src/extra/format.rs + src/extra/split.rs","dependencies":["regex","fsh-runtime"]},
-  {"payload":"truncate","kind":"standalone","default":false,"commands":["truncate"],"source":"src/extra/split.rs","dependencies":["std"]}
+  {"payload":"truncate","kind":"standalone","default":false,"commands":["truncate"],"source":"src/extra/split.rs","dependencies":["std"]},
+  {"payload":"fsh-system","kind":"shared","default":false,"commands":["ps","df","free"],"source":"src/extra/system.rs","dependencies":["windows-sys"],"platform":"windows"},
+  {"payload":"less","kind":"standalone","default":false,"commands":["less"],"source":"tools/less/less-710.tar.gz","dependencies":["less 710 (MSVC)"],"platform":"windows"}
 ]
