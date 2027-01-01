@@ -35,7 +35,13 @@ Cargo uses the local runtime/ crate and this checkout’s Cargo.lock. After carg
 
 On Windows, pair the shell and the tools image with the same [Cargo package version](Cargo.toml). The installer checks the embedded product and file versions before packaging. For results from older builds, use the SHA-256 hashes in the workflow report to identify the tested pair.
 
-The installer and shell integration tests are maintained in fsh. Changes to command names also require updating its static completion data. MIT license, see LICENSE and NOTICE.
+The installer and shell integration tests are maintained in fsh. Changes to command names also require updating its static completion data. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for project credits.
+
+### Upstream credits
+
+The Windows APIs use Microsoft's [windows-rs](https://github.com/microsoft/windows-rs) bindings. Compression uses [flate2](https://github.com/rust-lang/flate2-rs) with [miniz_oxide](https://github.com/Frommi/miniz_oxide). Other components include [regex](https://github.com/rust-lang/regex) and [RustCrypto hashes](https://github.com/RustCrypto/hashes). See the [locked versions and source links](THIRD_PARTY_LICENSES.md) and [full notices](THIRD_PARTY_LICENSE_TEXTS.txt).
+
+Credit each port or adaptation in the affected source and project notices. Record the original authors and copyright holders, upstream URL, revision, source files and local changes. Preserve the applicable license and notices. Cargo metadata only covers package dependencies. Review separate programs and their bundled components individually before redistributing them.
 
 ## Windows workflow tests
 
