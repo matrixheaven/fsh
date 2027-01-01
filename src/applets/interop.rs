@@ -88,7 +88,7 @@ fn nohup(args: &[String]) -> i32 {
         eprintln!("nohup: missing command");
         return 125;
     }
-    let sh = shell::Shell::new("nohup", vec![]);
+    let sh = shell::Shell::new();
     let mut cmd = match sh.build_command(args, &[]) {
         Ok(cmd) => cmd,
         Err((code, msg)) => {

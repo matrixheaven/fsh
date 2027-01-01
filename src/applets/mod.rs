@@ -247,7 +247,7 @@ fn run_inner(mut args: Vec<String>) -> i32 {
         "envsubst" | "nohup" | "gzip" | "gunzip" => interop::run(name, rest),
         "timeout" => {
             crate::proc::init_applet_tree();
-            let mut sh = crate::shell::Shell::new("timeout", vec![]);
+            let mut sh = crate::shell::Shell::new();
             crate::timeout::run(&mut sh, &args, &[], &io)
         }
         "sleep" => sys_ops::sleep_cmd(rest, &io),

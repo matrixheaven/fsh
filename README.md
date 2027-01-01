@@ -4,12 +4,13 @@ Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See 
 
 ## Build and test
 
-Use Python 3.10+, Git, stable Rust and a full clone of fsh alongside this checkout. From this directory on Windows:
+Use stable Rust. Python 3.10+ is optional for staging a test installation. From this directory on Windows:
 
 ~~~powershell
-cargo build --manifest-path ../fsh/Cargo.toml --locked --release
-python build.py --shell ../fsh --stage-shell ../fsh/target/release/flash-sh.exe
-python build.py --shell ../fsh --test
+cargo build --release --locked
+cargo test --locked
+# Optional integration with an existing fsh binary
+python build.py --stage-shell ../fsh/target/release/flash-sh.exe
 $env:PATH = "$PWD/target/test-install/bin;$env:PATH"
 ./target/test-install/fsh.exe -c 'type -a awk; echo hello | awk "{print}"'
 ~~~
@@ -20,6 +21,6 @@ The image uses its executable name for dispatch. Keep the selected links and fsh
 
 ## Source and compatibility
 
-The tool implementations and their unit tests live here. During the transition build.py extracts the process, encoding, shell and I/O runtime from fsh commit ee2f4ae900d5b0c95159acf011cd30072536a01c into target/runtime. It overlays these sources and builds with this repository’s Cargo.lock. A shallow fsh clone without that commit cannot build the tools. Building the current shell has no dependency on this repository. See [S186](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.7.md#architecture) for the remaining separation work.
+Cargo uses the local runtime/ crate and this checkout’s Cargo.lock. After cargo fetch --locked, builds and tests can run with --offline, without Git or a shell checkout. Keep the runtime version and sources identical across repositories when updating the shared code. The command launch adapter in src/shell.rs does not parse shell programs.
 
 The installer and cross-repository workflow regressions are maintained in fsh. Changes to command names also require updating its static completion data. MIT license, see LICENSE and NOTICE.

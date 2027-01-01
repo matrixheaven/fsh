@@ -14,16 +14,14 @@ name = "fsh-tools"
 path = "src/main.rs"
 
 [dependencies]
-unicode-width = { version = "0.2", default-features = false }
+fsh-runtime = { path = "runtime", version = "=0.1.0" }
+unicode-segmentation = "1"
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 memchr = "2"
-unicode-segmentation = "1"
 regex = { version = "1", default-features = false, features = ["std", "perf", "unicode-case", "unicode-perl"] }
 rustc-hash = "2"
 md-5 = { version = "0.11", default-features = false }
 sha2 = { version = "0.11", default-features = false }
-toml = { version = "1.1", default-features = false, features = ["parse", "std", "serde"] }
-ed25519-compact = { version = "2.8.0", default-features = false, features = ["opt_size"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
@@ -52,6 +50,3 @@ opt-level = 3
 [profile.dev]
 debug = 0
 opt-level = 1
-
-[build-dependencies]
-serde_json = { version = "1.0.157", default-features = false, features = ["std"] }

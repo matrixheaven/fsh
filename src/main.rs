@@ -1,18 +1,10 @@
 #![allow(dead_code)]
 //! Dispatch by executable name. No PATH registration or installation happens here.
 mod applets;
-mod arith;
-mod ast;
 mod builtins;
-mod check;
-mod dirspell;
-mod doctor;
-mod expand;
 mod fast;
-mod interactive;
 mod jobs;
 mod messages;
-mod parser;
 mod path;
 mod pattern;
 #[cfg(windows)]
@@ -20,7 +12,6 @@ mod powershell;
 mod proc;
 mod shell;
 mod timeout;
-mod translation;
 mod umask;
 
 // Nested find/xargs commands run through the matching shell, never this hard link.

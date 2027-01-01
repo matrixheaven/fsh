@@ -120,31 +120,7 @@ fn is_regular_disk_file(f: &File) -> bool {
     f.metadata().is_ok_and(|m| m.is_file())
 }
 
-pub(crate) fn file_id_of_file(f: &File) -> Option<(u64, u64)> {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::MetadataExt;
-        let m = f.metadata().ok()?;
-        Some((m.dev(), m.ino()))
-    }
-    #[cfg(windows)]
-    {
-        use std::os::windows::io::AsRawHandle;
-        use windows_sys::Win32::Storage::FileSystem::{GetFileInformationByHandle, BY_HANDLE_FILE_INFORMATION};
-        let mut info: BY_HANDLE_FILE_INFORMATION = unsafe { std::mem::zeroed() };
-        let ok = unsafe { GetFileInformationByHandle(f.as_raw_handle() as _, &mut info) };
-        if ok == 0 {
-            return None;
-        }
-        let idx = ((info.nFileIndexHigh as u64) << 32) | (info.nFileIndexLow as u64);
-        Some((info.dwVolumeSerialNumber as u64, idx))
-    }
-    #[cfg(not(any(unix, windows)))]
-    {
-        let _ = f;
-        None
-    }
-}
+pub(crate) use fsh_runtime::files::file_id_of_file;
 
 fn is_seekable_file(f: &File) -> Option<(u64, u64)> {
     #[cfg(windows)]
@@ -1674,12 +1650,12 @@ pub fn tail(args: &[String], io: &Io, cwd: &Path) -> i32 {
     let poll_dur = Duration::from_secs_f64(sleep_interval.clamp(0.005, 86400.0));
     let slice_dur = Duration::from_millis(50);
     loop {
-        if let Some(sig) = crate::jobs::cancelled().or_else(crate::proc::peek_unignored_signal) {
+        if let Some(sig) = crate::proc::peek_unignored_signal() {
             return 128 + sig;
         }
         let mut any_new = false;
         for (idx, entry) in entries.iter_mut().enumerate() {
-            if let Some(sig) = crate::jobs::cancelled().or_else(crate::proc::peek_unignored_signal) {
+            if let Some(sig) = crate::proc::peek_unignored_signal() {
                 return 128 + sig;
             }
             if follow == FollowMode::Name && !entry.is_stdin {
@@ -1739,7 +1715,7 @@ pub fn tail(args: &[String], io: &Io, cwd: &Path) -> i32 {
         if !any_new {
             let mut rem = poll_dur;
             while !rem.is_zero() {
-                if let Some(sig) = crate::jobs::cancelled().or_else(crate::proc::peek_unignored_signal) {
+                if let Some(sig) = crate::proc::peek_unignored_signal() {
                     return 128 + sig;
                 }
                 let step = rem.min(slice_dur);
@@ -1752,9 +1728,7 @@ pub fn tail(args: &[String], io: &Io, cwd: &Path) -> i32 {
 
 // ========================================================================= wc
 
-pub fn is_c_locale_val(v: Option<&str>) -> bool {
-    matches!(v, Some("C" | "POSIX"))
-}
+pub(crate) use fsh_runtime::locale::is_c_locale_val;
 
 pub fn is_c_locale_env() -> bool {
     for k in ["LC_ALL", "LC_CTYPE", "LANG"] {
@@ -1782,17 +1756,7 @@ pub fn uniq_locale_ctx(loc: Option<&str>) -> Option<String> {
     None
 }
 
-pub fn is_comma_decimal_locale(loc: Option<&str>) -> bool {
-    let Some(s) = loc else { return false };
-    let low = s.to_ascii_lowercase();
-    let lang = low.split(['_', '.', '@']).next().unwrap_or("");
-    matches!(
-        lang,
-        "de" | "fr" | "es" | "it" | "pt" | "nl" | "pl" | "ru" | "sv" | "da" | "fi" | "nb"
-            | "nn" | "no" | "cs" | "sk" | "hu" | "ro" | "bg" | "uk" | "tr" | "el" | "vi"
-            | "id" | "hr" | "sr" | "sl" | "et" | "lv" | "lt" | "ca" | "eu" | "gl" | "is"
-    )
-}
+pub(crate) use fsh_runtime::locale::is_comma_decimal_locale;
 
 pub fn sort_numeric_ctx(loc: Option<&str>) -> Option<String> {
     let s = loc?;
@@ -8555,69 +8519,7 @@ pub fn paste(args: &[String], io: &Io, cwd: &Path) -> i32 {
 // ========================================================================= comm
 
 #[cfg(unix)]
-extern "C" {
-    fn strcoll_l(s1: *const libc::c_char, s2: *const libc::c_char, locale: libc::locale_t) -> libc::c_int;
-}
-
-#[cfg(unix)]
-pub(crate) struct CollateLocale(libc::locale_t);
-
-#[cfg(unix)]
-impl CollateLocale {
-    pub(crate) fn new(name: Option<&str>) -> Option<Self> {
-        let s = name?;
-        let c = std::ffi::CString::new(s).ok()?;
-        let loc = unsafe { libc::newlocale(libc::LC_COLLATE_MASK, c.as_ptr(), std::ptr::null_mut()) };
-        if loc.is_null() { None } else { Some(Self(loc)) }
-    }
-
-    pub(crate) fn cmp_bytes(&self, a: &[u8], b: &[u8]) -> Ordering {
-        if a == b {
-            return Ordering::Equal;
-        }
-        // Handle embedded NUL bytes by comparing NUL-free segments with strcoll_l.
-        let mut pa = 0usize;
-        let mut pb = 0usize;
-        loop {
-            let ea = memchr::memchr(0, &a[pa..]).map_or(a.len(), |r| pa + r);
-            let eb = memchr::memchr(0, &b[pb..]).map_or(b.len(), |r| pb + r);
-            let mut ca = Vec::with_capacity(ea - pa + 1);
-            ca.extend_from_slice(&a[pa..ea]);
-            ca.push(0);
-            let mut cb = Vec::with_capacity(eb - pb + 1);
-            cb.extend_from_slice(&b[pb..eb]);
-            cb.push(0);
-            let r = unsafe { strcoll_l(ca.as_ptr() as *const libc::c_char, cb.as_ptr() as *const libc::c_char, self.0) };
-            if r < 0 {
-                return Ordering::Less;
-            }
-            if r > 0 {
-                return Ordering::Greater;
-            }
-            let na = ea < a.len();
-            let nb = eb < b.len();
-            if !na && !nb {
-                return Ordering::Equal;
-            }
-            if !na {
-                return Ordering::Less;
-            }
-            if !nb {
-                return Ordering::Greater;
-            }
-            pa = ea + 1;
-            pb = eb + 1;
-        }
-    }
-}
-
-#[cfg(unix)]
-impl Drop for CollateLocale {
-    fn drop(&mut self) {
-        unsafe { libc::freelocale(self.0); }
-    }
-}
-
+pub(crate) use fsh_runtime::locale::CollateLocale;
 #[inline(never)]
 pub fn comm_with_locale(args: &[String], io: &Io, cwd: &Path, collate_loc: Option<&str>) -> i32 {
     let (mut s1, mut s2, mut s3, mut icase, mut zero, mut total) = (false, false, false, false, false, false);
