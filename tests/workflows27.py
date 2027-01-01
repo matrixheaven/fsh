@@ -555,11 +555,37 @@ class Workflows(unittest.TestCase):
         self.invoke("ln -sf missing link")
         self.assertTrue(link.is_symlink())
         self.assertFalse(link.exists())
+        self.assertEqual(self.invoke("readlink -z link"), b"missing\0")
         self.invoke("touch -h -d @1600000000 link")
         self.assertEqual(link.lstat().st_mtime, 1600000000)
-        self.assertFalse(link.exists())
+        self.assertTrue(link.is_symlink())
+        self.assertFalse(os.path.lexists(self.cwd / "missing"))
+        self.invoke("realpath -e link", rc=1)
+        self.invoke("readlink -e link", rc=1)
+
+        # Check both sides of a live link, then remove its target and repeat.
+        source = self.cwd / "source"
+        source.write_bytes(b"keep")
+        os.utime(source, (1500000000, 1500000000))
+        self.invoke("ln -s source live")
+        live = self.cwd / "live"
+        self.assertTrue(live.is_symlink())
+        self.assertTrue(live.samefile(source))
+        self.invoke("touch -h -d @1600000000 live")
+        self.assertEqual(live.lstat().st_mtime, 1600000000)
+        self.assertEqual(source.stat().st_mtime, 1500000000)
+        self.assertEqual(source.read_bytes(), b"keep")
+        source.unlink()
+        self.invoke("touch -h -d @1700000000 live")
+        self.assertEqual(live.lstat().st_mtime, 1700000000)
+        self.assertEqual(self.invoke("readlink -z live"), b"source\0")
+        self.assertFalse(os.path.lexists(source))
+
         self.invoke("ln -s cycle cycle")
+        self.assertTrue((self.cwd / "cycle").is_symlink())
+        self.assertEqual(self.invoke("readlink -z cycle"), b"cycle\0")
         self.invoke("realpath -e cycle", rc=1)
+        self.invoke("readlink -e cycle", rc=1)
 
     def test_s207_system(self):
         for stamp, expected in [

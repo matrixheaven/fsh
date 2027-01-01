@@ -2,7 +2,7 @@
 
 [Roadmap 2.7](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.7.md#tools) · [离线脚本](../tests/workflows27.py) · [独立参照](https://github.com/matrixheaven/fsh/blob/main/docs/compat/reuse-v2.7.md)
 
-2027-01-01 在 Windows x64 10.0.26300.10251、NTFS、Ryzen 7 9850X3D（16 个逻辑处理器）、Python 3.12.10 上，**22 项中 21 项通过，1 项跳过**。本机会拒绝创建符号链接，已复核拒绝时的提示和旧目标，成功分支需有权限的机器复跑。工具仓另有 33 项 Rust 单测通过。Linux 仅做 x86_64-unknown-linux-gnu 交叉检查。
+2027-01-01 在 Windows x64 10.0.26300.10251、NTFS、Ryzen 7 9850X3D（16 个逻辑处理器）、Python 3.12.10 上，**22 项中 21 项通过，1 项跳过**。当时以普通权限运行，已复核符号链接被拒绝时的提示和旧目标。[S206 后续复测](#s206-复测)使用单独的 2.7.0 安装构建。工具仓另有 33 项 Rust 单测通过。Linux 仅做 x86_64-unknown-linux-gnu 交叉检查。
 
 | 输入文件 | SHA-256 |
 |---|---|
@@ -83,7 +83,29 @@ dos2unix、unix2dos 的 `-n INPUT NEW_OUTPUT` 每次接受一对文件，保留 
 
 basename、dirname、realpath、readlink 覆盖 NUL 和缺失组件，cygpath、winpath、unixpath 覆盖盘符列表及 UNC 往返。目录联接回指父级时 `du -L` 返回 1。对有效和断开的目录联接分别用 `touch -h` 更新联接自身，原目录时间未改变，断开后也未重建目标。
 
-本机 `ln -sf missing link` 遇 WinError 1314，返回 1，提示开发者模式或相应权限，原有文件内容不变。测试保留允许创建符号链接时的断链、`touch -h` 和链接环分支，本机跳过。需要真实符号链接时应在有权限的环境执行。硬链接共享同卷文件内容，目录联接针对目录，复制会产生独立副本。命令不会自动代换。
+硬链接共享同卷文件内容，目录联接针对目录，复制会产生独立副本。`ln -s` 不会自动改用其中任何一种。
+
+### S206 复测
+
+2027-01-02（UTC+8），Windows x64、NTFS、Python 3.12.10，使用同一套本地安装的 2.7.0 文件。以下结果仅覆盖 [S206 的四项测试](../tests/workflows27.py)，保留上方旧构建的整套工作流计数。
+
+| 输入 | SHA-256 |
+|---|---|
+| fsh.exe | `b22ddcfd5f003e15ba5356a3774c43f5ea672842a98c390009608a416c8f9a5f` |
+| fsh-tools.exe | `bf23b11e8d794b113f59817d795df7ad5cb15baca3bef64508c698025da72a86` |
+
+在工具仓运行。第一条用普通权限。第二条只在具备创建符号链接权限时运行，两个命令使用相同的程序路径。
+
+~~~powershell
+$root = "$env:LOCALAPPDATA\Programs\fsh"
+python -I -S -B -X utf8 tests/workflows27.py "$root\fsh.exe" "$root\bin\fsh-tools.exe" -v -k s206
+python -I -S -B -X utf8 tests/workflows27.py "$root\fsh.exe" "$root\bin\fsh-tools.exe" -v Workflows.test_s206_symlink
+~~~
+
+- 普通权限下换行转换、路径和目录联接三项通过。系统探针返回 WinError 1314。`ln -sf missing link` 返回 1 并提示开发者模式或所需权限，原普通文件仍含 `keep`。此时成功分支标记为跳过。
+- 仅为 `test_s206_symlink` 临时提权，结果为 `ok`，无跳过。`ln -sf` 将旧文件替换为指向缺失目标的真实符号链接。`readlink -z` 返回目标和 NUL。`touch -h` 更新断链自身的修改时间，未创建缺失目标。
+- 对指向现有文件的 `ln -s` 链接，核对链接类型及文件身份。`touch -h` 将链接修改时间设为 1600000000，源文件仍为 1500000000，内容仍为 `keep`。删除测试目标后再次将链接修改时间设为 1700000000，目标保持缺失。
+- 对断链和自指链接，`realpath -e`、`readlink -e` 均返回 1。`readlink -z` 可以读出自指链接保存的目标 `cycle`。
 
 ## S207 · 系统和环境
 
