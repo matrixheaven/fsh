@@ -1,6 +1,6 @@
 # 第七批 · 压缩格式与组合工作流
 
-[回到 S249–S252](../ROADMAP-v2.8.md#batch-7) · [安装与改选](../SETUP.md) · [工具仓固定版本](https://github.com/matrixheaven/fsh-tools/tree/f77b7ab83f6f31c1cfcde0593281aa42257da0d2)
+[回到 S249–S252](../ROADMAP-v2.8.md#batch-7) · [安装与改选](../SETUP.md) · [工具仓固定版本](https://github.com/matrixheaven/fsh/tree/f77b7ab83f6f31c1cfcde0593281aa42257da0d2)
 
 只处理 `.tar.zst` 时勾选 tar 即可。只向标准输出解码 `.zst` 时选 zstdcat。以下命令在 fsh 中运行，先用 `type -a tar` 核对 PATH 中优先命中的程序。
 
@@ -39,7 +39,7 @@ brotli -dc app.tar.br | tar -xf - -C restored-br
 - **LZ4**　lz4_flex 1.0.1 和 twox-hash 2.1.5。写标准帧，块大小 256 KiB，默认内容校验。读拼接帧，验证上游关联块及块校验。拒绝原始块、旧帧、字典和压缩等级。
 - **Brotli**　brotli 9.1.6 和 brotli-decompressor 6.4.3。等级 0–11，默认 5。标准窗口指数 10–24，默认 22。只读单流，拒绝截断、非法流和多余尾部。格式没有校验和，不能保证发现所有位翻转。
 
-上游库未修改。[来源与版本](https://github.com/matrixheaven/fsh-tools/blob/f77b7ab83f6f31c1cfcde0593281aa42257da0d2/sources.json)、[作者署名](../../NOTICE)和[许可全文](../../THIRD_PARTY_LICENSE_TEXTS.txt)包含 Zstandard 的 BSD 声明、LZ4 相关 MIT 声明及 Brotli 的 BSD 和 MIT 条款。构建禁止通过 pkg-config 借用系统 zstd。检查静态库产物和四份 EXE 导入表，未发现额外非系统 DLL。上游参照程序不随包交付。
+上游库未修改。[来源与版本](https://github.com/matrixheaven/fsh/blob/f77b7ab83f6f31c1cfcde0593281aa42257da0d2/sources.json)、[作者署名](../../NOTICE)和[许可全文](../../THIRD_PARTY_LICENSE_TEXTS.txt)包含 Zstandard 的 BSD 声明、LZ4 相关 MIT 声明及 Brotli 的 BSD 和 MIT 条款。构建禁止通过 pkg-config 借用系统 zstd。检查静态库产物和四份 EXE 导入表，未发现额外非系统 DLL。上游参照程序不随包交付。
 
 ## 成本
 
@@ -74,7 +74,7 @@ Brotli 压缩 155,648 字节中文 JSON。默认行记录三次中位耗时和�
 
 ## 复跑
 
-[工具回归](https://github.com/matrixheaven/fsh-tools/blob/f77b7ab83f6f31c1cfcde0593281aa42257da0d2/tests/modern28.py)新增 80 次新命令调用、13 次 tar 调用。另验 8 MiB 文件、联接、Ctrl+C、断管、六种 Shell 运行组合、470 个编码用例及[改选与卸载](../../tests/windows/setup.ps1)。Windows 当前令牌创建真实文件符号链接返回 1314，旧压缩组的这部分测试跳过。Linux 只交叉检查编译。
+[工具回归](https://github.com/matrixheaven/fsh/blob/f77b7ab83f6f31c1cfcde0593281aa42257da0d2/tests/modern28.py)新增 80 次新命令调用、13 次 tar 调用。另验 8 MiB 文件、联接、Ctrl+C、断管、六种 Shell 运行组合、470 个编码用例及[改选与卸载](../../tests/windows/setup.ps1)。Windows 当前令牌创建真实文件符号链接返回 1314，旧压缩组的这部分测试跳过。Linux 只交叉检查编译。
 
 从主仓执行，最后三个路径替换为独立参照程序的绝对路径。
 

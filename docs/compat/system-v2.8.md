@@ -1,6 +1,6 @@
 # 2.8 第三批 · Windows 进程、磁盘、内存和分页
 
-[路线图](../ROADMAP-v2.8.md#batch-3) · [安装与回退](../SETUP.md) · [命令清单](https://github.com/matrixheaven/fsh-tools/blob/46e7f62d80abc755066dbe288d7d206163b536e2/components.json) · [系统回归](../../tests/windows/system28.py)
+[路线图](../ROADMAP-v2.8.md#batch-3) · [安装与回退](../SETUP.md) · [命令清单](https://github.com/matrixheaven/fsh/blob/46e7f62d80abc755066dbe288d7d206163b536e2/components.json) · [系统回归](../../tests/windows/system28.py)
 
 Windows x64，系统构建 26300，Rust MSVC，Python 3.12，系统 ConPTY。新命令均由 PATH 查找。安装时勾选需要的命令，取消最后一个共享入口即移除对应程序。要用其他实现，把自己的目录放在前面，执行 `hash -r`，再用 `type -a ps df free less` 或 `fsh --doctor --find ps df free less` 核对。PowerShell 内的同名别名优先级可能更高，可直接写 `ps.exe`。
 
@@ -13,7 +13,7 @@ cat '中文日志.txt' | less
 
 ## S233 · ps
 
-[Windows 实现](https://github.com/matrixheaven/fsh-tools/blob/46e7f62d80abc755066dbe288d7d206163b536e2/src/extra/system.rs)由 fsh-tools 维护。使用已有 Microsoft windows-sys 0.61.2 绑定。ToolHelp 枚举 Windows 进程，优先按 `-p` 和 `--ppid` 取交集。默认只输出 PID、PPID 和程序名。`-f` 或 `-o start,args` 才读取启动时间和命令行。`jobs` 查看当前 Shell 中的后台任务和管道，一个作业可以对应多个进程。脚本收集命令行前需注意其中可能包含敏感参数。
+[Windows 实现](https://github.com/matrixheaven/fsh/blob/46e7f62d80abc755066dbe288d7d206163b536e2/src/extra/system.rs)由 fsh-tools 维护。使用已有 Microsoft windows-sys 0.61.2 绑定。ToolHelp 枚举 Windows 进程，优先按 `-p` 和 `--ppid` 取交集。默认只输出 PID、PPID 和程序名。`-f` 或 `-o start,args` 才读取启动时间和命令行。`jobs` 查看当前 Shell 中的后台任务和管道，一个作业可以对应多个进程。脚本收集命令行前需注意其中可能包含敏感参数。
 
 受控 Python 子进程核对 PID、父进程、UTC 秒、带中文空格的命令行以及退出后空结果。另测 8 次进程退出竞态和 PID 0 的不可读字段。没有匹配项时状态 1。以有限查询权限打开句柄，读取失败或创建时间晚于快照前的时间戳时显示 `?`，不提权。只支持帮助列出的参数，未实现 Unix 用户、TTY、CPU 和 `aux` 格式。
 
@@ -31,7 +31,7 @@ K32GetPerformanceInfo 返回的物理和提交页计数乘以页大小。Used = 
 
 ## S236 · less
 
-使用 [Mark Nudelman 的 less 710 发行源码与许可](https://github.com/matrixheaven/fsh-tools/tree/46e7f62d80abc755066dbe288d7d206163b536e2/tools/less)，安装时不联网。MSVC 原生独立程序，保留上游帮助与选项。`-h` 是回滚行数参数。原生帮助包含退格加粗格式，输出到已关闭的管道时上游帮助返回 0，三个 Rust 命令返回 141。普通数据重定向按字节比对，保留 CRLF、NUL、0x1A、0xFF，没有额外终端序列。使用上游 Less License，随包保留 Henry Spencer 正则实现声明。安装目录 SOURCES.txt 列出来源、摘要、修改和许可。
+使用 [Mark Nudelman 的 less 710 发行源码与许可](https://github.com/matrixheaven/fsh/tree/46e7f62d80abc755066dbe288d7d206163b536e2/tools/less)，安装时不联网。MSVC 原生独立程序，保留上游帮助与选项。`-h` 是回滚行数参数。原生帮助包含退格加粗格式，输出到已关闭的管道时上游帮助返回 0，三个 Rust 命令返回 141。普通数据重定向按字节比对，保留 CRLF、NUL、0x1A、0xFF，没有额外终端序列。使用上游 Less License，随包保留 Henry Spencer 正则实现声明。安装目录 SOURCES.txt 列出来源、摘要、修改和许可。
 
 Rust 库 [minus 6.0.0](https://github.com/AMythicDev/minus/tree/e959fd132feee1bee110ab515b397e290e71baa0) 在隔离工程启用 static_output、search，搭配 rustyline 19.0.0。Windows MSVC 编译在 src/search.rs 第 452 行报 E0599，ReadlineError 缺少 Errno。无法进行等价运行对照，未随包分发。
 

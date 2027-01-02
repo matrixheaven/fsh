@@ -6,7 +6,7 @@
 
 ## 哪些命令值得增加
 
-本机 `PortableGit/usr/bin` 有 241 个 `.exe` 文件名，其中 63 个与 [fsh-tools 的 71 个入口](https://github.com/matrixheaven/fsh-tools/blob/b7ae6020b797fd06e3606a4adef3242643c50eb5/tools.txt)同名，10 个是 Shell 内建命令。其余 168 个含开发辅助程序和别名。没有计入无扩展名的脚本，同名也不代表选项兼容。
+本机 `PortableGit/usr/bin` 有 241 个 `.exe` 文件名，其中 63 个与 [fsh-tools 的 71 个入口](https://github.com/matrixheaven/fsh/blob/b7ae6020b797fd06e3606a4adef3242643c50eb5/tools.txt)同名，10 个是 Shell 内建命令。其余 168 个含开发辅助程序和别名。没有计入无扩展名的脚本，同名也不代表选项兼容。
 
 另取 [uutils/coreutils 的 src/uu](https://github.com/uutils/coreutils/tree/9a1338a5bae587299c856549a15ac6baa52f504c/src/uu)，去掉共享模块 `checksum_common`、已有命令及内建命令，还有 50 个不同名的目录。这个数包含 Unix 特有工具以及项目已决定移除的 `chmod`。其中 48 个和上述 168 个同名，两个数量不能相加。完整差集如下。
 
@@ -89,7 +89,7 @@ data = b''.join(f"{i*1013%100003:06d}\t{'ERROR' if i%43==0 else 'TRACE'}\tserver
 
 ## 压缩后端复测
 
-从 [fsh-tools 源码](https://github.com/matrixheaven/fsh-tools/tree/b7ae6020b797fd06e3606a4adef3242643c50eb5)导出隔离副本。仅把 flate2 1.1.11 的 `rust_backend` 换成 `zlib-rs`，离线编译 release。实验依赖为 Trifecta Tech Foundation 的 [zlib-rs 0.6.10](https://github.com/trifectatechfoundation/zlib-rs/tree/ead6f425b038de4a274cc51efafa9a968c5cc6cd/zlib-rs)，上游许可为 Zlib。实验镜像 3,635,200 字节，对照未签名镜像 3,605,504 字节。此次未将实验依赖加入正式构建。
+从 [fsh-tools 源码](https://github.com/matrixheaven/fsh/tree/b7ae6020b797fd06e3606a4adef3242643c50eb5)导出隔离副本。仅把 flate2 1.1.11 的 `rust_backend` 换成 `zlib-rs`，离线编译 release。实验依赖为 Trifecta Tech Foundation 的 [zlib-rs 0.6.10](https://github.com/trifectatechfoundation/zlib-rs/tree/ead6f425b038de4a274cc51efafa9a968c5cc6cd/zlib-rs)，上游许可为 Zlib。实验镜像 3,635,200 字节，对照未签名镜像 3,605,504 字节。此次未将实验依赖加入正式构建。
 
 三方每轮轮换顺序，各 9 次。每项输入原文 16 MiB。压缩使用 `gzip -n -6 -c`，计时前另用三个实现分别解压各方产物，核对原文。解压计时均读同一份 Python 生成的压缩数据。三列依次为 **现有实现 / GNU / zlib-rs 实验版**。
 

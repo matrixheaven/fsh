@@ -8,7 +8,7 @@
 
 ## 冻结产物
 
-Windows 11 x64 10.0.26300.10251，NTFS，Ryzen 7 9850X3D，PowerShell 7.7.1，Python 3.12.10。Rust 1.100.1（20ddd0171），LLVM 23.1.5，目标 `x86_64-pc-windows-msvc`。对照为第四批核心 `6ab5c2d` 与工具 `8f2ed1d`。本轮主仓代码 [b1789dd](https://github.com/matrixheaven/fsh/commit/b1789ddc1552dfc99d3df31ecab574bf48c2f75e)，工具代码 [3ad62c1](https://github.com/matrixheaven/fsh-tools/commit/3ad62c141085bde591751aedc7caa932ba1b4b09)，[b11aae9](https://github.com/matrixheaven/fsh-tools/commit/b11aae9b417faabe6581cacc4042e29d03048edc) 仅更新报告。Cargo 版本均为 `2.3.0`。
+Windows 11 x64 10.0.26300.10251，NTFS，Ryzen 7 9850X3D，PowerShell 7.7.1，Python 3.12.10。Rust 1.100.1（20ddd0171），LLVM 23.1.5，目标 `x86_64-pc-windows-msvc`。对照为第四批核心 `6ab5c2d` 与工具 `8f2ed1d`。本轮主仓代码 [b1789dd](https://github.com/matrixheaven/fsh/commit/b1789ddc1552dfc99d3df31ecab574bf48c2f75e)，工具代码 [3ad62c1](https://github.com/matrixheaven/fsh/commit/3ad62c141085bde591751aedc7caa932ba1b4b09)，[b11aae9](https://github.com/matrixheaven/fsh/commit/b11aae9b417faabe6581cacc4042e29d03048edc) 仅更新报告。Cargo 版本均为 `2.3.0`。
 
 | 文件 | 字节 | SHA-256 |
 |---|---:|---|
@@ -16,14 +16,14 @@ Windows 11 x64 10.0.26300.10251，NTFS，Ryzen 7 9850X3D，PowerShell 7.7.1，Py
 | fsh-tools/target/fsh-tools.exe | 3,597,824 | `1fa09e5999d9e4209af8b856e4080ced5bc8c959b110b48c350a3041e3c85100` |
 | target/release/setup.exe | 2,163,414 | `17fc40036370cd41a4d075a3cf1de350a49adfbff0dcb5ce54f1e0888fc2a505` |
 
-[主仓锁文件](../../Cargo.lock) SHA-256 为 `e7cca02ce4d3297b9f0dc046fa71f294ea3b753d899185896906f6fbe10a6850`。[工具仓锁文件](https://github.com/matrixheaven/fsh-tools/blob/b11aae9b417faabe6581cacc4042e29d03048edc/Cargo.lock) 为 `d3908a498955d88cd5afe59dd8392335df4336c27f3e7b509ab7fb25104954da`。Linux `x86_64-unknown-linux-gnu` 两仓同一套锁与源码，仅 `cargo check --tests`，无已运行的 ELF、字节或摘要。未把 Windows 结果外推到 Linux。
+[主仓锁文件](../../Cargo.lock) SHA-256 为 `e7cca02ce4d3297b9f0dc046fa71f294ea3b753d899185896906f6fbe10a6850`。[工具仓锁文件](https://github.com/matrixheaven/fsh/blob/b11aae9b417faabe6581cacc4042e29d03048edc/Cargo.lock) 为 `d3908a498955d88cd5afe59dd8392335df4336c27f3e7b509ab7fb25104954da`。Linux `x86_64-unknown-linux-gnu` 两仓同一套锁与源码，仅 `cargo check --tests`，无已运行的 ELF、字节或摘要。未把 Windows 结果外推到 Linux。
 
 ## S192–S208 · 终端、选型和工具
 
 - [五宿主与原始采样](TERMINAL-v2.7.md)区分输出管道、控制台缓冲与真实 GUI 帧。保留逐键尺寸检查、光标飘移保护及查询失败后的整区重绘。旧式输入和默认模式合计 960 次缩放。直接创建的经典控制台连续通过 30 轮，早期双层宿主的额外输入原因未确认。
 - [Rust 选型与实验](../compat/reuse-v2.7.md)按命令比较。保留自研 wc、cp 和 diff。diffy 仅作为测试侧补丁应用器。独立 uu_wc 补测 GNU 9.0 缺少的 `--total=only`。sysinfo 暂缓。1,000 个单帧 worker 和 1,000 次同进程库调用分开统计。
-- [工具仓 S201–S208 报告](https://github.com/matrixheaven/fsh-tools/blob/b11aae9b417faabe6581cacc4042e29d03048edc/docs/WORKFLOWS-v2.7.md)共 22 项，21 通过、1 跳过。通过项包括 SMB 回环目录、目录 ACL 拒绝、硬链接、断开目录联接的 `touch -h`、轮转、Ctrl+C 和进程树。Windows 拒绝创建符号链接，WinError 1314 后源和旧目标保留。
-- 2027-01-02（UTC+8）用 2.7.0 安装版（核心 `b22ddcfd`、工具 `bf23b11e`）完成 [S206 复测](https://github.com/matrixheaven/fsh-tools/blob/b7ae6020b797fd06e3606a4adef3242643c50eb5/docs/WORKFLOWS-v2.7.md#s206-复测)。普通权限下三项通过并核对拒绝时保留原文件，临时提权只运行 `test_s206_symlink`，验证创建、断链、`touch -h` 和链接环。此次补验不改变原候选的统计。
+- [工具仓 S201–S208 报告](https://github.com/matrixheaven/fsh/blob/b11aae9b417faabe6581cacc4042e29d03048edc/docs/WORKFLOWS-v2.7.md)共 22 项，21 通过、1 跳过。通过项包括 SMB 回环目录、目录 ACL 拒绝、硬链接、断开目录联接的 `touch -h`、轮转、Ctrl+C 和进程树。Windows 拒绝创建符号链接，WinError 1314 后源和旧目标保留。
+- 2027-01-02（UTC+8）用 2.7.0 安装版（核心 `b22ddcfd`、工具 `bf23b11e`）完成 [S206 复测](https://github.com/matrixheaven/fsh/blob/b7ae6020b797fd06e3606a4adef3242643c50eb5/docs/WORKFLOWS-v2.7.md#s206-复测)。普通权限下三项通过并核对拒绝时保留原文件，临时提权只运行 `test_s206_symlink`，验证创建、断链、`touch -h` 和链接环。此次补验不改变原候选的统计。
 - `sort -S` 控制分块目标，不能限制总工作集。盘满为限额写入器模拟。最终 `-o` 写入中失败可能留下部分输出。重要数据请先写新文件并校验，再替换。`timeout --foreground` 返回 125，不启动子进程。原生作业的 fg 只能等待。外部 sleep 的 Ctrl+Z 不能等同于协作作业暂停。
 
 ## S209–S217 · 来源、帮助、切换和迁移

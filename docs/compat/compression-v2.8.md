@@ -1,6 +1,6 @@
 # 流式压缩和解压 · S241–S244
 
-[路线图](../ROADMAP-v2.8.md#batch-5) · [安装说明](../SETUP.md) · [实现](https://github.com/matrixheaven/fsh-tools/blob/b5e17d17bedaf67137c7e48cfcf136c37ecf5302/src/applets/packed.rs) · [逐格式回归](https://github.com/matrixheaven/fsh-tools/blob/b5e17d17bedaf67137c7e48cfcf136c37ecf5302/tests/compress28.py)
+[路线图](../ROADMAP-v2.8.md#batch-5) · [安装说明](../SETUP.md) · [实现](https://github.com/matrixheaven/fsh/blob/b5e17d17bedaf67137c7e48cfcf136c37ecf5302/src/applets/packed.rs) · [逐格式回归](https://github.com/matrixheaven/fsh/blob/b5e17d17bedaf67137c7e48cfcf136c37ecf5302/tests/compress28.py)
 
 ## 安装选择
 
@@ -12,7 +12,7 @@
 
 安装器首次默认仍为 71 项。组内入口是硬链接，共用程序只计一次。单选别名不要求同名压缩器在 PATH 上。`zcat` 单独编译，只读 gzip，单选无需部署 71 项的共享镜像。所有新入口有中英文帮助和静态补全，可用 `type -a xz` 和 `fsh --doctor --find xz` 复核来源。
 
-使用未修改的 Cargo 源码。lzma-rust2 由 hasenbanck 和贡献者维护，源自 lzma-rust 和 Tukaani XZ for Java。关闭默认特性，启用 std、encoder、xz，后者引入 sha2。bzip2-rs 的默认后端为 Trifecta Tech Foundation 的 Rust 移植，实际只启用 libbz2-rs-sys 的 rust-allocator，没有启用 bzip2-sys 或引入系统 libbz2。见[精确版本、上游及提交](https://github.com/matrixheaven/fsh-tools/blob/b5e17d17bedaf67137c7e48cfcf136c37ecf5302/sources.json)、[版权声明](../../NOTICE)和[许可正文](../../THIRD_PARTY_LICENSE_TEXTS.txt)。
+使用未修改的 Cargo 源码。lzma-rust2 由 hasenbanck 和贡献者维护，源自 lzma-rust 和 Tukaani XZ for Java。关闭默认特性，启用 std、encoder、xz，后者引入 sha2。bzip2-rs 的默认后端为 Trifecta Tech Foundation 的 Rust 移植，实际只启用 libbz2-rs-sys 的 rust-allocator，没有启用 bzip2-sys 或引入系统 libbz2。见[精确版本、上游及提交](https://github.com/matrixheaven/fsh/blob/b5e17d17bedaf67137c7e48cfcf136c37ecf5302/sources.json)、[版权声明](../../NOTICE)和[许可正文](../../THIRD_PARTY_LICENSE_TEXTS.txt)。
 
 ## 使用与边界
 

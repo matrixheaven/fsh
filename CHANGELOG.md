@@ -23,7 +23,7 @@ fsh 与 fsh-tools 的源码版本同步升至 `2.7.0`。本次未运行 CI，也
 - 修复菜单布局失效、配套 cat/head/tee 的流式进程替换，以及参数展开更换命令时的管道处理。保留第三方命令的可回读输入。
 - [工具仓](tools/docs/WORKFLOWS-v2.7.md)支持 sort 分块归并、tee 忽略 Ctrl+C、ls 文件号、du 子树时间和换行转换新文件模式。timeout --foreground 返回 125。
 
-- Shell 与 [fsh-tools](https://github.com/matrixheaven/fsh-tools) 分离。原 71 个工具作为可选的外部命令按 PATH 顺序查找。移除 `--applets`、`--doctor --tools` 和工具回退逻辑。依赖空 PATH 的脚本需显式传入 bin。
+- Shell 与 [fsh-tools](https://github.com/matrixheaven/fsh/tree/main/tools) 分离。原 71 个工具作为可选的外部命令按 PATH 顺序查找。移除 `--applets`、`--doctor --tools` 和工具回退逻辑。依赖空 PATH 的脚本需显式传入 bin。
 - 新增 Windows [setup.exe 与 uninstall.exe](docs/SETUP.md)，默认全选，可只安装 Shell。旧版安装独立保留。
 
 - Windows cp now uses a fresh modification time by default. Use -p or --preserve=timestamps to retain source times.

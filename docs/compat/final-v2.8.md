@@ -4,7 +4,7 @@
 
 ## 2.8.0 增补 rsync · 2027-01-02
 
-本次交付 111 个命令入口、22 份工具程序，默认 71 个。[构建树清单](delivery-v2.8.csv)记录签名前摘要。原 110 项的数据保留在下文作为历史对照。新增独立选项使用 [fsh-tools 构建脚本和补丁](https://github.com/matrixheaven/fsh-tools/tree/fceb1f735e363b3bd5ce49f3a6e9dab592208686/tools/rsync)，改用 miniz_oxide，此次 MSVC 构建未再出现 LNK4098 或 LNK4217。仍有上游 lint 和已弃用方法警告。
+本次交付 111 个命令入口、22 份工具程序，默认 71 个。[构建树清单](delivery-v2.8.csv)记录签名前摘要。原 110 项的数据保留在下文作为历史对照。新增独立选项使用 [fsh-tools 构建脚本和补丁](https://github.com/matrixheaven/fsh/tree/fceb1f735e363b3bd5ce49f3a6e9dab592208686/tools/rsync)，改用 miniz_oxide，此次 MSVC 构建未再出现 LNK4098 或 LNK4217。仍有上游 lint 和已弃用方法警告。
 
 - 本地签名安装器 58,513,456 字节，SHA-256 `FA6AC5FBFD0ED17DAB9ED3431A7B1BF5DB6A86B61E99D07F71FD9D95F5EE4A2E`。Windows 未信任本地证书根。没有发布 GitHub Release。
 - 签名前沙盒默认安装 6,754,947 字节，全选 83,998,173 字节。选装 rsync 时同时安装 43,891,564 字节的 `rsync-source.tar.xz`，包含已打补丁的源树、GPL、构建说明、280 个依赖的源代码和许可。取消选择移除两个文件，默认安装不写入它们。
@@ -17,7 +17,7 @@
 
 ## 2.8.0 本机升级复验
 
-2027-01-02 · 以上候选数据和原始性能样本保留原版本。此次将两个仓库同步到 2.8.0，[工具仓提交](https://github.com/matrixheaven/fsh-tools/tree/564539dd39c3c3bda046734a468384a8c9b801a3)与安装目录的 SOURCES.txt 一致。
+2027-01-02 · 以上候选数据和原始性能样本保留原版本。此次将两个仓库同步到 2.8.0，[工具仓提交](https://github.com/matrixheaven/fsh/tree/564539dd39c3c3bda046734a468384a8c9b801a3)与安装目录的 SOURCES.txt 一致。
 
 - 沙盒覆盖默认 71 项、全选 110 项、切换组件、便携升级、降级及卸载。另用签名安装器从本机 2.7.0 全选升级，返回 0。核对全部 125 条安装文件摘要、110 条命令映射、卸载登记和 PATH。机器已有系统 tar 优先。
 - 本地签名安装器 8,868,376 字节，SHA-256 为 `1A1DC04F2033E27F536F8650834ADD82A37773B414D5489626AE1B05ABAF5FE6`。本地签发者与旧版一致，Windows 不信任其根证书。rg、fd、bat 保留上游摘要。未上传安装器。
@@ -34,14 +34,14 @@ patch --dry-run -R -p1 -i change.diff
 
 `diff` 发现差异会返回 1。使用 `set -e` 的脚本应单独处理该状态。`patch` 成功返回 0，冲突或输入错误返回 1。最后一行仅预演反向操作。
 
-- [本地实现](https://github.com/matrixheaven/fsh-tools/blob/1d5e49a2b2718630819f84f116a61b532b0197c5/src/applets/patch.rs)支持从 `---`、`+++` 开始的 UTF-8 统一文本差异、CRLF、末行无换行、中文空格名及 `/dev/null` 增删。使用首个非空设备路径，反向应用也不改选另一文件。只在已存在的父目录内工作。整份补丁和单个源文件各限 32 MiB，最多 1024 个目标，计划中新旧文件合计限 128 MiB。
+- [本地实现](https://github.com/matrixheaven/fsh/blob/1d5e49a2b2718630819f84f116a61b532b0197c5/src/applets/patch.rs)支持从 `---`、`+++` 开始的 UTF-8 统一文本差异、CRLF、末行无换行、中文空格名及 `/dev/null` 增删。使用首个非空设备路径，反向应用也不改选另一文件。只在已存在的父目录内工作。整份补丁和单个源文件各限 32 MiB，最多 1024 个目标，计划中新旧文件合计限 128 MiB。
 - 精确匹配优先，偏移只查前后 1000 行且须唯一。拒绝父目录、盘符、绝对路径、设备名、流路径、重复目标、已存在的联接及只读文件。不支持模糊删减上下文、Git 二进制补丁、重命名元数据、目录创建。其他文本格式可使用 GNU patch，Git 格式可使用 `git apply --check`。不要并发改动目标目录。路径检查无法防止其他进程在检查和替换之间改动目录。
 - 预演不创建备份或拒绝文件。整批先检查，内容冲突时 `-r FILE` 保存整份未应用差异，拒绝覆盖已有文件。写入时逐文件提交，每个成功路径输出 `applied`。后续文件被锁定时先前更改仍在。按输出清单恢复 `.orig` 或只对已提交部分使用 `-R`。新建文件没有原件，删除前确认仍是本次写入的内容。替换文件会改变文件身份，不保证保留原硬链接关系或全部元数据。
 - [Windows 回归](../../tests/windows/patch28.py)使用本地 diff 输出，对照 GNU patch 2.8.1 与测试侧 diffy。五组换行组合双向验证，另查偏移、重复、拒绝文件、第二目标锁定后反向恢复、联接与外部哨兵。工具仓另有六次调用。GNU patch 和 diffy 均不随安装器分发。
 
 ## rsync 选型
 
-**2027-01-02 · Windows 本地修复复验（首次试编）。** [补丁、GPL 许可与构建方法](https://github.com/matrixheaven/fsh-tools/tree/24a354a02e3cae62862c6a71054709bc874bfb29/tools/rsync)基于上游 `94226093b02650dde1e6f264dbfdf9f00716a078`。补丁在干净的上游索引中重放，所得源码与本地修订 `53753c1` 相同。以下原版测试数据保留作对照。
+**2027-01-02 · Windows 本地修复复验（首次试编）。** [补丁、GPL 许可与构建方法](https://github.com/matrixheaven/fsh/tree/24a354a02e3cae62862c6a71054709bc874bfb29/tools/rsync)基于上游 `94226093b02650dde1e6f264dbfdf9f00716a078`。补丁在干净的上游索引中重放，所得源码与本地修订 `53753c1` 相同。以下原版测试数据保留作对照。
 
 默认本地复制普通文件时先写入同目录临时文件，写入期间启用 Windows 关闭时删除，完成后才改名。新建时若另一进程已创建目标，保留对方内容并返回 23。原版源码自编译后可复现。修复版连续五轮通过，每轮分别在新建、覆盖时等待进程至少写入 64 KiB 再强制终止，检查目录无残留、旧内容与时间不变、重跑内容和时间一致。另测并发创建、递归、只读及显式模式正常完成。
 
@@ -79,11 +79,11 @@ Windows x86_64 ZIP 中 `rsync.exe` 和 `oc-rsync.exe` 均为 5,085,184 字节，
 | fd 10.5.2 | 隐藏项、忽略规则、默认跳过目录联接通过。`fd -0` 经 `xargs -0` 交给真实 Python 参数打印程序，中文空格路径保持一个参数 |
 | bat 0.27.0 | 主题、语法着色、宽度参数、重定向通过。窄终端中使用 less 后翻页、缩放、按 q 一次退出。缺少指定分页器会提示并输出到末行。资源说明见 `bat --acknowledgements` |
 
-[上游 ZIP、原始 EXE 双摘要与作者](https://github.com/matrixheaven/fsh-tools/blob/1d5e49a2b2718630819f84f116a61b532b0197c5/upstream.json)固定 Windows x64 版本。原始程序不重签。安装目录 SOURCES.txt 含三份 MIT 许可与 PCRE2 10.45 声明。四个新程序的 PE 导入表只有系统组件。原 grep、find、cat 不变。上游 CLI 保留原帮助和断管行为。用 `type -a rg` 核对路径，`fsh --doctor --find rg` 按摘要识别固定版本。版本变更后要更新摘要、声明和帮助回归。
+[上游 ZIP、原始 EXE 双摘要与作者](https://github.com/matrixheaven/fsh/blob/1d5e49a2b2718630819f84f116a61b532b0197c5/upstream.json)固定 Windows x64 版本。原始程序不重签。安装目录 SOURCES.txt 含三份 MIT 许可与 PCRE2 10.45 声明。四个新程序的 PE 导入表只有系统组件。原 grep、find、cat 不变。上游 CLI 保留原帮助和断管行为。用 `type -a rg` 核对路径，`fsh --doctor --find rg` 按摘要识别固定版本。版本变更后要更新摘要、声明和帮助回归。
 
 ## 同版本核验
 
-[工具仓 1d5e49a](https://github.com/matrixheaven/fsh-tools/tree/1d5e49a2b2718630819f84f116a61b532b0197c5) 与主仓候选使用同一份清单。默认树、全选树及安装器暂存文件逐项核对，21 份工具程序映射到 110 个入口。清单中的共享程序大小按镜像计一次。`completion_rule` 是复用的规则名，不代表两个命令执行语义完全相同。
+[工具仓 1d5e49a](https://github.com/matrixheaven/fsh/tree/1d5e49a2b2718630819f84f116a61b532b0197c5) 与主仓候选使用同一份清单。默认树、全选树及安装器暂存文件逐项核对，21 份工具程序映射到 110 个入口。清单中的共享程序大小按镜像计一次。`completion_rule` 是复用的规则名，不代表两个命令执行语义完全相同。
 
 | 产物 | 字节 | SHA-256 |
 |---|---:|---|

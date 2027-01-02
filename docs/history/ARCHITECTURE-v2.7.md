@@ -24,16 +24,16 @@
 
 | 入口 | 拆后入口行数 | 子模块与维护边界 |
 |---|---:|---|
-| [text](https://github.com/matrixheaven/fsh-tools/tree/8f2ed1d/src/applets/text) | 167 | records、follow、count、sort、fields 等负责原始记录、轮换、计数、排序和字段 |
-| [jq](https://github.com/matrixheaven/fsh-tools/tree/8f2ed1d/src/applets/jq) | 97 | data、parser、filter、eval、builtins、update、output、cli。原始数据快速解析仍有 6,436 行 |
-| [awk](https://github.com/matrixheaven/fsh-tools/tree/8f2ed1d/src/applets/awk) | 1,949 | syntax、values、arrays、records、fields、format、eval、execute、cli 等，CSV 随记录读取 |
-| [sed](https://github.com/matrixheaven/fsh-tools/tree/8f2ed1d/src/applets/sed) | 30 | compile、regex_engine、execute、stream、substitute、fast、in_place、cli |
+| [text](https://github.com/matrixheaven/fsh/tree/8f2ed1d041471cc1c0084a6393d297fe42cd95eb/src/applets/text) | 167 | records、follow、count、sort、fields 等负责原始记录、轮换、计数、排序和字段 |
+| [jq](https://github.com/matrixheaven/fsh/tree/8f2ed1d041471cc1c0084a6393d297fe42cd95eb/src/applets/jq) | 97 | data、parser、filter、eval、builtins、update、output、cli。原始数据快速解析仍有 6,436 行 |
+| [awk](https://github.com/matrixheaven/fsh/tree/8f2ed1d041471cc1c0084a6393d297fe42cd95eb/src/applets/awk) | 1,949 | syntax、values、arrays、records、fields、format、eval、execute、cli 等，CSV 随记录读取 |
+| [sed](https://github.com/matrixheaven/fsh/tree/8f2ed1d041471cc1c0084a6393d297fe42cd95eb/src/applets/sed) | 30 | compile、regex_engine、execute、stream、substitute、fast、in_place、cli |
 | [shell](../../src/shell/) | 4,571 | state、source、cache、redirect、process、pipeline、commands、loops |
 | [builtins](../../src/builtins/) | 637 | options、help、directories、environment、printing、conditions、input、commands、jobs |
 
 保留原调用入口。工具命令接收 argv、工作目录、继承环境和标准流，沿用各自解析器，返回退出码。快速路径只选择能处理的输入，Shell 不再解析工具参数。断管、信号与子进程收尾仍通过工具进程和系统句柄完成。拆分不承诺逐个函数最小化或所有文件都低于某个行数。
 
-工具仓顺序为 [独立运行时](https://github.com/matrixheaven/fsh-tools/commit/56318eb)、[text 与 jq 样板](https://github.com/matrixheaven/fsh-tools/commit/1465f4c)、[awk 与 sed](https://github.com/matrixheaven/fsh-tools/commit/746d5da)。样板前后干净构建用时 41.12 和 42.83 秒，样板的 32 项单测及 181 项 jq 固定集通过后再拆余下文件。时间为单次观察。
+工具仓顺序为 [独立运行时](https://github.com/matrixheaven/fsh/commit/56318ebbf8a90df018dac1aecea2b0f2a9c7a683)、[text 与 jq 样板](https://github.com/matrixheaven/fsh/commit/1465f4ccc47b7e9f9eef0e66975c0b742d1cf707)、[awk 与 sed](https://github.com/matrixheaven/fsh/commit/746d5da0984f995837c45cb1365988afd38769b0)。样板前后干净构建用时 41.12 和 42.83 秒，样板的 32 项单测及 181 项 jq 固定集通过后再拆余下文件。时间为单次观察。
 
 ## S190 · 安装基准
 
@@ -51,7 +51,7 @@
 
 Windows x64 MSVC，rustc 1.100.1 (20ddd0171)，x86_64-pc-windows-msvc，静态 CRT。两仓发布参数均为 opt-level=z、fat LTO、单代码生成单元、strip、panic=abort、禁用增量，保留 sha2 和工具仓 md-5 的优化等级 3。每次从 git archive 创建无 .git 的空目录，使用已缓存依赖、--locked --offline -j 2 和独立 target。提交与锁文件 SHA-256 见原始样本。
 
-第三批对照为主库 dddf2f4、工具库 62348c9，工具当时需要先提取旧运行时。第四批锁定 [核心 21b3fcf](https://github.com/matrixheaven/fsh/commit/21b3fcf) 和 [工具 8f2ed1d](https://github.com/matrixheaven/fsh-tools/commit/8f2ed1d)。第三批用留存发布程序测运行数据，另测干净编译，不计历史提取。跨批次包含多项代码变化。单变量实验分别从第四批完整构建移除补全管理 CLI 分派或 jq 两条分派路径，其余参数和依赖保持一致。实验程序仅用于测量。
+第三批对照为主库 dddf2f4、工具库 62348c9，工具当时需要先提取旧运行时。第四批锁定 [核心 21b3fcf](https://github.com/matrixheaven/fsh/commit/21b3fcf) 和 [工具 8f2ed1d](https://github.com/matrixheaven/fsh/commit/8f2ed1d041471cc1c0084a6393d297fe42cd95eb)。第三批用留存发布程序测运行数据，另测干净编译，不计历史提取。跨批次包含多项代码变化。单变量实验分别从第四批完整构建移除补全管理 CLI 分派或 jq 两条分派路径，其余参数和依赖保持一致。实验程序仅用于测量。
 
 | 构建 | 文件字节 | .text | .rdata | 干净构建 s | 启动 ms | 等待工作集 MiB | 吞吐 |
 |---|---:|---:|---:|---:|---:|---:|---:|

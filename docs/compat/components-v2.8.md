@@ -1,6 +1,6 @@
 # 2.8 第一、二批 · Windows 选装与命令验收
 
-[路线图](../ROADMAP-v2.8.md) · [安装、导出与降级](../SETUP.md) · [工具仓交付清单](https://github.com/matrixheaven/fsh-tools/blob/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/components.json)
+[路线图](../ROADMAP-v2.8.md) · [安装、导出与降级](../SETUP.md) · [工具仓交付清单](https://github.com/matrixheaven/fsh/blob/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/components.json)
 
 本轮为 Windows x64 MSVC 本机开发验证，PE 版本沿用 2.7.0。使用注册表隔离的无签名 NSIS 安装器，未更新本机在用版本。Linux 仅通过 x86_64-unknown-linux-gnu 的 cargo check。安装器构建时仍有 NSIS 9000 文件名兼容性警告。
 
@@ -29,7 +29,7 @@
 <a id="limits"></a>
 ## S229–S232 · 已验证范围
 
-[工具回归](https://github.com/matrixheaven/fsh-tools/blob/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/tests/optional28.py)与 Git for Windows 的 GNU coreutils 9.0 对照 100 组。比较状态、标准输出、是否有诊断或操作后的文件内容，诊断文字未逐字比较。另有本地保护性用例。各命令仅开放帮助列出的范围。
+[工具回归](https://github.com/matrixheaven/fsh/blob/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/tests/optional28.py)与 Git for Windows 的 GNU coreutils 9.0 对照 100 组。比较状态、标准输出、是否有诊断或操作后的文件内容，诊断文字未逐字比较。另有本地保护性用例。各命令仅开放帮助列出的范围。
 
 | 命令 | GNU 组数 | 重点与边界 |
 |---|---:|---|
@@ -43,7 +43,7 @@
 
 [交付测试](../../tests/windows/components28.py)验证共享和独立文件身份、PATH 优先级、空 PATH、断管、独立 ConPTY 中 Ctrl+C 取消 csplit 后返回 130 且分片消失。文件、`-c` 和单帧 standby 各跑默认和 `FLASH_SH_NO_INPROC=1`，比较结果与目录快照。编码测试使用 CP936 和 CP65001，各有中文 102 项和英文 79 项，共 362 项。原有 71 项产品回归、79 项补全表与 35 个工具库单元测试通过。
 
-[候选选择](https://github.com/matrixheaven/fsh-tools/tree/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/integrations/uutils)和[启动原始样本](https://github.com/matrixheaven/fsh-tools/blob/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/tests/results/optional28-windows.json)单独记录。每项预热一次、九次独立进程，计进程创建到回收及峰值工作集。默认输入 `abc`，numfmt 用 `--to=si 1500`，csplit 用两行输入按第二行切分，truncate 调整为 1024 字节。本仓中位数 3.66–4.61 ms。uutils 0.13.0 独立程序用默认 release 配置，numfmt 大小写存在差异。这批短输入不足以判定大文件吞吐，完整性能矩阵留在 S262。
+[候选选择](https://github.com/matrixheaven/fsh/tree/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/integrations/uutils)和[启动原始样本](https://github.com/matrixheaven/fsh/blob/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/tests/results/optional28-windows.json)单独记录。每项预热一次、九次独立进程，计进程创建到回收及峰值工作集。默认输入 `abc`，numfmt 用 `--to=si 1500`，csplit 用两行输入按第二行切分，truncate 调整为 1024 字节。本仓中位数 3.66–4.61 ms。uutils 0.13.0 独立程序用默认 release 配置，numfmt 大小写存在差异。这批短输入不足以判定大文件吞吐，完整性能矩阵留在 S262。
 
 ## 复跑
 

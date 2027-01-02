@@ -1,6 +1,6 @@
 # 文本、编码与识别 · S237–S240
 
-[路线图](../ROADMAP-v2.8.md#batch-4) · [安装与改选](../SETUP.md) · [工具提交](https://github.com/matrixheaven/fsh-tools/tree/306722313d948a34704bf7f1d3c9e1dd208d310d) · [逐字节样本](https://github.com/matrixheaven/fsh-tools/blob/306722313d948a34704bf7f1d3c9e1dd208d310d/tests/text28.py)
+[路线图](../ROADMAP-v2.8.md#batch-4) · [安装与改选](../SETUP.md) · [工具提交](https://github.com/matrixheaven/fsh/tree/306722313d948a34704bf7f1d3c9e1dd208d310d) · [逐字节样本](https://github.com/matrixheaven/fsh/blob/306722313d948a34704bf7f1d3c9e1dd208d310d/tests/text28.py)
 
 默认 71 项不变。四个程序各自独立，安装时可单独选择，取消后不再占用对应 EXE 的空间。需要更多选项时可把自己的程序目录放到 PATH 前面，用 `type -a iconv` 查看顺序。四个入口都提供 `-h` 和 `--help`。
 

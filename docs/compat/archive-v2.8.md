@@ -1,6 +1,6 @@
 # 2.8 第六批 · 归档命令与解包边界
 
-[路线图](../ROADMAP-v2.8.md#batch-6) · [安装](../SETUP.md) · [工具源码](https://github.com/matrixheaven/fsh-tools/tree/d8c1c1a0aa3757b590a69a4a8e5981688835bba9/src/applets/archive) · [来源](https://github.com/matrixheaven/fsh-tools/blob/d8c1c1a0aa3757b590a69a4a8e5981688835bba9/sources.json) · [再分发声明](../../THIRD_PARTY_LICENSE_TEXTS.txt)
+[路线图](../ROADMAP-v2.8.md#batch-6) · [安装](../SETUP.md) · [工具源码](https://github.com/matrixheaven/fsh/tree/d8c1c1a0aa3757b590a69a4a8e5981688835bba9/src/applets/archive) · [来源](https://github.com/matrixheaven/fsh/blob/d8c1c1a0aa3757b590a69a4a8e5981688835bba9/sources.json) · [再分发声明](../../THIRD_PARTY_LICENSE_TEXTS.txt)
 
 四个入口默认关闭，单选任一项会安装 965,120 字节的 `fsh-archive.exe`，其余选中项只增加硬链接。删除组内最后一个入口时移除共享文件。Shell 不链接归档库。安装器追加用户 PATH，系统目录排在前面时直接运行 `tar` 会执行系统版本。用 `type -a tar` 和 `fsh --doctor --find 7z` 确认来源。静态补全保留外部程序的选项，交互及 `--live` 按命中的提供者筛选。
 
