@@ -41,12 +41,13 @@ fn allowed(url: &str) -> bool {
             .strip_prefix("https://")
             .and_then(|s| s.split_once('/'))
             .is_some_and(|(host, _)| {
-                matches!(
-                    host,
-                    "github.com"
-                        | "release-assets.githubusercontent.com"
-                        | "objects.githubusercontent.com"
-                )
+                url == SNAPSHOT_URL
+                    || matches!(
+                        host,
+                        "github.com"
+                            | "release-assets.githubusercontent.com"
+                            | "objects.githubusercontent.com"
+                    )
             })
 }
 pub(super) fn fetch(mut url: String, limit: usize, since: u64) -> Result<Option<String>> {
@@ -165,6 +166,10 @@ mod tests {
         }
         assert!(allowed(
             "https://release-assets.githubusercontent.com/a?x=y"
+        ));
+        assert!(allowed(SNAPSHOT_URL));
+        assert!(!allowed(
+            "https://raw.githubusercontent.com/other/repo/main/catalog/distribution/current"
         ));
         assert_eq!(http_date(0), "Thu, 01 Jan 1970 00:00:00 GMT");
     }

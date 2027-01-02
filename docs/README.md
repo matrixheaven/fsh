@@ -17,4 +17,4 @@
 
 ## 追溯旧版本
 
-[历史设计与路线图](history/)保留当时的路径和测量条件。[2.7 架构](history/ARCHITECTURE-v2.7.md)记录拆分背景。合并前的工具主线止于 `93f90ba`，补全主线导入自 `5565473`。可以用 `git show 93f90ba:Cargo.toml` 查看旧树。旧版签名目录仍从原来的发布地址下载。
+[历史设计与路线图](history/)保留当时的路径和测量条件。[2.7 架构](history/ARCHITECTURE-v2.7.md)记录拆分背景。合并前的工具主线止于 `93f90ba`，补全主线导入自 `5565473`。可以用 `git show 93f90ba:Cargo.toml` 查看旧树。两期签名目录与包已迁至主仓 [catalog-1](https://github.com/matrixheaven/fsh/releases/tag/catalog-1) 和 [catalog-2](https://github.com/matrixheaven/fsh/releases/tag/catalog-2)。

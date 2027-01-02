@@ -1,6 +1,6 @@
 # 按需安装的补全规则
 
-[正式目录 catalog-2](https://github.com/matrixheaven/fsh-completions/releases/tag/catalog-2) 收录 17 组、200 个静态 JSON 包，其中 16 个仅限 Windows。这里维护[包源码](packages/)、[核验清单](inventory.json)和[审核记录](REVIEW.md)。安装补全包只增加候选，命令本身需另行安装。
+[正式目录 catalog-2](https://github.com/matrixheaven/fsh/releases/tag/catalog-2) 收录 17 组、200 个静态 JSON 包，其中 16 个仅限 Windows。这里维护[包源码](packages/)、[核验清单](inventory.json)和[审核记录](REVIEW.md)。安装补全包只增加候选，命令本身需另行安装。
 
 ## 使用
 
@@ -22,4 +22,4 @@ fsh --completions explain rg
 python -I catalog/build.py target/release/flash-sh.exe (git rev-parse HEAD) 3 1 1000 target/catalog.preview.json
 ```
 
-检查在临时 HOME 和空 PATH 下运行，不调用目标命令。合并源码不会签发目录。维护者按[签发与撤销流程](MAINTAINERS.md)处理正式资产，旧客户端继续使用原发布地址。
+检查在临时 HOME 和空 PATH 下运行，不调用目标命令。合并源码不会签发目录。维护者按[签发与撤销流程](MAINTAINERS.md)处理正式资产。旧客户端的在线刷新需要升级，详见[迁移说明](../completions/PACKAGES.md)。

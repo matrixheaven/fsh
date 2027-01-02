@@ -34,7 +34,9 @@ use store::*;
 type Result<T> = std::result::Result<T, String>;
 const LIMIT: usize = 512 * 1024;
 const MAX: usize = 2 * 1024 * 1024;
-const REPO: &str = "matrixheaven/fsh-completions";
+const REPO: &str = "matrixheaven/fsh";
+const SNAPSHOT_URL: &str =
+    "https://raw.githubusercontent.com/matrixheaven/fsh/main/catalog/distribution/current";
 const REFRESH: &str = "run fsh --completions catalog refresh";
 const ENGINE: &str = "2.4.0";
 fn io(e: std::io::Error) -> String {
@@ -290,7 +292,6 @@ fn refresh(dir: &Path, idx: &Index, args: &[String]) -> Result<String> {
     if trust_root().len() != 32 {
         return Err("official catalog key not configured in this build".into());
     }
-    let base = format!("https://github.com/{REPO}/releases/latest/download");
     let (body, sig) = match args {
         [flag, file, sig] if flag == "--file" => {
             (read(&path(file)?, MAX)?, read(&path(sig)?, 130)?)
@@ -300,12 +301,15 @@ fn refresh(dir: &Path, idx: &Index, args: &[String]) -> Result<String> {
             let since = prior
                 .filter(|c| c.current().is_ok())
                 .map_or(0, |c| c.issued);
-            let Some(body) = network::fetch(format!("{base}/catalog.json"), MAX, since)? else {
+            let Some(snapshot) = network::fetch(SNAPSHOT_URL.into(), MAX + 129, since)? else {
                 return Ok(crate::messages::tr("补全目录没有变化", "catalog unchanged").into());
             };
-            let sig = network::fetch(format!("{base}/catalog.sig"), 130, 0)?
-                .ok_or("missing signature")?;
-            (body, sig)
+            // Fetch the signature and exact signed bytes together, as in the local cache.
+            let (sig, body) = snapshot.split_once('\n').ok_or("bad snapshot")?;
+            if sig.len() != 128 || body.len() > MAX {
+                return Err("invalid catalog size".into());
+            }
+            (body.to_owned(), sig.to_owned())
         }
         _ => return Err("catalog refresh [--file JSON SIG]".into()),
     };

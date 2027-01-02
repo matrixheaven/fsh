@@ -1,6 +1,12 @@
 # 补全包 v1
 
-客户端使用[官方目录](https://github.com/matrixheaven/fsh-completions/releases/latest)和[仓内贡献模板](../catalog/CONTRIBUTING.md)。catalog-2 提供 17 组共 200 个包，其中 16 个限 Windows，有效至 2027-06-29 04:45:14 UTC。正式公钥原始 32 字节的 SHA-256 为 `aaf843cef1e83cbc4357877669ff9c8fdf55d058271fcad68e73c410c7358c0a`。请使用包含该公钥的构建。`min_fsh` 对照 2.4.0 补全引擎，源码版本见 [Cargo.toml](../Cargo.toml)。
+## 从独立补全仓迁移
+
+原仓地址已停用。旧构建仍能使用已安装的本地规则，在线刷新和下载需要换用包含主仓地址的新版 fsh。可按[构建指南](../CONTRIBUTING.md)从主分支构建。升级后运行 `fsh --completions catalog refresh`，用 `fsh --completions info kubectl` 查看下载来源。无需清空缓存或更换公钥。
+
+暂时无法升级时，可从下方的 catalog-2 下载目录和签名，执行 `fsh --completions catalog refresh --file catalog.json catalog.sig`。旧客户端仍需通过离线包迁移规则。
+
+客户端使用[官方目录](https://github.com/matrixheaven/fsh/releases/tag/catalog-2)和[仓内贡献模板](../catalog/CONTRIBUTING.md)。catalog-2 提供 17 组共 200 个包，其中 16 个限 Windows，有效至 2027-06-29 04:45:14 UTC。正式公钥原始 32 字节的 SHA-256 为 `aaf843cef1e83cbc4357877669ff9c8fdf55d058271fcad68e73c410c7358c0a`。请使用包含该公钥的构建。`min_fsh` 对照 2.4.0 补全引擎，源码版本见 [Cargo.toml](../Cargo.toml)。
 
 ## 使用本地文件或社区 Release
 
@@ -32,7 +38,7 @@ fsh --completions update kubectl
 fsh --completions rollback kubectl
 ```
 
-`list/search/info`、启动、Tab 和预览仅读本机。刷新从 `matrixheaven/fsh-completions` 的 latest Release 读取目录与签名。显式下载调用系统目录的 curl，忽略项目配置、环境代理和 PATH，限 HTTPS 和 GitHub 资产域。代理必需或下载器不可用时，在另一台机器取回 `catalog.json`、`catalog.sig` 和所需的 `命令.json`，执行 `catalog refresh --file catalog.json catalog.sig` 再 `install kubectl --offline DIR`。过期目录不能用于新安装，已装包继续可用。
+`list/search/info`、启动、Tab 和预览仅读本机。刷新读取主仓 main 的 [签名快照](../catalog/distribution/current)，下载时使用目录中指定的主仓 Release 标签。显式下载调用系统目录的 curl，忽略项目配置、环境代理和 PATH，限 HTTPS 和 GitHub 资产域。代理必需或下载器不可用时，在另一台机器取回 `catalog.json`、`catalog.sig` 和所需的 `命令.json`，执行 `catalog refresh --file catalog.json catalog.sig` 再 `install kubectl --offline DIR`。过期目录不能用于新安装，已装包继续可用。
 
 默认取平台兼容的最高稳定版本。指定版本只影响这次安装。批量操作一次确认，无交互输入时用 `--yes`。手写规则优先，`--yes` 允许在其下方安装。换源还须 `--switch-source`。预览的磁盘增量只计新增包内容，索引和暂存另占少量空间。已校验缓存可复用。数据位于 `~/.fsh/completions-store/`，整批验证成功后在写锁内切换索引。并发写冲突时重新预览并重试。
 

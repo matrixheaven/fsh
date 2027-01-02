@@ -181,9 +181,9 @@ complete -r ship
 
 Windows 本地通过 231 项 Rust 测试及 15 组 Release 回归，包括普通 Tab、菜单、禁用、--norc 和 80 次缩放。程序 4,867,072 字节。独立本地规则库 6 组 40 包共 64,443 字节，167 条静态用例通过，未逐项核验工具版本。测试专用签名覆盖整组失败、缓存复用、模拟个人来源迁入目录、同序冲突和持续撤销。主仓库 02079c5 两平台 CI 与独立规则库 7761f3e 离线 CI 均通过。
 
-2026-12-30 已发布 [catalog-1](https://github.com/matrixheaven/fsh-completions/releases/tag/catalog-1)。GitHub 42 个资产共 84,530 字节，逐个比对 SHA-256 和长度。正式公钥构建在空 PATH、独立 HOME 首次同步目录（19,959 字节）和签名（128 字节）用时 6,335 ms，单包安装 kubectl 1.2.0（2,583 字节）用时 1,496 ms。重复安装跳过下载，另一个 HOME 离线恢复后 `kubectl get --ou` 仍返回 `--output`。文件来源迁入官方目录需要显式 `--switch-source`。独立第三方作者发布尚未实测。
+2026-12-30 已发布 [catalog-1](https://github.com/matrixheaven/fsh/releases/tag/catalog-1)。GitHub 42 个资产共 84,530 字节，逐个比对 SHA-256 和长度。正式公钥构建在空 PATH、独立 HOME 首次同步目录（19,959 字节）和签名（128 字节）用时 6,335 ms，单包安装 kubectl 1.2.0（2,583 字节）用时 1,496 ms。重复安装跳过下载，另一个 HOME 离线恢复后 `kubectl get --ou` 仍返回 `--output`。文件来源迁入官方目录需要显式 `--switch-source`。独立第三方作者发布尚未实测。
 
-**分发单位定为一条命令的规则包。** 官方目录由[独立模板仓库](https://github.com/matrixheaven/fsh-completions)发布。主仓库只保留协议、内置规则、测试夹具和信任配置。目录、扩展包、完整源码和仓库历史不打进 `fsh.exe`。不要求安装 Git、GitHub CLI 或登录账号。以下流程以 `kubectl` 为例。
+**分发单位定为一条命令的规则包。** 官方目录由[独立模板仓库](https://github.com/matrixheaven/fsh/tree/main/catalog)发布。主仓库只保留协议、内置规则、测试夹具和信任配置。目录、扩展包、完整源码和仓库历史不打进 `fsh.exe`。不要求安装 Git、GitHub CLI 或登录账号。以下流程以 `kubectl` 为例。
 
 ```bash
 # 使用带正式公钥的开发构建。只有显式刷新和下载会联网

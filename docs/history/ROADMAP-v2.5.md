@@ -2,7 +2,7 @@
 
 > 历史记录 · 命令、仓库布局和数据按当时版本保留。当前入口见[文档索引](../README.md)。
 
-**前五批及 S120–S122 的本地实现和演练已完成。** [查看验收记录](COMPLETION-v2.5.md#extensions)。[正式目录 catalog-2](https://github.com/matrixheaven/fsh-completions/releases/tag/catalog-2) 已签发 17 组共 200 包。S123 仍待独立贡献者完成模板提交到离线安装的验收。S124–S127 尚未开始。 从 [2.4](ROADMAP-v2.4.md) 接续编号。第一步先让用户在常用命令里按一次 Tab 就有用，第二步让候选多起来后仍然好选。用户可以只带一个 fsh.exe 离线工作，也可以给自己的工具写规则或从 GitHub 按需选装。
+**前五批及 S120–S122 的本地实现和演练已完成。** [查看验收记录](COMPLETION-v2.5.md#extensions)。[正式目录 catalog-2](https://github.com/matrixheaven/fsh/releases/tag/catalog-2) 已签发 17 组共 200 包。S123 仍待独立贡献者完成模板提交到离线安装的验收。S124–S127 尚未开始。 从 [2.4](ROADMAP-v2.4.md) 接续编号。第一步先让用户在常用命令里按一次 Tab 就有用，第二步让候选多起来后仍然好选。用户可以只带一个 fsh.exe 离线工作，也可以给自己的工具写规则或从 GitHub 按需选装。
 
 未勾选项和第七批预算仍为设计目标。现有用法见[交互指南](../MODERN_TERMINAL.md)、[规则作者指南](../../completions/README.md)与[补全包管理](../../completions/PACKAGES.md)。2.4 的 [S94–S99](ROADMAP-v2.4.md#verify) 仍待验收。可并行做 2.5 的规则和原型，发布前须复核两版共同的验收项，分别保留报告。
 
@@ -18,7 +18,7 @@
 
 ## 起点与边界
 
-基线取主仓库 `2f462ba` 和[独立补全库](https://github.com/matrixheaven/fsh-completions) `7761f3e`。本地 Windows Release 为 4,872,704 字节，正式对照须用同一工具链重建。沿用已实现的快速连按、Shift+Tab、菜单内筛选与退格、Esc 保留手打内容、Ctrl+_ 撤销、菜单 Enter 只接受。以上计入回归，不重复计为新增功能。
+基线取主仓库 `2f462ba` 和[独立补全库](https://github.com/matrixheaven/fsh/tree/main/catalog) `7761f3e`。本地 Windows Release 为 4,872,704 字节，正式对照须用同一工具链重建。沿用已实现的快速连按、Shift+Tab、菜单内筛选与退格、Esc 保留手打内容、Ctrl+_ 撤销、菜单 Enter 只接受。以上计入回归，不重复计为新增功能。
 
 | 统计对象 | 2.4 开发基线 | 2.5 目标与计数口径 |
 |---|---|---|
@@ -117,7 +117,7 @@ fsh --completions install rg
 - [x] **S120　先建清单和校验。** 在独立库列满候选池，逐项登记规范命令名、平台、上游版本证据、维护者、许可、参数边界、测试与状态。检查 g++、clang++ 等名称是否可由 v1 安全表示，不支持时单列协议提案或替换候选。核对单包 512 KiB、目录与索引各 2 MiB 的现有限制，使用 500 包合成库预演。不得靠放宽限制掩盖问题。
 - [x] **S121　40 → 80。** 优先 AI CLI、前端和 Windows 开发，对新工具的帮助文本生成草稿后人工复核。至少包含一个真实子命令或选项、一个非法位置和一个参数边界负例。已有 40 包逐个补适配版本和差异说明。没有来源证据或只有 --help 的空壳不纳入已验证数。
 - [x] **S122　80 → 140。** 扩展数据库、云、后端、构建与语言工具。每组验证单装、整组、排除、禁用、更新、固定、回滚、移除及离线导入。检查旧客户端对新组、未知字段、平台限制和 min_fsh 的处理，不能破坏旧目录的可用性。
-[200 包变更和离线报告](https://github.com/matrixheaven/fsh-completions/blob/a1f47100bf070bf9dc10b663979e69fb0c01a9fb/REVIEW.md) 已生成。下列发布验收仍未完成。
+[200 包变更和离线报告](https://github.com/matrixheaven/fsh/blob/a1f47100bf070bf9dc10b663979e69fb0c01a9fb/REVIEW.md) 已生成。下列发布验收仍未完成。
 
 - [ ] **S123　140 → 200+。** 补齐剩余组和缺额。在独立库生成可复查的目录差异、大小与测试报告。发布使用现有签名目录、递增序号、撤销机制和不可变版本。验证一个独立贡献者从模板提交到离线安装的全流程。主程序不携带完整目录或额外包，也不在 Tab 时请求 GitHub。
 

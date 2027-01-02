@@ -6,7 +6,7 @@
 
 - 独立 AI 静态复核通过，范围为提交 d836f47e72367fadaa8ea91619e50f8453323011 的 200 个包、清单和 build.py。复算 127 份缓存来源摘要，另 73 份仅核对提取内容和元数据。未运行上游程序。清单中的 review 保留候选时的来源核验状态。
 - 两次干净构建的目录字节一致。目录序号 2，签发时间字段 2026-12-31 04:45:14 UTC，到期时间 2027-06-29 04:45:14 UTC。正式 catalog.json SHA-256 为 6fde1b28255b444acdbb252408030cfaa2df0360a020a8491ec16c2a57f69c78。
-- 正式密钥签名后，两个客户端在 Windows 分组离线安装全部 200 包。40 包从上期升级成功，kubectl 回滚及再次升级通过。202 个资产逐项核对摘要，[正式发布](https://github.com/matrixheaven/fsh-completions/releases/tag/catalog-2) 后在线刷新和安装 kubectl、gemini 通过。
+- 正式密钥签名后，两个客户端在 Windows 分组离线安装全部 200 包。40 包从上期升级成功，kubectl 回滚及再次升级通过。202 个资产逐项核对摘要，[正式发布](https://github.com/matrixheaven/fsh/releases/tag/catalog-2) 后在线刷新和安装 kubectl、gemini 通过。
 
 | 分组 | 已有 | 新增命令 |
 |---|---:|---|

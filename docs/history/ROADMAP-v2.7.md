@@ -4,7 +4,7 @@
 
 **S168–S224 · 第五至十批已交付实现与评估，暂缓正式发布**　[总索引](../ROADMAP.md) · [后续可选工具计划](../ROADMAP-v2.8.md) · [第四批报告](ARCHITECTURE-v2.7.md)
 
-**Shell 单文件，工具独立安装。** [fsh](https://github.com/matrixheaven/fsh) 负责解释和执行脚本，[fsh-tools](https://github.com/matrixheaven/fsh/tree/main/tools) 维护可选程序，[fsh-completions](https://github.com/matrixheaven/fsh-completions) 继续分发补全规则。
+**Shell 单文件，工具独立安装。** [fsh](https://github.com/matrixheaven/fsh) 负责解释和执行脚本，[fsh-tools](https://github.com/matrixheaven/fsh/tree/main/tools) 维护可选程序，[fsh-completions](https://github.com/matrixheaven/fsh/tree/main/catalog) 继续分发补全规则。
 
 **当前源码版本为 `2.7.0`。** 2027-01-01，fsh 与 fsh-tools 在前次验收后同步升级版本号，用于本机安装。本次未运行 CI，未发布 GitHub Release。可对照 [Cargo.toml](../../Cargo.toml) 和 `fsh --version` 确认实际版本。早期结果见[第一批验证与迁移](WINDOWS-INTEROP-v2.7.md)和[第二批复核报告](../compat/option-review-v2.7.md)。
 
