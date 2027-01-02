@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "firebase",
+    "command": "firebase",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "应用服务",
+    "example": "firebase deploy",
+    "group": "cloud",
+    "format": 1,
+    "tool": "firebase 16.0.1 | firebase deploy",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "firebase",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "deploy"
+      },
+      {
+        "name": "init"
+      },
+      {
+        "name": "login"
+      },
+      {
+        "name": "serve"
+      }
+    ],
+    "tests": [
+      {
+        "line": "firebase deplo",
+        "candidates": [
+          "deploy"
+        ]
+      },
+      {
+        "line": "firebase --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "firebase -- deploy",
+        "candidates": []
+      },
+      {
+        "line": "firebase invalid deploy",
+        "candidates": []
+      }
+    ]
+  }
+}

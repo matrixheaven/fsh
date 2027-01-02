@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "bzip2",
+    "command": "bzip2",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "文件压缩",
+    "example": "bzip2 --decompress",
+    "group": "tools",
+    "format": 1,
+    "tool": "bzip2 1.0.8-5+b1 | bzip2 --decompress",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "bzip2",
+    "files": "never",
+    "options": [
+      "--decompress",
+      "--keep",
+      "--test"
+    ],
+    "tests": [
+      {
+        "line": "bzip2 --decompres",
+        "candidates": [
+          "--decompress"
+        ]
+      },
+      {
+        "line": "bzip2 --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "bzip2 -- --decompress",
+        "candidates": []
+      }
+    ]
+  }
+}

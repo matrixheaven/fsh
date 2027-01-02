@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "heroku",
+    "command": "heroku",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "应用平台",
+    "example": "heroku apps",
+    "group": "cloud",
+    "format": 1,
+    "tool": "heroku v9.0.0 | heroku apps",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "heroku",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "apps"
+      },
+      {
+        "name": "addons"
+      },
+      {
+        "name": "config"
+      },
+      {
+        "name": "logs"
+      }
+    ],
+    "tests": [
+      {
+        "line": "heroku app",
+        "candidates": [
+          "apps"
+        ]
+      },
+      {
+        "line": "heroku --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "heroku -- apps",
+        "candidates": []
+      },
+      {
+        "line": "heroku invalid apps",
+        "candidates": []
+      }
+    ]
+  }
+}

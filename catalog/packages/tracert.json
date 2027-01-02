@@ -1,0 +1,47 @@
+{
+  "manifest": {
+    "id": "tracert",
+    "command": "tracert",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "路由跟踪",
+    "example": "tracert /d",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "tracert Windows Server 2025 | tracert /d",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "tracert",
+    "files": "never",
+    "tests": [
+      {
+        "line": "tracert /d",
+        "candidates": [
+          "/d"
+        ]
+      },
+      {
+        "line": "tracert --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "tracert -- /d",
+        "candidates": []
+      },
+      {
+        "line": "tracert /h --invalid-fsh25",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/d",
+      "/h",
+      "/w"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "cdktf",
+    "command": "cdktf",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "云资源配置",
+    "example": "cdktf deploy",
+    "group": "cloud",
+    "format": 1,
+    "tool": "cdktf 0.21.0 | cdktf deploy",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cdktf",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "deploy"
+      },
+      {
+        "name": "diff"
+      },
+      {
+        "name": "synth"
+      },
+      {
+        "name": "destroy"
+      }
+    ],
+    "tests": [
+      {
+        "line": "cdktf deplo",
+        "candidates": [
+          "deploy"
+        ]
+      },
+      {
+        "line": "cdktf --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cdktf -- deploy",
+        "candidates": []
+      },
+      {
+        "line": "cdktf invalid deploy",
+        "candidates": []
+      }
+    ]
+  }
+}

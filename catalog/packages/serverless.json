@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "serverless",
+    "command": "serverless",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "函数部署",
+    "example": "serverless deploy",
+    "group": "cloud",
+    "format": 1,
+    "tool": "serverless 4.50.0 | serverless deploy",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "serverless",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "deploy"
+      },
+      {
+        "name": "package"
+      },
+      {
+        "name": "remove"
+      },
+      {
+        "name": "invoke"
+      }
+    ],
+    "tests": [
+      {
+        "line": "serverless deplo",
+        "candidates": [
+          "deploy"
+        ]
+      },
+      {
+        "line": "serverless --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "serverless -- deploy",
+        "candidates": []
+      },
+      {
+        "line": "serverless invalid deploy",
+        "candidates": []
+      }
+    ]
+  }
+}

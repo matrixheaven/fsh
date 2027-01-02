@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "dropdb",
+    "command": "dropdb",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "删除数据库",
+    "example": "dropdb --if-exists",
+    "group": "database",
+    "format": 1,
+    "tool": "dropdb 15.18-0+deb12u1 | dropdb --if-exists",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "dropdb",
+    "files": "never",
+    "options": [
+      "--if-exists",
+      "--interactive",
+      "--echo"
+    ],
+    "tests": [
+      {
+        "line": "dropdb --if-exist",
+        "candidates": [
+          "--if-exists"
+        ]
+      },
+      {
+        "line": "dropdb --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "dropdb -- --if-exists",
+        "candidates": []
+      }
+    ]
+  }
+}

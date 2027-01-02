@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "xterm",
+    "command": "xterm",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "终端模拟",
+    "example": "xterm -geometry",
+    "group": "terminal",
+    "format": 1,
+    "tool": "xterm 379-1 | xterm -geometry",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "xterm",
+    "files": "never",
+    "options": [
+      {
+        "name": "-geometry",
+        "takes": "text"
+      },
+      {
+        "name": "-title",
+        "takes": "text"
+      },
+      "-hold"
+    ],
+    "tests": [
+      {
+        "line": "xterm -geometr",
+        "candidates": [
+          "-geometry"
+        ]
+      },
+      {
+        "line": "xterm --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "xterm -- -geometry",
+        "candidates": []
+      },
+      {
+        "line": "xterm -geometry --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

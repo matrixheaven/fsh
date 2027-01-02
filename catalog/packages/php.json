@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "id": "php",
+    "command": "php",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "脚本解释器",
+    "example": "php --version",
+    "group": "backend",
+    "format": 1,
+    "tool": "php 8.2.32-1~deb12u1 | php --version",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "php",
+    "files": "never",
+    "options": [
+      "--version",
+      "--ini",
+      "--modules"
+    ],
+    "tests": [
+      {"line":"php --in","candidates":["--ini"]},
+      {
+        "line": "php --versio",
+        "candidates": [
+          "--version"
+        ]
+      },
+      {
+        "line": "php --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "php -- --version",
+        "candidates": []
+      }
+    ]
+  }
+}

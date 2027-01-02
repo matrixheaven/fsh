@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "htop",
+    "command": "htop",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "进程监控",
+    "example": "htop --tree",
+    "group": "terminal",
+    "format": 1,
+    "tool": "htop 3.2.2-2 | htop --tree",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "htop",
+    "files": "never",
+    "options": [
+      "--tree",
+      {
+        "name": "--user",
+        "takes": "text"
+      },
+      {
+        "name": "--delay",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "htop --tre",
+        "candidates": [
+          "--tree"
+        ]
+      },
+      {
+        "line": "htop --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "htop -- --tree",
+        "candidates": []
+      },
+      {
+        "line": "htop --user --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

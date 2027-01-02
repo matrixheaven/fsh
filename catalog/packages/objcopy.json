@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "objcopy",
+    "command": "objcopy",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "对象转换",
+    "example": "objcopy --strip-all",
+    "group": "cpp",
+    "format": 1,
+    "tool": "objcopy GNU Binutils 2.44 | objcopy --strip-all",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "objcopy",
+    "files": "never",
+    "options": [
+      "--strip-all",
+      "--strip-debug",
+      {
+        "name": "--remove-section",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "objcopy --strip-al",
+        "candidates": [
+          "--strip-all"
+        ]
+      },
+      {
+        "line": "objcopy --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "objcopy -- --strip-all",
+        "candidates": []
+      },
+      {
+        "line": "objcopy --remove-section --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

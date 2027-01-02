@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "id": "rsync",
+    "command": "rsync",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "rsync 3.2.7-1+deb12u6 | rsync --archive",
+    "description": "同步文件",
+    "example": "rsync --archive",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "tools",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "rsync",
+    "files": "paths",
+    "options": [
+      "--archive",
+      "--verbose",
+      "--dry-run",
+      "--progress",
+      {
+        "name": "--exclude",
+        "takes": "text"
+      },
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "rsync --archiv",
+        "candidates": [
+          "--archive"
+        ]
+      },
+      {
+        "line": "rsync --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "rsync -- --archive",
+        "candidates": []
+      }
+    ]
+  }
+}

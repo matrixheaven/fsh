@@ -1,0 +1,52 @@
+{
+  "manifest": {
+    "id": "make",
+    "command": "make",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "make 4.3-4.1 | make --jobs",
+    "description": "Makefile 构建",
+    "example": "make --jobs",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "build",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "make",
+    "files": "paths",
+    "options": [
+      "--jobs",
+      {
+        "name": "--directory",
+        "takes": "text"
+      },
+      "--dry-run",
+      {
+        "name": "--file",
+        "takes": "file"
+      },
+      "--keep-going",
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "make --job",
+        "candidates": [
+          "--jobs"
+        ]
+      },
+      {
+        "line": "make --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "make -- --jobs",
+        "candidates": []
+      }
+    ]
+  }
+}

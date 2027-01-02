@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "apktool",
+    "command": "apktool",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "应用资源",
+    "example": "apktool decode",
+    "group": "mobile",
+    "format": 1,
+    "tool": "apktool 2.7.0+dfsg-6+deb12u1 | apktool decode",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "apktool",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "decode"
+      },
+      {
+        "name": "build"
+      }
+    ],
+    "tests": [
+      {
+        "line": "apktool decod",
+        "candidates": [
+          "decode"
+        ]
+      },
+      {
+        "line": "apktool --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "apktool -- decode",
+        "candidates": []
+      },
+      {
+        "line": "apktool invalid decode",
+        "candidates": []
+      }
+    ]
+  }
+}

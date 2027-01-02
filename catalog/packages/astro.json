@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "astro",
+    "command": "astro",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "站点生成",
+    "example": "astro build",
+    "group": "frontend",
+    "format": 1,
+    "tool": "astro 7.5.5 | astro build",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "astro",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "build"
+      },
+      {
+        "name": "dev"
+      },
+      {
+        "name": "preview"
+      },
+      {
+        "name": "check"
+      }
+    ],
+    "tests": [
+      {
+        "line": "astro buil",
+        "candidates": [
+          "build"
+        ]
+      },
+      {
+        "line": "astro --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "astro -- build",
+        "candidates": []
+      },
+      {
+        "line": "astro invalid build",
+        "candidates": []
+      }
+    ]
+  }
+}

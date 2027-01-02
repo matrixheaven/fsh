@@ -1,0 +1,94 @@
+{
+  "manifest": {
+    "id": "choco",
+    "command": "choco",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "choco 2.3.0 | choco install --source",
+    "description": "Chocolatey 软件包",
+    "example": "choco install --source",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。 旧包保留跨平台静态预览，执行依赖 Windows。",
+    "group": "windows",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "choco",
+    "files": "paths",
+    "options": [
+      "--help",
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "choco --hel",
+        "candidates": [
+          "--help"
+        ]
+      },
+      {
+        "line": "choco --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "choco -- --help",
+        "candidates": []
+      },
+      {
+        "line": "choco install --ye",
+        "candidates": [
+          "--yes"
+        ]
+      },
+      {
+        "line": "choco uninstall --yes",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "install",
+        "description": "Chocolatey 软件包 · install",
+        "options": [
+          "--yes",
+          {
+            "name": "--version",
+            "takes": "text"
+          },
+          {
+            "name": "--source",
+            "takes": "text"
+          }
+        ]
+      },
+      {
+        "name": "uninstall",
+        "description": "Chocolatey 软件包 · uninstall",
+        "options": []
+      },
+      {
+        "name": "upgrade",
+        "description": "Chocolatey 软件包 · upgrade",
+        "options": []
+      },
+      {
+        "name": "list",
+        "description": "Chocolatey 软件包 · list",
+        "options": []
+      },
+      {
+        "name": "search",
+        "description": "Chocolatey 软件包 · search",
+        "options": []
+      },
+      {
+        "name": "info",
+        "description": "Chocolatey 软件包 · info",
+        "options": []
+      }
+    ]
+  }
+}

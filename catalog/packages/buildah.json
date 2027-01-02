@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "buildah",
+    "command": "buildah",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "镜像构建",
+    "example": "buildah build",
+    "group": "containers",
+    "format": 1,
+    "tool": "buildah 1.28.2+ds1-3+deb12u1+b3 | buildah build",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "buildah",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "build"
+      },
+      {
+        "name": "from"
+      },
+      {
+        "name": "images"
+      },
+      {
+        "name": "push"
+      }
+    ],
+    "tests": [
+      {
+        "line": "buildah buil",
+        "candidates": [
+          "build"
+        ]
+      },
+      {
+        "line": "buildah --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "buildah -- build",
+        "candidates": []
+      },
+      {
+        "line": "buildah invalid build",
+        "candidates": []
+      }
+    ]
+  }
+}

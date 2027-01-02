@@ -1,0 +1,104 @@
+{
+  "manifest": {
+    "id": "helm",
+    "command": "helm",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "helm v3.16.3 | helm install --dry-run",
+    "description": "Kubernetes 应用发布",
+    "example": "helm install --dry-run",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "containers",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "helm",
+    "files": "paths",
+    "options": [
+      {
+        "name": "--namespace",
+        "takes": "text"
+      },
+      {
+        "name": "--kube-context",
+        "takes": "text"
+      },
+      "--debug"
+    ],
+    "tests": [
+      {
+        "line": "helm --namespac",
+        "candidates": [
+          "--namespace"
+        ]
+      },
+      {
+        "line": "helm --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "helm -- --namespace",
+        "candidates": []
+      },
+      {
+        "line": "helm install --dry-ru",
+        "candidates": [
+          "--dry-run"
+        ]
+      },
+      {
+        "line": "helm upgrade --dry-run",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "install",
+        "description": "Kubernetes 应用发布 · install",
+        "options": [
+          "--dry-run",
+          {
+            "name": "--values",
+            "takes": "file"
+          },
+          "--wait",
+          "--set"
+        ]
+      },
+      {
+        "name": "upgrade",
+        "description": "Kubernetes 应用发布 · upgrade",
+        "options": []
+      },
+      {
+        "name": "list",
+        "description": "Kubernetes 应用发布 · list",
+        "options": []
+      },
+      {
+        "name": "uninstall",
+        "description": "Kubernetes 应用发布 · uninstall",
+        "options": []
+      },
+      {
+        "name": "repo",
+        "description": "Kubernetes 应用发布 · repo",
+        "options": []
+      },
+      {
+        "name": "search",
+        "description": "Kubernetes 应用发布 · search",
+        "options": []
+      },
+      {
+        "name": "template",
+        "description": "Kubernetes 应用发布 · template",
+        "options": []
+      }
+    ]
+  }
+}

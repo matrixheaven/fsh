@@ -1,0 +1,60 @@
+{
+  "manifest": {
+    "id": "openai",
+    "command": "openai",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "API客户端",
+    "example": "openai api",
+    "group": "ai",
+    "format": 1,
+    "tool": "openai v1.54.0 | openai api",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "openai",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "api"
+      },
+      {
+        "name": "tools"
+      }
+    ],
+    "options": [
+      {
+        "name": "--api-key",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "openai ap",
+        "candidates": [
+          "api"
+        ]
+      },
+      {
+        "line": "openai --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "openai -- api",
+        "candidates": []
+      },
+      {
+        "line": "openai invalid api",
+        "candidates": []
+      },
+      {
+        "line": "openai --api-key --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

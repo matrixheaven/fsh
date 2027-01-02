@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "size",
+    "command": "size",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "段大小",
+    "example": "size --format",
+    "group": "cpp",
+    "format": 1,
+    "tool": "size GNU Binutils 2.44 | size --format",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "size",
+    "files": "never",
+    "options": [
+      {
+        "name": "--format",
+        "takes": "text"
+      },
+      {
+        "name": "--radix",
+        "takes": "text"
+      },
+      "--totals"
+    ],
+    "tests": [
+      {
+        "line": "size --forma",
+        "candidates": [
+          "--format"
+        ]
+      },
+      {
+        "line": "size --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "size -- --format",
+        "candidates": []
+      },
+      {
+        "line": "size --format --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

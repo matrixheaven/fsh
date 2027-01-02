@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "id": "ffmpeg",
+    "command": "ffmpeg",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "媒体转换",
+    "example": "ffmpeg -i",
+    "group": "media",
+    "format": 1,
+    "tool": "ffmpeg 7:5.1.9-0+deb12u1 | ffmpeg -i",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ffmpeg",
+    "files": "never",
+    "options": [
+      {
+        "name": "-i",
+        "takes": "file"
+      },
+      "-hide_banner",
+      "-y",
+      "-nostdin"
+    ],
+    "tests": [
+      {
+        "line": "ffmpeg -i",
+        "candidates": [
+          "-i"
+        ]
+      },
+      {
+        "line": "ffmpeg --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ffmpeg -- -i",
+        "candidates": []
+      },
+      {
+        "line": "ffmpeg -i --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

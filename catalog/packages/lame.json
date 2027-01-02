@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "lame",
+    "command": "lame",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "MP3编码",
+    "example": "lame --decode",
+    "group": "media",
+    "format": 1,
+    "tool": "lame 3.100-6 | lame --decode",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "lame",
+    "files": "never",
+    "options": [
+      "--decode",
+      "--silent",
+      {
+        "name": "--preset",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "lame --decod",
+        "candidates": [
+          "--decode"
+        ]
+      },
+      {
+        "line": "lame --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "lame -- --decode",
+        "candidates": []
+      },
+      {
+        "line": "lame --preset --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

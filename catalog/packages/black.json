@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "black",
+    "command": "black",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "代码格式",
+    "example": "black --check",
+    "group": "python",
+    "format": 1,
+    "tool": "black 23.1.0-1 | black --check",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "black",
+    "files": "never",
+    "options": [
+      "--check",
+      "--diff",
+      {
+        "name": "--line-length",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "black --chec",
+        "candidates": [
+          "--check"
+        ]
+      },
+      {
+        "line": "black --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "black -- --check",
+        "candidates": []
+      },
+      {
+        "line": "black --line-length --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

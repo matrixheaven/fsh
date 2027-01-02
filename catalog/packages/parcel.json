@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "parcel",
+    "command": "parcel",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "应用构建",
+    "example": "parcel build",
+    "group": "frontend",
+    "format": 1,
+    "tool": "parcel 2.16.4 | parcel build",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "parcel",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "build"
+      },
+      {
+        "name": "serve"
+      },
+      {
+        "name": "watch"
+      }
+    ],
+    "tests": [
+      {
+        "line": "parcel buil",
+        "candidates": [
+          "build"
+        ]
+      },
+      {
+        "line": "parcel --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "parcel -- build",
+        "candidates": []
+      },
+      {
+        "line": "parcel invalid build",
+        "candidates": []
+      }
+    ]
+  }
+}

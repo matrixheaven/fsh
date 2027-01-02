@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "serve",
+    "command": "serve",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "静态服务",
+    "example": "serve --single",
+    "group": "frontend",
+    "format": 1,
+    "tool": "serve 14.2.8 | serve --single",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "serve",
+    "files": "never",
+    "options": [
+      "--single",
+      "--no-clipboard",
+      {
+        "name": "--listen",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "serve --singl",
+        "candidates": [
+          "--single"
+        ]
+      },
+      {
+        "line": "serve --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "serve -- --single",
+        "candidates": []
+      },
+      {
+        "line": "serve --listen --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

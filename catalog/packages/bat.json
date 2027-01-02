@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "bat",
+    "command": "bat",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "bat 0.24.0 | bat --style",
+    "description": "语法高亮查看文件",
+    "example": "bat --style",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。 Debian 可能使用 batcat 或 fdfind。",
+    "group": "tools",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "bat",
+    "files": "paths",
+    "options": [
+      "--style",
+      "--plain",
+      {
+        "name": "--language",
+        "takes": "text"
+      },
+      {
+        "name": "--paging",
+        "values": [
+          "auto",
+          "always",
+          "never"
+        ]
+      },
+      "--number",
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "bat --styl",
+        "candidates": [
+          "--style"
+        ]
+      },
+      {
+        "line": "bat --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "bat -- --style",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "manifest": {
+    "id": "vite",
+    "command": "vite",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "vite 8.4.6 | vite build --outDir",
+    "description": "前端开发服务器",
+    "example": "vite build --outDir",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "web",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "vite",
+    "files": "paths",
+    "options": [
+      {
+        "name": "--host",
+        "takes": "text"
+      },
+      {
+        "name": "--port",
+        "takes": "text"
+      },
+      "--open",
+      {
+        "name": "--mode",
+        "takes": "text"
+      },
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "vite --hos",
+        "candidates": [
+          "--host"
+        ]
+      },
+      {
+        "line": "vite --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "vite -- --host",
+        "candidates": []
+      },
+      {
+        "line": "vite build --outDi",
+        "candidates": [
+          "--outDir"
+        ]
+      },
+      {
+        "line": "vite preview --outDir",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "build",
+        "description": "前端开发服务器 · build",
+        "options": [
+          {
+            "name": "--outDir",
+            "takes": "text"
+          },
+          "--sourcemap",
+          "--minify"
+        ]
+      },
+      {
+        "name": "preview",
+        "description": "前端开发服务器 · preview",
+        "options": []
+      },
+      {
+        "name": "optimize",
+        "description": "前端开发服务器 · optimize",
+        "options": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "rclone",
+    "command": "rclone",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "云端同步",
+    "example": "rclone copy",
+    "group": "cloud",
+    "format": 1,
+    "tool": "rclone 1.60.1+dfsg-2+b5 | rclone copy",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "rclone",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "copy"
+      },
+      {
+        "name": "sync"
+      },
+      {
+        "name": "ls"
+      },
+      {
+        "name": "config"
+      }
+    ],
+    "tests": [
+      {
+        "line": "rclone cop",
+        "candidates": [
+          "copy"
+        ]
+      },
+      {
+        "line": "rclone --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "rclone -- copy",
+        "candidates": []
+      },
+      {
+        "line": "rclone invalid copy",
+        "candidates": []
+      }
+    ]
+  }
+}

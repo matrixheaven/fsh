@@ -1,0 +1,48 @@
+{
+  "manifest": {
+    "id": "ping",
+    "command": "ping",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "连通性测试",
+    "example": "ping /t",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "ping Windows Server 2025 | ping /t",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ping",
+    "files": "never",
+    "tests": [
+      {
+        "line": "ping /t",
+        "candidates": [
+          "/t"
+        ]
+      },
+      {
+        "line": "ping --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ping -- /t",
+        "candidates": []
+      },
+      {
+        "line": "ping /n --invalid-fsh25",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/t",
+      "/n",
+      "/a",
+      "/w"
+    ]
+  }
+}

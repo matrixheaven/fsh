@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "patch",
+    "command": "patch",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "补丁应用",
+    "example": "patch --dry-run",
+    "group": "tools",
+    "format": 1,
+    "tool": "patch 2.7.6-7 | patch --dry-run",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "patch",
+    "files": "never",
+    "options": [
+      "--dry-run",
+      "--reverse",
+      {
+        "name": "--strip",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "patch --dry-ru",
+        "candidates": [
+          "--dry-run"
+        ]
+      },
+      {
+        "line": "patch --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "patch -- --dry-run",
+        "candidates": []
+      },
+      {
+        "line": "patch --strip --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "ideviceinfo",
+    "command": "ideviceinfo",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "设备信息",
+    "example": "ideviceinfo --domain",
+    "group": "mobile",
+    "format": 1,
+    "tool": "ideviceinfo 1.3.0-6+b3 | ideviceinfo --domain",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ideviceinfo",
+    "files": "never",
+    "options": [
+      {
+        "name": "--domain",
+        "takes": "text"
+      },
+      {
+        "name": "--key",
+        "takes": "text"
+      },
+      {
+        "name": "--udid",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "ideviceinfo --domai",
+        "candidates": [
+          "--domain"
+        ]
+      },
+      {
+        "line": "ideviceinfo --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ideviceinfo -- --domain",
+        "candidates": []
+      },
+      {
+        "line": "ideviceinfo --domain --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

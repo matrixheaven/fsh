@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "compact",
+    "command": "compact",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "文件压缩",
+    "example": "compact /c",
+    "group": "windows",
+    "format": 1,
+    "tool": "compact Windows Server 2025 | compact /c",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "compact",
+    "files": "never",
+    "tests": [
+      {
+        "line": "compact /c",
+        "candidates": [
+          "/c"
+        ]
+      },
+      {
+        "line": "compact --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "compact -- /c",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/c",
+      "/u",
+      "/a"
+    ]
+  }
+}

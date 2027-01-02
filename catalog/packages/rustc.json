@@ -1,0 +1,62 @@
+{
+  "manifest": {
+    "id": "rustc",
+    "command": "rustc",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "rustc 1.85.0 | rustc --edition",
+    "description": "Rust 编译",
+    "example": "rustc --edition",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "build",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "rustc",
+    "files": "paths",
+    "options": [
+      {
+        "name": "--edition",
+        "values": [
+          "2018",
+          "2021",
+          "2024"
+        ]
+      },
+      {
+        "name": "--crate-type",
+        "takes": "text"
+      },
+      {
+        "name": "--emit",
+        "takes": "text"
+      },
+      {
+        "name": "--target",
+        "takes": "text"
+      },
+      "--version",
+      "--help"
+    ],
+    "tests": [
+      {
+        "line": "rustc --editio",
+        "candidates": [
+          "--edition"
+        ]
+      },
+      {
+        "line": "rustc --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "rustc -- --edition",
+        "candidates": []
+      }
+    ]
+  }
+}

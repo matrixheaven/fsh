@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "strings",
+    "command": "strings",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "字符串提取",
+    "example": "strings --all",
+    "group": "cpp",
+    "format": 1,
+    "tool": "strings GNU Binutils 2.44 | strings --all",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "strings",
+    "files": "never",
+    "options": [
+      "--all",
+      {
+        "name": "--bytes",
+        "takes": "text"
+      },
+      "--print-file-name"
+    ],
+    "tests": [
+      {
+        "line": "strings --al",
+        "candidates": [
+          "--all"
+        ]
+      },
+      {
+        "line": "strings --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "strings -- --all",
+        "candidates": []
+      },
+      {
+        "line": "strings --bytes --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

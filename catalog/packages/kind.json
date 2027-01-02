@@ -1,0 +1,120 @@
+{
+  "manifest": {
+    "id": "kind",
+    "command": "kind",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "kind v0.24.0 | kind create cluster --name",
+    "description": "本地 Kubernetes 集群",
+    "example": "kind create cluster --name",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "containers",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "kind",
+    "files": "paths",
+    "options": [
+      "--verbosity",
+      "--quiet"
+    ],
+    "tests": [
+      {
+        "line": "kind --verbosit",
+        "candidates": [
+          "--verbosity"
+        ]
+      },
+      {
+        "line": "kind --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "kind -- --verbosity",
+        "candidates": []
+      },
+      {
+        "line": "kind create --hel",
+        "candidates": [
+          "--help"
+        ]
+      },
+      {
+        "line": "kind delete --help",
+        "candidates": []
+      },
+      {
+        "line": "kind create cluster --na",
+        "candidates": [
+          "--name"
+        ]
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "create",
+        "description": "本地 Kubernetes 集群 · create",
+        "options": [
+          "--help"
+        ],
+        "subcommands": [
+          {
+            "name": "cluster",
+            "options": [
+              {
+                "name": "--name",
+                "takes": "text"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "description": "本地 Kubernetes 集群 · delete",
+        "options": [],
+        "subcommands": [
+          {
+            "name": "cluster",
+            "options": [
+              {
+                "name": "--name",
+                "takes": "text"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "get",
+        "description": "本地 Kubernetes 集群 · get",
+        "options": [],
+        "subcommands": [
+          {
+            "name": "clusters",
+            "options": []
+          }
+        ]
+      },
+      {
+        "name": "export",
+        "description": "本地 Kubernetes 集群 · export",
+        "options": []
+      },
+      {
+        "name": "load",
+        "description": "本地 Kubernetes 集群 · load",
+        "options": []
+      },
+      {
+        "name": "version",
+        "description": "本地 Kubernetes 集群 · version",
+        "options": []
+      }
+    ]
+  }
+}

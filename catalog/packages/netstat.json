@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "id": "netstat",
+    "command": "netstat",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "网络统计",
+    "example": "netstat -a",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "netstat Windows Server 2025 | netstat -a",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "netstat",
+    "files": "never",
+    "options": [
+      "-a",
+      "-n",
+      "-o",
+      "-r"
+    ],
+    "tests": [
+      {
+        "line": "netstat -a",
+        "candidates": [
+          "-a"
+        ]
+      },
+      {
+        "line": "netstat --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "netstat -- -a",
+        "candidates": []
+      }
+    ]
+  }
+}

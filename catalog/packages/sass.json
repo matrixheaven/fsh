@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "sass",
+    "command": "sass",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "样式编译",
+    "example": "sass --watch",
+    "group": "frontend",
+    "format": 1,
+    "tool": "sass 2.3.0 | sass --watch",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "sass",
+    "files": "never",
+    "options": [
+      "--watch",
+      {
+        "name": "--style",
+        "takes": "text"
+      },
+      "--no-source-map"
+    ],
+    "tests": [
+      {
+        "line": "sass --watc",
+        "candidates": [
+          "--watch"
+        ]
+      },
+      {
+        "line": "sass --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "sass -- --watch",
+        "candidates": []
+      },
+      {
+        "line": "sass --style --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

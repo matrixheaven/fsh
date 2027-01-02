@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "mysqldump",
+    "command": "mysqldump",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "数据库导出",
+    "example": "mysqldump --all-databases",
+    "group": "database",
+    "format": 1,
+    "tool": "mysqldump 1:10.11.18-0+deb12u1 | mysqldump --all-databases",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "mysqldump",
+    "files": "never",
+    "options": [
+      "--all-databases",
+      "--no-data",
+      "--single-transaction"
+    ],
+    "tests": [
+      {
+        "line": "mysqldump --all-database",
+        "candidates": [
+          "--all-databases"
+        ]
+      },
+      {
+        "line": "mysqldump --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "mysqldump -- --all-databases",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "tailwindcss",
+    "command": "tailwindcss",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "样式编译",
+    "example": "tailwindcss --input",
+    "group": "frontend",
+    "format": 1,
+    "tool": "tailwindcss 4.3.5 | tailwindcss --input",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "tailwindcss",
+    "files": "never",
+    "options": [
+      {
+        "name": "--input",
+        "takes": "file"
+      },
+      {
+        "name": "--output",
+        "takes": "file"
+      },
+      "--minify"
+    ],
+    "tests": [
+      {
+        "line": "tailwindcss --inpu",
+        "candidates": [
+          "--input"
+        ]
+      },
+      {
+        "line": "tailwindcss --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "tailwindcss -- --input",
+        "candidates": []
+      },
+      {
+        "line": "tailwindcss --input --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

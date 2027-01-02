@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "starship",
+    "command": "starship",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "提示符",
+    "example": "starship init",
+    "group": "terminal",
+    "format": 1,
+    "tool": "starship 1.28.1 | starship init",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "starship",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "init"
+      },
+      {
+        "name": "explain"
+      },
+      {
+        "name": "module"
+      }
+    ],
+    "tests": [
+      {
+        "line": "starship ini",
+        "candidates": [
+          "init"
+        ]
+      },
+      {
+        "line": "starship --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "starship -- init",
+        "candidates": []
+      },
+      {
+        "line": "starship invalid init",
+        "candidates": []
+      }
+    ]
+  }
+}

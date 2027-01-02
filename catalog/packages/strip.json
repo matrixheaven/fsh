@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "strip",
+    "command": "strip",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "符号剥离",
+    "example": "strip --strip-all",
+    "group": "cpp",
+    "format": 1,
+    "tool": "strip GNU Binutils 2.44 | strip --strip-all",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "strip",
+    "files": "never",
+    "options": [
+      "--strip-all",
+      "--strip-debug",
+      "--discard-all"
+    ],
+    "tests": [
+      {
+        "line": "strip --strip-al",
+        "candidates": [
+          "--strip-all"
+        ]
+      },
+      {
+        "line": "strip --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "strip -- --strip-all",
+        "candidates": []
+      }
+    ]
+  }
+}

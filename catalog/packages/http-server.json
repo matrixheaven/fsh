@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "http-server",
+    "command": "http-server",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "静态服务",
+    "example": "http-server --cors",
+    "group": "frontend",
+    "format": 1,
+    "tool": "http-server 14.1.1 | http-server --cors",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "http-server",
+    "files": "never",
+    "options": [
+      "--cors",
+      "--silent",
+      "--gzip"
+    ],
+    "tests": [
+      {
+        "line": "http-server --cor",
+        "candidates": [
+          "--cors"
+        ]
+      },
+      {
+        "line": "http-server --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "http-server -- --cors",
+        "candidates": []
+      }
+    ]
+  }
+}

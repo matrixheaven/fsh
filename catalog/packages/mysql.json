@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "mysql",
+    "command": "mysql",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "数据库客户端",
+    "example": "mysql --database",
+    "group": "database",
+    "format": 1,
+    "tool": "mysql 1:10.11.18-0+deb12u1 | mysql --database",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "mysql",
+    "files": "never",
+    "options": [
+      {
+        "name": "--database",
+        "takes": "text"
+      },
+      {
+        "name": "--host",
+        "takes": "text"
+      },
+      "--batch"
+    ],
+    "tests": [
+      {
+        "line": "mysql --databas",
+        "candidates": [
+          "--database"
+        ]
+      },
+      {
+        "line": "mysql --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "mysql -- --database",
+        "candidates": []
+      },
+      {
+        "line": "mysql --database --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

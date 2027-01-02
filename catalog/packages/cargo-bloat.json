@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "id": "cargo-bloat",
+    "command": "cargo-bloat",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "体积分析",
+    "example": "cargo-bloat bloat --release",
+    "group": "rust",
+    "format": 1,
+    "tool": "cargo-bloat 0.12.1 | cargo-bloat bloat --release",
+    "limits": "直接调用二进制的参数。不会扩充 cargo 内置子命令。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cargo-bloat",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "bloat",
+        "options": [
+          "--release",
+          {
+            "name": "--package",
+            "takes": "text"
+          }
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "line": "cargo-bloat bloat --releas",
+        "candidates": [
+          "--release"
+        ]
+      },
+      {
+        "line": "cargo-bloat bloat --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cargo-bloat bloat -- --release",
+        "candidates": []
+      },
+      {
+        "line": "cargo-bloat --release",
+        "candidates": []
+      },
+      {
+        "line": "cargo-bloat bloat --package --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "sgpt",
+    "command": "sgpt",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "命令生成",
+    "example": "sgpt --shell",
+    "group": "ai",
+    "format": 1,
+    "tool": "sgpt 1.5.1 | sgpt --shell",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "sgpt",
+    "files": "never",
+    "options": [
+      "--shell",
+      "--code",
+      {
+        "name": "--model",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "sgpt --shel",
+        "candidates": [
+          "--shell"
+        ]
+      },
+      {
+        "line": "sgpt --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "sgpt -- --shell",
+        "candidates": []
+      },
+      {
+        "line": "sgpt --model --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

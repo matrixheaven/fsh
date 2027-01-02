@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "scons",
+    "command": "scons",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "工程构建",
+    "example": "scons --clean",
+    "group": "build",
+    "format": 1,
+    "tool": "scons 4.4.0+dfsg-1 | scons --clean",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "scons",
+    "files": "never",
+    "options": [
+      "--clean",
+      {
+        "name": "--jobs",
+        "takes": "text"
+      },
+      "--dry-run"
+    ],
+    "tests": [
+      {
+        "line": "scons --clea",
+        "candidates": [
+          "--clean"
+        ]
+      },
+      {
+        "line": "scons --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "scons -- --clean",
+        "candidates": []
+      },
+      {
+        "line": "scons --jobs --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

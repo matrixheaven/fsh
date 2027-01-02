@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "id": "schtasks",
+    "command": "schtasks",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "计划任务",
+    "example": "schtasks /query",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "schtasks Windows Server 2025 | schtasks /query",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "schtasks",
+    "files": "never",
+    "tests": [
+      {
+        "line": "schtasks /quer",
+        "candidates": [
+          "/query"
+        ]
+      },
+      {
+        "line": "schtasks --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "schtasks -- /query",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/query",
+      "/create",
+      "/delete",
+      "/run"
+    ]
+  }
+}

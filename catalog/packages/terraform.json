@@ -1,0 +1,94 @@
+{
+  "manifest": {
+    "id": "terraform",
+    "command": "terraform",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "terraform v1.9.0 | terraform plan -out",
+    "description": "基础设施管理",
+    "example": "terraform plan -out",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "tools",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "terraform",
+    "files": "paths",
+    "options": [
+      "-help",
+      "-version"
+    ],
+    "tests": [
+      {
+        "line": "terraform -hel",
+        "candidates": [
+          "-help"
+        ]
+      },
+      {
+        "line": "terraform --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "terraform -- -help",
+        "candidates": []
+      },
+      {
+        "line": "terraform plan -out",
+        "candidates": [
+          "-out"
+        ]
+      },
+      {
+        "line": "terraform init -out",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "init",
+        "description": "基础设施管理 · init",
+        "options": []
+      },
+      {
+        "name": "plan",
+        "description": "基础设施管理 · plan",
+        "options": [
+          "-out",
+          "-var",
+          "-target",
+          "-refresh-only"
+        ]
+      },
+      {
+        "name": "apply",
+        "description": "基础设施管理 · apply",
+        "options": []
+      },
+      {
+        "name": "destroy",
+        "description": "基础设施管理 · destroy",
+        "options": []
+      },
+      {
+        "name": "validate",
+        "description": "基础设施管理 · validate",
+        "options": []
+      },
+      {
+        "name": "fmt",
+        "description": "基础设施管理 · fmt",
+        "options": []
+      },
+      {
+        "name": "output",
+        "description": "基础设施管理 · output",
+        "options": []
+      }
+    ]
+  }
+}

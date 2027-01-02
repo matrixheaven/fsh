@@ -1,0 +1,59 @@
+{
+  "manifest": {
+    "id": "cargo-nextest",
+    "command": "cargo-nextest",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "测试调度",
+    "example": "cargo-nextest nextest run",
+    "group": "rust",
+    "format": 1,
+    "tool": "cargo-nextest 0.9.155 | cargo-nextest nextest run",
+    "limits": "直接调用二进制的参数。不会扩充 cargo 内置子命令。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cargo-nextest",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "nextest",
+        "subcommands": [
+          {
+            "name": "run"
+          },
+          {
+            "name": "list"
+          }
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "line": "cargo-nextest nextest ru",
+        "candidates": [
+          "run"
+        ]
+      },
+      {
+        "line": "cargo-nextest nextest --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cargo-nextest nextest -- run",
+        "candidates": []
+      },
+      {
+        "line": "cargo-nextest nextest invalid run",
+        "candidates": []
+      },
+      {
+        "line": "cargo-nextest run",
+        "candidates": []
+      }
+    ]
+  }
+}

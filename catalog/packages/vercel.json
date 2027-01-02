@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "vercel",
+    "command": "vercel",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "应用部署",
+    "example": "vercel deploy",
+    "group": "cloud",
+    "format": 1,
+    "tool": "vercel 69.12.0 | vercel deploy",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "vercel",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "deploy"
+      },
+      {
+        "name": "dev"
+      },
+      {
+        "name": "login"
+      },
+      {
+        "name": "env"
+      }
+    ],
+    "tests": [
+      {
+        "line": "vercel deplo",
+        "candidates": [
+          "deploy"
+        ]
+      },
+      {
+        "line": "vercel --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "vercel -- deploy",
+        "candidates": []
+      },
+      {
+        "line": "vercel invalid deploy",
+        "candidates": []
+      }
+    ]
+  }
+}

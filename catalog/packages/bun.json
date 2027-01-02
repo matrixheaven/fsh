@@ -1,0 +1,95 @@
+{
+  "manifest": {
+    "id": "bun",
+    "command": "bun",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "bun bun-v1.1.34 | bun build --minify",
+    "description": "JavaScript 运行与打包",
+    "example": "bun build --minify",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "web",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "bun",
+    "files": "paths",
+    "options": [
+      "--version",
+      "--help"
+    ],
+    "tests": [
+      {
+        "line": "bun --versio",
+        "candidates": [
+          "--version"
+        ]
+      },
+      {
+        "line": "bun --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "bun -- --version",
+        "candidates": []
+      },
+      {
+        "line": "bun build --minif",
+        "candidates": [
+          "--minify"
+        ]
+      },
+      {
+        "line": "bun run --minify",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "run",
+        "description": "JavaScript 运行与打包 · run",
+        "options": []
+      },
+      {
+        "name": "add",
+        "description": "JavaScript 运行与打包 · add",
+        "options": []
+      },
+      {
+        "name": "install",
+        "description": "JavaScript 运行与打包 · install",
+        "options": []
+      },
+      {
+        "name": "test",
+        "description": "JavaScript 运行与打包 · test",
+        "options": []
+      },
+      {
+        "name": "build",
+        "description": "JavaScript 运行与打包 · build",
+        "options": [
+          "--minify",
+          {
+            "name": "--outdir",
+            "takes": "text"
+          },
+          {
+            "name": "--target",
+            "takes": "text"
+          },
+          "--sourcemap"
+        ]
+      },
+      {
+        "name": "remove",
+        "description": "JavaScript 运行与打包 · remove",
+        "options": []
+      }
+    ]
+  }
+}

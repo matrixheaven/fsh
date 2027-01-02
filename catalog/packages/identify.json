@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "identify",
+    "command": "identify",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "图像信息",
+    "example": "identify -format",
+    "group": "media",
+    "format": 1,
+    "tool": "identify 8:6.9.11.60+dfsg-1.6+deb12u11 | identify -format",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。 ImageMagick 6，不含 magick 前缀。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "identify",
+    "files": "never",
+    "options": [
+      {
+        "name": "-format",
+        "takes": "text"
+      },
+      "-verbose",
+      "-ping"
+    ],
+    "tests": [
+      {
+        "line": "identify -forma",
+        "candidates": [
+          "-format"
+        ]
+      },
+      {
+        "line": "identify --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "identify -- -format",
+        "candidates": []
+      },
+      {
+        "line": "identify -format --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

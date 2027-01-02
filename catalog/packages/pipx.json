@@ -1,0 +1,91 @@
+{
+  "manifest": {
+    "id": "pipx",
+    "command": "pipx",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "pipx 1.1.0-1 | pipx install --force",
+    "description": "隔离安装 Python 工具",
+    "example": "pipx install --force",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "python",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "pipx",
+    "files": "paths",
+    "options": [
+      "--version",
+      "--help"
+    ],
+    "tests": [
+      {
+        "line": "pipx --versio",
+        "candidates": [
+          "--version"
+        ]
+      },
+      {
+        "line": "pipx --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "pipx -- --version",
+        "candidates": []
+      },
+      {
+        "line": "pipx install --forc",
+        "candidates": [
+          "--force"
+        ]
+      },
+      {
+        "line": "pipx uninstall --force",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "install",
+        "description": "隔离安装 Python 工具 · install",
+        "options": [
+          "--force",
+          {
+            "name": "--python",
+            "takes": "text"
+          },
+          "--include-deps"
+        ]
+      },
+      {
+        "name": "uninstall",
+        "description": "隔离安装 Python 工具 · uninstall",
+        "options": []
+      },
+      {
+        "name": "list",
+        "description": "隔离安装 Python 工具 · list",
+        "options": []
+      },
+      {
+        "name": "run",
+        "description": "隔离安装 Python 工具 · run",
+        "options": []
+      },
+      {
+        "name": "upgrade",
+        "description": "隔离安装 Python 工具 · upgrade",
+        "options": []
+      },
+      {
+        "name": "inject",
+        "description": "隔离安装 Python 工具 · inject",
+        "options": []
+      }
+    ]
+  }
+}

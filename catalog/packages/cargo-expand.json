@@ -1,0 +1,61 @@
+{
+  "manifest": {
+    "id": "cargo-expand",
+    "command": "cargo-expand",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "宏展开",
+    "example": "cargo-expand expand --package",
+    "group": "rust",
+    "format": 1,
+    "tool": "cargo-expand 1.0.132 | cargo-expand expand --package",
+    "limits": "直接调用二进制的参数。不会扩充 cargo 内置子命令。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cargo-expand",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "expand",
+        "options": [
+          {
+            "name": "--package",
+            "takes": "text"
+          },
+          {
+            "name": "--features",
+            "takes": "text"
+          }
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "line": "cargo-expand expand --packag",
+        "candidates": [
+          "--package"
+        ]
+      },
+      {
+        "line": "cargo-expand expand --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cargo-expand expand -- --package",
+        "candidates": []
+      },
+      {
+        "line": "cargo-expand --package",
+        "candidates": []
+      },
+      {
+        "line": "cargo-expand expand --package --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

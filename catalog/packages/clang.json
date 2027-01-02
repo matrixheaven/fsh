@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "clang",
+    "command": "clang",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "编译器",
+    "example": "clang -fsyntax-only",
+    "group": "cpp",
+    "format": 1,
+    "tool": "clang LLVM 18.1.8 | clang -fsyntax-only",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "clang",
+    "files": "never",
+    "options": [
+      "-fsyntax-only",
+      "-emit-llvm",
+      "-c"
+    ],
+    "tests": [
+      {
+        "line": "clang -fsyntax-onl",
+        "candidates": [
+          "-fsyntax-only"
+        ]
+      },
+      {
+        "line": "clang --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "clang -- -fsyntax-only",
+        "candidates": []
+      }
+    ]
+  }
+}

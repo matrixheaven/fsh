@@ -1,0 +1,95 @@
+{
+  "manifest": {
+    "id": "mvn",
+    "command": "mvn",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "mvn 3.8.7-1 | mvn test --offline",
+    "description": "Maven 生命周期",
+    "example": "mvn test --offline",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "build",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "mvn",
+    "files": "paths",
+    "options": [
+      "--batch-mode",
+      "--offline",
+      "--version",
+      "--quiet"
+    ],
+    "tests": [
+      {
+        "line": "mvn --batch-mod",
+        "candidates": [
+          "--batch-mode"
+        ]
+      },
+      {
+        "line": "mvn --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "mvn -- --batch-mode",
+        "candidates": []
+      },
+      {
+        "line": "mvn test --offlin",
+        "candidates": [
+          "--offline"
+        ]
+      },
+      {
+        "line": "mvn clean --offline",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "clean",
+        "description": "Maven 生命周期 · clean",
+        "options": []
+      },
+      {
+        "name": "compile",
+        "description": "Maven 生命周期 · compile",
+        "options": []
+      },
+      {
+        "name": "test",
+        "description": "Maven 生命周期 · test",
+        "options": [
+          "--offline",
+          "--quiet",
+          "--debug"
+        ]
+      },
+      {
+        "name": "package",
+        "description": "Maven 生命周期 · package",
+        "options": []
+      },
+      {
+        "name": "verify",
+        "description": "Maven 生命周期 · verify",
+        "options": []
+      },
+      {
+        "name": "install",
+        "description": "Maven 生命周期 · install",
+        "options": []
+      },
+      {
+        "name": "deploy",
+        "description": "Maven 生命周期 · deploy",
+        "options": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "id": "fd",
+    "command": "fd",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "fd 10.1.0 | fd --hidden",
+    "description": "查找文件",
+    "example": "fd --hidden",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。 Debian 可能使用 batcat 或 fdfind。",
+    "group": "tools",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "fd",
+    "files": "paths",
+    "options": [
+      "--hidden",
+      {
+        "name": "--type",
+        "takes": "text"
+      },
+      {
+        "name": "--extension",
+        "takes": "text"
+      },
+      {
+        "name": "--max-depth",
+        "takes": "text"
+      },
+      {
+        "name": "--exclude",
+        "takes": "text"
+      },
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "fd --hidde",
+        "candidates": [
+          "--hidden"
+        ]
+      },
+      {
+        "line": "fd --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "fd -- --hidden",
+        "candidates": []
+      }
+    ]
+  }
+}

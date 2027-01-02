@@ -1,0 +1,98 @@
+{
+  "manifest": {
+    "id": "go",
+    "command": "go",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "go go1.23.0 | go test -v",
+    "description": "Go 工具链",
+    "example": "go test -v",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "build",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "go",
+    "files": "paths",
+    "options": [
+      "--help"
+    ],
+    "tests": [
+      {
+        "line": "go --hel",
+        "candidates": [
+          "--help"
+        ]
+      },
+      {
+        "line": "go --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "go -- --help",
+        "candidates": []
+      },
+      {
+        "line": "go test -v",
+        "candidates": [
+          "-v"
+        ]
+      },
+      {
+        "line": "go build -v",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "build",
+        "description": "Go 工具链 · build",
+        "options": []
+      },
+      {
+        "name": "test",
+        "description": "Go 工具链 · test",
+        "options": [
+          "-v",
+          "-race",
+          "-count",
+          "-run"
+        ]
+      },
+      {
+        "name": "run",
+        "description": "Go 工具链 · run",
+        "options": []
+      },
+      {
+        "name": "mod",
+        "description": "Go 工具链 · mod",
+        "options": []
+      },
+      {
+        "name": "fmt",
+        "description": "Go 工具链 · fmt",
+        "options": []
+      },
+      {
+        "name": "get",
+        "description": "Go 工具链 · get",
+        "options": []
+      },
+      {
+        "name": "install",
+        "description": "Go 工具链 · install",
+        "options": []
+      },
+      {
+        "name": "version",
+        "description": "Go 工具链 · version",
+        "options": []
+      }
+    ]
+  }
+}

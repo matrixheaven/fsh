@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "id": "gcc",
+    "command": "gcc",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "C编译",
+    "example": "gcc -Wall",
+    "group": "cpp",
+    "format": 1,
+    "tool": "gcc GCC 14.2.0 | gcc -Wall",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "gcc",
+    "files": "never",
+    "options": [
+      "-Wall",
+      "-Wextra",
+      "-O2",
+      "-c"
+    ],
+    "tests": [
+      {
+        "line": "gcc -Wal",
+        "candidates": [
+          "-Wall"
+        ]
+      },
+      {
+        "line": "gcc --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "gcc -- -Wall",
+        "candidates": []
+      }
+    ]
+  }
+}

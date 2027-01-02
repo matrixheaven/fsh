@@ -1,0 +1,59 @@
+{
+  "manifest": {
+    "id": "cargo-watch",
+    "command": "cargo-watch",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "变更监听",
+    "example": "cargo-watch watch --clear",
+    "group": "rust",
+    "format": 1,
+    "tool": "cargo-watch 8.5.3 | cargo-watch watch --clear",
+    "limits": "直接调用二进制的参数。不会扩充 cargo 内置子命令。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "cargo-watch",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "watch",
+        "options": [
+          "--clear",
+          "--why",
+          {
+            "name": "--ignore",
+            "takes": "text"
+          }
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "line": "cargo-watch watch --clea",
+        "candidates": [
+          "--clear"
+        ]
+      },
+      {
+        "line": "cargo-watch watch --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "cargo-watch watch -- --clear",
+        "candidates": []
+      },
+      {
+        "line": "cargo-watch --clear",
+        "candidates": []
+      },
+      {
+        "line": "cargo-watch watch --ignore --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

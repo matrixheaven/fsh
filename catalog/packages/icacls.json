@@ -1,0 +1,47 @@
+{
+  "manifest": {
+    "id": "icacls",
+    "command": "icacls",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "权限管理",
+    "example": "icacls /grant",
+    "group": "windows",
+    "format": 1,
+    "tool": "icacls Windows Server 2025 | icacls /grant",
+    "limits": "v1 以位置值提供斜杠开关，仅做前缀提示，未解析后续取值。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "icacls",
+    "files": "never",
+    "tests": [
+      {
+        "line": "icacls /gran",
+        "candidates": [
+          "/grant"
+        ]
+      },
+      {
+        "line": "icacls --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "icacls -- /grant",
+        "candidates": []
+      },
+      {
+        "line": "icacls /grant --invalid-fsh25",
+        "candidates": []
+      }
+    ],
+    "positions": [
+      "/grant",
+      "/reset",
+      "/verify"
+    ]
+  }
+}

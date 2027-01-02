@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "wevtutil",
+    "command": "wevtutil",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "windows",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "事件日志",
+    "example": "wevtutil el",
+    "group": "windows-dev",
+    "format": 1,
+    "tool": "wevtutil Windows Server 2025 | wevtutil el",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "wevtutil",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "el"
+      },
+      {
+        "name": "gl"
+      },
+      {
+        "name": "qe"
+      },
+      {
+        "name": "cl"
+      }
+    ],
+    "tests": [
+      {
+        "line": "wevtutil el",
+        "candidates": [
+          "el"
+        ]
+      },
+      {
+        "line": "wevtutil --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "wevtutil -- el",
+        "candidates": []
+      },
+      {
+        "line": "wevtutil invalid el",
+        "candidates": []
+      }
+    ]
+  }
+}

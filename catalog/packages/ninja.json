@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "id": "ninja",
+    "command": "ninja",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "ninja 1.11.1-2~deb12u1 | ninja -C",
+    "description": "增量构建",
+    "example": "ninja -C",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "build",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ninja",
+    "files": "paths",
+    "options": [
+      "-C",
+      "-j",
+      "-k",
+      "-v",
+      {
+        "name": "-t",
+        "takes": "text"
+      },
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "ninja -C",
+        "candidates": [
+          "-C"
+        ]
+      },
+      {
+        "line": "ninja --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "ninja -- -C",
+        "candidates": []
+      }
+    ]
+  }
+}

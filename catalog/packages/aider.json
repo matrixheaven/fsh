@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "aider",
+    "command": "aider",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "代码协作",
+    "example": "aider --model",
+    "group": "ai",
+    "format": 1,
+    "tool": "aider 0.86.2 | aider --model",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "aider",
+    "files": "never",
+    "options": [
+      {
+        "name": "--model",
+        "takes": "text"
+      },
+      "--auto-commits",
+      "--show-diffs"
+    ],
+    "tests": [
+      {
+        "line": "aider --mode",
+        "candidates": [
+          "--model"
+        ]
+      },
+      {
+        "line": "aider --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "aider -- --model",
+        "candidates": []
+      },
+      {
+        "line": "aider --model --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

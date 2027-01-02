@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "createdb",
+    "command": "createdb",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "创建数据库",
+    "example": "createdb --owner",
+    "group": "database",
+    "format": 1,
+    "tool": "createdb 15.18-0+deb12u1 | createdb --owner",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "createdb",
+    "files": "never",
+    "options": [
+      {
+        "name": "--owner",
+        "takes": "text"
+      },
+      {
+        "name": "--encoding",
+        "takes": "text"
+      },
+      {
+        "name": "--template",
+        "takes": "text"
+      }
+    ],
+    "tests": [
+      {
+        "line": "createdb --owne",
+        "candidates": [
+          "--owner"
+        ]
+      },
+      {
+        "line": "createdb --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "createdb -- --owner",
+        "candidates": []
+      },
+      {
+        "line": "createdb --owner --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

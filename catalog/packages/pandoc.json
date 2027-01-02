@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "pandoc",
+    "command": "pandoc",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "文档转换",
+    "example": "pandoc --from",
+    "group": "tools",
+    "format": 1,
+    "tool": "pandoc 2.17.1.1-2~deb12u1 | pandoc --from",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "pandoc",
+    "files": "never",
+    "options": [
+      {
+        "name": "--from",
+        "takes": "text"
+      },
+      {
+        "name": "--to",
+        "takes": "text"
+      },
+      {
+        "name": "--output",
+        "takes": "file"
+      }
+    ],
+    "tests": [
+      {
+        "line": "pandoc --fro",
+        "candidates": [
+          "--from"
+        ]
+      },
+      {
+        "line": "pandoc --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "pandoc -- --from",
+        "candidates": []
+      },
+      {
+        "line": "pandoc --from --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

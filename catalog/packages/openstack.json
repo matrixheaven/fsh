@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "id": "openstack",
+    "command": "openstack",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "云资源管理",
+    "example": "openstack --os-cloud",
+    "group": "cloud",
+    "format": 1,
+    "tool": "openstack 10.8.0 | openstack --os-cloud",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "openstack",
+    "files": "never",
+    "options": [
+      {
+        "name": "--os-cloud",
+        "takes": "text"
+      },
+      "--debug",
+      "--timing"
+    ],
+    "tests": [
+      {
+        "line": "openstack --os-clou",
+        "candidates": [
+          "--os-cloud"
+        ]
+      },
+      {
+        "line": "openstack --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "openstack -- --os-cloud",
+        "candidates": []
+      },
+      {
+        "line": "openstack --os-cloud --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

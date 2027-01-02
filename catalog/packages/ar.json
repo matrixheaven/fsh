@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "ar",
+    "command": "ar",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "静态库",
+    "example": "ar --output",
+    "group": "cpp",
+    "format": 1,
+    "tool": "ar GNU Binutils 2.44 | ar --output",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ar",
+    "files": "never",
+    "options": [
+      {
+        "name": "--output",
+        "takes": "directory"
+      },
+      {
+        "name": "--target",
+        "takes": "text"
+      },
+      {
+        "name": "--plugin",
+        "takes": "file"
+      }
+    ],
+    "tests": [
+      {
+        "line": "ar --outpu",
+        "candidates": [
+          "--output"
+        ]
+      },
+      {
+        "line": "ar --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ar -- --output",
+        "candidates": []
+      },
+      {
+        "line": "ar --output --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

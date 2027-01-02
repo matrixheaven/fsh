@@ -1,0 +1,101 @@
+{
+  "manifest": {
+    "id": "dotnet",
+    "command": "dotnet",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "dotnet v8.0.100 | dotnet build --configuration",
+    "description": ".NET 开发",
+    "example": "dotnet build --configuration",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "build",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "dotnet",
+    "files": "paths",
+    "options": [
+      "--info",
+      "--version",
+      "--list-sdks"
+    ],
+    "tests": [
+      {
+        "line": "dotnet --inf",
+        "candidates": [
+          "--info"
+        ]
+      },
+      {
+        "line": "dotnet --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "dotnet -- --info",
+        "candidates": []
+      },
+      {
+        "line": "dotnet build --configuratio",
+        "candidates": [
+          "--configuration"
+        ]
+      },
+      {
+        "line": "dotnet run --configuration",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "build",
+        "description": ".NET 开发 · build",
+        "options": [
+          {
+            "name": "--configuration",
+            "takes": "text"
+          },
+          {
+            "name": "--framework",
+            "takes": "text"
+          },
+          "--no-restore",
+          "--output"
+        ]
+      },
+      {
+        "name": "run",
+        "description": ".NET 开发 · run",
+        "options": []
+      },
+      {
+        "name": "test",
+        "description": ".NET 开发 · test",
+        "options": []
+      },
+      {
+        "name": "restore",
+        "description": ".NET 开发 · restore",
+        "options": []
+      },
+      {
+        "name": "new",
+        "description": ".NET 开发 · new",
+        "options": []
+      },
+      {
+        "name": "publish",
+        "description": ".NET 开发 · publish",
+        "options": []
+      },
+      {
+        "name": "clean",
+        "description": ".NET 开发 · clean",
+        "options": []
+      }
+    ]
+  }
+}

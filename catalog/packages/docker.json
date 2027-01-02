@@ -1,0 +1,123 @@
+{
+  "manifest": {
+    "id": "docker",
+    "command": "docker",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "docker 20.10.24+dfsg1-1+deb12u1+b6 | docker build -t",
+    "description": "容器与镜像管理",
+    "example": "docker build -t",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "containers",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "docker",
+    "files": "paths",
+    "options": [
+      {
+        "name": "--context",
+        "takes": "text"
+      },
+      "--debug",
+      "--version"
+    ],
+    "tests": [
+      {
+        "line": "docker --contex",
+        "candidates": [
+          "--context"
+        ]
+      },
+      {
+        "line": "docker --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "docker -- --context",
+        "candidates": []
+      },
+      {
+        "line": "docker build -t",
+        "candidates": [
+          "-t"
+        ]
+      },
+      {
+        "line": "docker run -t",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "build",
+        "description": "容器与镜像管理 · build",
+        "options": [
+          {
+            "name": "-t",
+            "takes": "text"
+          },
+          {
+            "name": "--tag",
+            "takes": "text"
+          },
+          "--no-cache",
+          "--pull",
+          {
+            "name": "--file",
+            "takes": "file"
+          }
+        ]
+      },
+      {
+        "name": "run",
+        "description": "容器与镜像管理 · run",
+        "options": []
+      },
+      {
+        "name": "ps",
+        "description": "容器与镜像管理 · ps",
+        "options": []
+      },
+      {
+        "name": "images",
+        "description": "容器与镜像管理 · images",
+        "options": []
+      },
+      {
+        "name": "pull",
+        "description": "容器与镜像管理 · pull",
+        "options": []
+      },
+      {
+        "name": "push",
+        "description": "容器与镜像管理 · push",
+        "options": []
+      },
+      {
+        "name": "inspect",
+        "description": "容器与镜像管理 · inspect",
+        "options": []
+      },
+      {
+        "name": "logs",
+        "description": "容器与镜像管理 · logs",
+        "options": []
+      },
+      {
+        "name": "exec",
+        "description": "容器与镜像管理 · exec",
+        "options": []
+      },
+      {
+        "name": "compose",
+        "description": "容器与镜像管理 · compose",
+        "options": []
+      }
+    ]
+  }
+}

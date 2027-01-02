@@ -1,0 +1,44 @@
+{
+  "manifest": {
+    "id": "sqlite3",
+    "command": "sqlite3",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "嵌入式数据库",
+    "example": "sqlite3 -csv",
+    "group": "database",
+    "format": 1,
+    "tool": "sqlite3 3.40.1-2+deb12u2 | sqlite3 -csv",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "sqlite3",
+    "files": "never",
+    "options": [
+      "-csv",
+      "-column",
+      "-batch",
+      "-echo"
+    ],
+    "tests": [
+      {
+        "line": "sqlite3 -cs",
+        "candidates": [
+          "-csv"
+        ]
+      },
+      {
+        "line": "sqlite3 --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "sqlite3 -- -csv",
+        "candidates": []
+      }
+    ]
+  }
+}

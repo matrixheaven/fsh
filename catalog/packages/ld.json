@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "ld",
+    "command": "ld",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "链接器",
+    "example": "ld --shared",
+    "group": "cpp",
+    "format": 1,
+    "tool": "ld GNU Binutils 2.44 | ld --shared",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "ld",
+    "files": "never",
+    "options": [
+      "--shared",
+      "--verbose",
+      "--relocatable"
+    ],
+    "tests": [
+      {
+        "line": "ld --share",
+        "candidates": [
+          "--shared"
+        ]
+      },
+      {
+        "line": "ld --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "ld -- --shared",
+        "candidates": []
+      }
+    ]
+  }
+}

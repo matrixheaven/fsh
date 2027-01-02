@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "id": "less",
+    "command": "less",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "分页阅读",
+    "example": "less --quit-if-one-screen",
+    "group": "terminal",
+    "format": 1,
+    "tool": "less 590-2.1~deb12u2 | less --quit-if-one-screen",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "less",
+    "files": "never",
+    "options": [
+      "--quit-if-one-screen",
+      "--LINE-NUMBERS",
+      "--chop-long-lines"
+    ],
+    "tests": [
+      {
+        "line": "less --quit-if-one-scree",
+        "candidates": [
+          "--quit-if-one-screen"
+        ]
+      },
+      {
+        "line": "less --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "less -- --quit-if-one-screen",
+        "candidates": []
+      }
+    ]
+  }
+}

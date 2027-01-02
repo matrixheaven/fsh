@@ -1,0 +1,56 @@
+{
+  "manifest": {
+    "id": "next",
+    "command": "next",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "应用框架",
+    "example": "next build",
+    "group": "frontend",
+    "format": 1,
+    "tool": "next 16.5.3 | next build",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "next",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "build"
+      },
+      {
+        "name": "dev"
+      },
+      {
+        "name": "start"
+      },
+      {
+        "name": "info"
+      }
+    ],
+    "tests": [
+      {
+        "line": "next buil",
+        "candidates": [
+          "build"
+        ]
+      },
+      {
+        "line": "next --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "next -- build",
+        "candidates": []
+      },
+      {
+        "line": "next invalid build",
+        "candidates": []
+      }
+    ]
+  }
+}

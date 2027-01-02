@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "javac",
+    "command": "javac",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "Java编译",
+    "example": "javac -classpath",
+    "group": "backend",
+    "format": 1,
+    "tool": "javac 17.0.19+10-1~deb12u2 | javac -classpath",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "javac",
+    "files": "never",
+    "options": [
+      {
+        "name": "-classpath",
+        "takes": "text"
+      },
+      {
+        "name": "-d",
+        "takes": "directory"
+      },
+      "-verbose"
+    ],
+    "tests": [
+      {
+        "line": "javac -classpat",
+        "candidates": [
+          "-classpath"
+        ]
+      },
+      {
+        "line": "javac --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "javac -- -classpath",
+        "candidates": []
+      },
+      {
+        "line": "javac -classpath --invalid-fsh25",
+        "candidates": []
+      }
+    ]
+  }
+}

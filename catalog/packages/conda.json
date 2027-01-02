@@ -1,0 +1,97 @@
+{
+  "manifest": {
+    "id": "conda",
+    "command": "conda",
+    "version": "1.0.1",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "tool": "conda 24.7.1 | conda create --name",
+    "description": "环境管理",
+    "example": "conda create --name",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。",
+    "group": "python",
+    "format": 1
+  },
+  "rule": {
+    "schema": 1,
+    "command": "conda",
+    "files": "paths",
+    "options": [
+      "--version",
+      "--help"
+    ],
+    "tests": [
+      {
+        "line": "conda --versio",
+        "candidates": [
+          "--version"
+        ]
+      },
+      {
+        "line": "conda --invalid-fsh93",
+        "candidates": []
+      },
+      {
+        "line": "conda -- --version",
+        "candidates": []
+      },
+      {
+        "line": "conda create --nam",
+        "candidates": [
+          "--name"
+        ]
+      },
+      {
+        "line": "conda install --name",
+        "candidates": []
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "create",
+        "description": "环境管理 · create",
+        "options": [
+          {
+            "name": "--name",
+            "takes": "text"
+          },
+          "--prefix",
+          "--clone",
+          "--yes"
+        ]
+      },
+      {
+        "name": "install",
+        "description": "环境管理 · install",
+        "options": []
+      },
+      {
+        "name": "remove",
+        "description": "环境管理 · remove",
+        "options": []
+      },
+      {
+        "name": "list",
+        "description": "环境管理 · list",
+        "options": []
+      },
+      {
+        "name": "activate",
+        "description": "环境管理 · activate",
+        "options": []
+      },
+      {
+        "name": "env",
+        "description": "环境管理 · env",
+        "options": []
+      },
+      {
+        "name": "update",
+        "description": "环境管理 · update",
+        "options": []
+      }
+    ]
+  }
+}

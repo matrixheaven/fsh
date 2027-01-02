@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "id": "b2",
+    "command": "b2",
+    "version": "1.0.0",
+    "min_fsh": "2.4.0",
+    "platform": "all",
+    "license": "MIT",
+    "author": "matrixheaven",
+    "description": "对象存储",
+    "example": "b2 bucket",
+    "group": "cloud",
+    "format": 1,
+    "tool": "b2 5.0.4 | b2 bucket",
+    "limits": "仅核对示例入口，未验证全部参数组合、插件和其他版本。"
+  },
+  "rule": {
+    "schema": 1,
+    "command": "b2",
+    "files": "never",
+    "subcommands": [
+      {
+        "name": "bucket"
+      },
+      {
+        "name": "file"
+      },
+      {
+        "name": "sync"
+      }
+    ],
+    "tests": [
+      {
+        "line": "b2 bucke",
+        "candidates": [
+          "bucket"
+        ]
+      },
+      {
+        "line": "b2 --invalid-fsh25",
+        "candidates": []
+      },
+      {
+        "line": "b2 -- bucket",
+        "candidates": []
+      },
+      {
+        "line": "b2 invalid bucket",
+        "candidates": []
+      }
+    ]
+  }
+}
