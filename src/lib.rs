@@ -67,5 +67,6 @@ pub fn dispatch() {
 }
 
 mod extra;
+pub use applets::packed::{xz, bz, zcat};
 pub use extra::launch;
 pub use extra::{checks, column, file, iconv, system, text, truncate, xxd};

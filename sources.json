@@ -48,6 +48,26 @@
       "0.2.3",
       "https://github.com/unicode-rs/unicode-width/tree/f8c8b20d0ef0102dc4c136bcd5a1b39d2aef8a69",
       "column"
+    ],
+    "lzma-rust2": [
+      "0.27.0",
+      "https://github.com/hasenbanck/lzma-rust2/tree/c573964a5cb31f9414a97ccacf21915932969fe4",
+      "xz, lzma and aliases"
+    ],
+    "bzip2": [
+      "0.6.1",
+      "https://github.com/trifectatechfoundation/bzip2-rs/tree/eebf6e470f6c4a14295fcaf43c619ae4a0e5690a",
+      "bzip2, bunzip2, bzcat"
+    ],
+    "libbz2-rs-sys": [
+      "0.2.8",
+      "https://github.com/trifectatechfoundation/libbzip2-rs/tree/2b4cdd41265622785e40605abca3ab161be8a132",
+      "bzip2, bunzip2, bzcat"
+    ],
+    "flate2": [
+      "1.1.11",
+      "https://github.com/rust-lang/flate2-rs/tree/cd06529164c5447958f309e649ffe6c9d6329865",
+      "gzip, gunzip, zcat"
     ]
   }
 }

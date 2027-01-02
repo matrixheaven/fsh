@@ -8,5 +8,8 @@
   {"payload":"column","kind":"standalone","default":false,"commands":["column"],"source":"src/extra/column.rs","dependencies":["unicode-width"]},
   {"payload":"xxd","kind":"standalone","default":false,"commands":["xxd"],"source":"src/extra/xxd.rs","dependencies":["data-encoding"]},
   {"payload":"iconv","kind":"standalone","default":false,"commands":["iconv"],"source":"src/extra/iconv.rs","dependencies":["encoding_rs"]},
-  {"payload":"file","kind":"standalone","default":false,"commands":["file"],"source":"src/extra/file.rs","dependencies":["std"]}
+  {"payload":"file","kind":"standalone","default":false,"commands":["file"],"source":"src/extra/file.rs","dependencies":["std"]},
+  {"payload":"fsh-xz","kind":"shared","default":false,"commands":["xz","unxz","xzcat","lzma","unlzma","lzcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["lzma-rust2"]},
+  {"payload":"fsh-bz","kind":"shared","default":false,"commands":["bzip2","bunzip2","bzcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["bzip2","libbz2-rs-sys"]},
+  {"payload":"zcat","kind":"standalone","default":false,"commands":["zcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["flate2"]}
 ]

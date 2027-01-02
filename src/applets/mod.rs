@@ -16,6 +16,7 @@ pub mod text;
 pub mod workflow;
 mod interop;
 mod gzip;
+pub(crate) mod packed;
 pub mod xargs;
 
 const BUILTIN_APPLETS: &str = "awk base64 basename cat cmp comm cp cut cygpath date diff dirname dos2unix du egrep env envsubst expand expr fgrep find fold gawk grep gunzip gzip head hostname install join jq ln ls md5sum mkdir mktemp mv nl nohup nproc od paste printenv readlink realpath rev rm rmdir sed seq sha256sum shuf sleep sort split stat tac tail tee timeout touch tr uname uniq unix2dos unixpath wc whoami winpath xargs yes";

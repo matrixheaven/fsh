@@ -56,6 +56,13 @@ pub fn launch(entry: Entry) {
             if e.downcast_ref::<io::Error>()
                 .is_some_and(|e| e.kind() == io::ErrorKind::BrokenPipe) =>
         {
+            if matches!(
+                name.as_str(),
+                "xz" | "unxz" | "xzcat" | "lzma" | "unlzma" | "lzcat"
+                    | "bzip2" | "bunzip2" | "bzcat" | "zcat"
+            ) {
+                eprintln!("{name}: {e}");
+            }
             141
         }
         Err(e) => {
@@ -69,7 +76,7 @@ pub fn launch(entry: Entry) {
     })
 }
 
-fn help(
+pub(crate) fn help(
     args: &[String],
     out: &mut dyn Write,
     name: &str,
@@ -99,7 +106,7 @@ fn help(
     Ok(true)
 }
 
-fn input(s: &str) -> Result<Box<dyn BufRead>> {
+pub(crate) fn input(s: &str) -> Result<Box<dyn BufRead>> {
     Ok(if s == "-" {
         Box::new(io::stdin().lock())
     } else {
@@ -109,7 +116,7 @@ fn input(s: &str) -> Result<Box<dyn BufRead>> {
         ))
     })
 }
-fn files(mut names: Vec<String>) -> Vec<String> {
+pub(crate) fn files(mut names: Vec<String>) -> Vec<String> {
     if names.is_empty() {
         names.push("-".into())
     }

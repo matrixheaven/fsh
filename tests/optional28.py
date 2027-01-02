@@ -1,4 +1,4 @@
-"""S229-S232 and S237-S240. Run with Python 3.10+, optionally passing a GNU bin directory."""
+"""S229-S232 and S237-S244. Run with Python 3.10+, optionally passing a GNU bin directory."""
 
 import base64
 import hashlib
@@ -202,6 +202,8 @@ def check():
     assert run("csplit", ["lines", "2", "/[/"])[0] and not Path("xx00").exists()
     from text28 import exercise
     exercise(compare, run, GNU)
+    from compress28 import exercise as streams
+    streams(run, GNU, CASES)
     for group in json.loads((ROOT / "components.json").read_text("utf8")):
         if group["default"] or group.get("platform") == "windows":
             continue

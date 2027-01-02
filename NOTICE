@@ -21,3 +21,13 @@ iconv: encoding_rs 0.8.44, Copyright Mozilla Foundation, MIT, with
 WHATWG (Apple, Google, Mozilla, Microsoft) data under BSD-3-Clause.
 file: local signatures only, no libmagic database or infer code.
 See THIRD_PARTY_LICENSE_TEXTS.txt for the full notices.
+
+Optional compression commands (unmodified Rust crates, see sources.json):
+XZ and LZMA: lzma-rust2 0.27.0 by hasenbanck and contributors, Apache-2.0,
+derived from lzma-rust and Tukaani XZ for Java.
+Bzip2: bzip2 0.6.1, Copyright (c) 2014-2025 Alex Crichton and Contributors,
+MIT. Uses libbz2-rs-sys 0.2.8 (bzip2-1.0.6 license), a Rust translation by
+Trifecta Tech Foundation and contributors of work by Julian R Seward,
+Federico Mena Quintero and Micah Snyder.
+zcat uses flate2 1.1.11 with miniz_oxide, MIT. The zlib-rs experiment is
+not distributed. See THIRD_PARTY_LICENSE_TEXTS.txt for copyright and terms.

@@ -1,9 +1,11 @@
 # `bunzip2`
 
-[S243](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) · [命令索引](../) · 便捷别名，尚未在 fsh 安装器开放。
+[S243](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) · [命令索引](../) · 可单选，默认关闭。
 
-与 bzip2 -d 对照后缀、文件冲突、源文件保留和失败清理。复用 [bzip2](../bzip2/)，允许只安装此入口。
+`bunzip2 -k data.bz2`
 
-## 候选与参考
+共享 fsh-bz.exe（373,248 字节）。bzip2 0.6.1 使用 libbz2-rs-sys 0.2.8 的 rust-allocator，按 -1 到 -9 选择 100–900 kB 块。支持拼接，CRC 错误返回 2。
 
-- [trifectatechfoundation/bzip2-rs](https://github.com/trifectatechfoundation/bzip2-rs/tree/57f97219b90dac2ac6f0f62745e900dde0d48fde) · MIT OR Apache-2.0
+文件模式成功后删除输入。`-k` 保留，`-t` 检查，`-c` 输出到管道，`-f` 允许覆盖普通文件。管道出错时返回非零，已输出的字节无法撤回。
+
+fsh-tools 维护 [Rust 入口](../../src/applets/packed.rs)，未修改上游 crate。见[锁定版本与原仓库](../../sources.json)、[署名](../../NOTICE)和[许可全文](../../THIRD_PARTY_LICENSE_TEXTS.txt)。在全选暂存后运行 `python -B tests/optional28.py`，参见[回归样本](../../tests/compress28.py)与[Windows 实测](https://github.com/matrixheaven/fsh/blob/main/docs/compat/compression-v2.8.md)。

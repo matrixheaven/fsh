@@ -2,7 +2,7 @@
 
 [开发顺序和验收条件](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) · [底层库](../integrations/) · [默认 71 个命令](../tools.txt)
 
-41 个规划入口中已有 16 个可选装，其余 25 个仍在规划。安装器按 [components.json](../components.json) 和 `tools.txt` 交付，不扫描这些目录。
+41 个规划入口中已有 26 个可选装，其余 15 个仍在规划。安装器按 [components.json](../components.json) 和 `tools.txt` 交付，不扫描这些目录。
 
 实现时补充用户场景、兼容范围、回归命令、来源版本、修改记录、许可和安装成本。核对完整分发物后再开放安装。保留原作者声明，未采用的候选只列作评估记录。
 
@@ -24,16 +24,16 @@
 | [xxd](xxd/) | [S238](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 可选安装 | 验证字节偏移、分组、纯十六进制与反向还原。hexyl 只作显示参考，反向写入另验。 |
 | [iconv](iconv/) | [S239](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 可选安装 | 覆盖 UTF-8、UTF-16、GBK、拆分字节与错误位置。列明不支持的编码，禁止无提示替换。 |
 | [file](file/) | [S240](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 可选安装 | 核对文本、BOM、空文件、PE、常见压缩头及未知格式。单列魔数库覆盖范围和数据库来源。 |
-| [xz](xz/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 命令候选 | 验证 .xz 的压缩、解压、检测、内存上限、拼接流和损坏尾部。失败保留源文件。 |
-| [unxz](unxz/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 便捷别名 | 与 xz -d 对照文件名、删除时机、覆盖冲突、标准输入和退出码。 |
-| [xzcat](xzcat/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 便捷别名 | 与 xz -dc 对照多文件串接、损坏输入和断管。始终保留输入文件。 |
-| [lzma](lzma/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 命令候选 | 单独验证 legacy .lzma 的头、字典限制与原生工具互读，不能只换 .xz 扩展名。 |
-| [unlzma](unlzma/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 便捷别名 | 对照 lzma -d 的旧格式检测、输出路径和损坏流错误。 |
-| [lzcat](lzcat/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 便捷别名 | 对照 lzma -dc 输出原始字节，覆盖重定向、非法输入和断管。 |
-| [bzip2](bzip2/) | [S243](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 命令候选 | 对照压缩等级、拼接流、校验错误、覆盖冲突和测试模式，确认实际使用的底层库。 |
-| [bunzip2](bunzip2/) | [S243](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 便捷别名 | 与 bzip2 -d 对照后缀、文件冲突、源文件保留和失败清理。 |
-| [bzcat](bzcat/) | [S243](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 便捷别名 | 与 bzip2 -dc 对照零字节、多成员与截断流的 stdout 和状态。 |
-| [zcat](zcat/) | [S244](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 便捷别名 | 优先复用已有 gzip 解压路径，验证多成员、坏 CRC、重定向与断管，说明对其他格式的限制。 |
+| [xz](xz/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 验证 .xz 的压缩、解压、检测、内存上限、拼接流和损坏尾部。失败保留源文件。 |
+| [unxz](unxz/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 与 xz -d 对照文件名、删除时机、覆盖冲突、标准输入和退出码。 |
+| [xzcat](xzcat/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 与 xz -dc 对照多文件串接、损坏输入和断管。始终保留输入文件。 |
+| [lzma](lzma/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 单独验证 legacy .lzma 的头、字典限制与原生工具互读，不能只换 .xz 扩展名。 |
+| [unlzma](unlzma/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 对照 lzma -d 的旧格式检测、输出路径和损坏流错误。 |
+| [lzcat](lzcat/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 对照 lzma -dc 输出原始字节，覆盖重定向、非法输入和断管。 |
+| [bzip2](bzip2/) | [S243](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 对照压缩等级、拼接流、校验错误、覆盖冲突和测试模式，确认实际使用的底层库。 |
+| [bunzip2](bunzip2/) | [S243](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 与 bzip2 -d 对照后缀、文件冲突、源文件保留和失败清理。 |
+| [bzcat](bzcat/) | [S243](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 与 bzip2 -dc 对照零字节、多成员与截断流的 stdout 和状态。 |
+| [zcat](zcat/) | [S244](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 可选安装 | 优先复用已有 gzip 解压路径，验证多成员、坏 CRC、重定向与断管，说明对其他格式的限制。 |
 | [tar](tar/) | [S246](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-6) | 命令候选 | 正反向核对归档、列举、解包、长路径、PAX、管道和组合压缩。阻止越界写入与链接跳转。 |
 | [zip](zip/) | [S247](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-6) | 命令候选 | 对照中文文件名、目录、时间、空文件、Zip64 及跨工具读取。中断不得破坏旧包。 |
 | [unzip](unzip/) | [S247](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-6) | 命令候选 | 对照列举、测试、指定目录和覆盖策略。拒绝越界、重名冲突与不支持的加密方式。 |

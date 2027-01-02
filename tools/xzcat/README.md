@@ -1,9 +1,11 @@
 # `xzcat`
 
-[S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) · [命令索引](../) · 便捷别名，尚未在 fsh 安装器开放。
+[S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) · [命令索引](../) · 可单选，默认关闭。
 
-与 xz -dc 对照多文件串接、损坏输入和断管。始终保留输入文件。复用 [xz](../xz/)，允许只安装此入口。
+`xzcat data.xz > copy`
 
-## 候选与参考
+共享 fsh-xz.exe（420,352 字节）。lzma-rust2 0.27.0，默认编解码预算 128 MiB，可用 `-M` 调整，最高 1 GiB。仅 .xz，默认 CRC64，可读拼接流和对齐填充。
 
-- [hasenbanck/lzma-rust2](https://github.com/hasenbanck/lzma-rust2/tree/069e84924bbd472f61259dea2044bfa6feb7cc24) · Apache-2.0
+只向 stdout 解压，保留源文件。管道出错时返回非零，已输出的字节无法撤回。
+
+fsh-tools 维护 [Rust 入口](../../src/applets/packed.rs)，未修改上游 crate。见[锁定版本与原仓库](../../sources.json)、[署名](../../NOTICE)和[许可全文](../../THIRD_PARTY_LICENSE_TEXTS.txt)。在全选暂存后运行 `python -B tests/optional28.py`，参见[回归样本](../../tests/compress28.py)与[Windows 实测](https://github.com/matrixheaven/fsh/blob/main/docs/compat/compression-v2.8.md)。

@@ -27,6 +27,8 @@ sha1 = { version = "0.11", default-features = false }
 data-encoding = "2.12"
 encoding_rs = { version = "0.8.44", features = ["fast-gb-hanzi-encode"] }
 unicode-width = "0.2"
+lzma-rust2 = { version = "0.27", default-features = false, features = ["std", "encoder", "xz"] }
+bzip2 = "0.6.1"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
@@ -59,4 +61,10 @@ debug = 0
 opt-level = 1
 
 [profile.release.package.sha1]
+opt-level = 3
+
+[profile.release.package.lzma-rust2]
+opt-level = 3
+
+[profile.release.package.libbz2-rs-sys]
 opt-level = 3

@@ -62,6 +62,75 @@ fn open_stage(p: &Path, synchronous: bool) -> io::Result<File> {
     options.open(p)
 }
 
+// Defer console cancellation only while an output file is visible without
+// delete-pending protection. The regular handler remains active during I/O.
+#[cfg(windows)]
+mod critical {
+    use std::{
+        io,
+        sync::atomic::{AtomicBool, Ordering},
+    };
+    use windows_sys::Win32::System::Console::SetConsoleCtrlHandler;
+    static CANCEL: AtomicBool = AtomicBool::new(false);
+    unsafe extern "system" fn interrupt(event: u32) -> i32 {
+        if event > 1 {
+            return 0;
+        }
+        CANCEL.store(true, Ordering::Release);
+        1
+    }
+    pub(super) fn run<T>(op: impl FnOnce() -> io::Result<T>) -> io::Result<T> {
+        CANCEL.store(false, Ordering::Release);
+        if unsafe { SetConsoleCtrlHandler(Some(interrupt), 1) } == 0 {
+            return Err(io::Error::last_os_error());
+        }
+        let result = op();
+        if unsafe { SetConsoleCtrlHandler(Some(interrupt), 0) } == 0 {
+            return Err(io::Error::last_os_error());
+        }
+        if CANCEL.load(Ordering::Acquire) {
+            return Err(io::ErrorKind::Interrupted.into());
+        }
+        result
+    }
+}
+#[cfg(not(windows))]
+mod critical {
+    pub(super) fn run<T>(op: impl FnOnce() -> std::io::Result<T>) -> std::io::Result<T> {
+        op()
+    }
+}
+
+pub(super) fn prepare(
+    parent: &Path,
+    dst: &Path,
+    existed: bool,
+    synchronous: bool,
+) -> io::Result<(StagedFile, File)> {
+    critical::run(|| {
+        let (stage, file) = StagedFile::create_with(parent, |p| open_stage(p, synchronous))?;
+        #[cfg(windows)]
+        {
+            if existed {
+                super::metadata::stage_with_destination_dacl(&stage.0, dst)?;
+            }
+            delete_pending(&file, true)?;
+        }
+        #[cfg(not(windows))]
+        let _ = (dst, existed);
+        Ok((stage, file))
+    })
+}
+
+pub(super) fn publish(stage: StagedFile, file: File, dst: &Path, existed: bool) -> io::Result<()> {
+    critical::run(move || {
+        #[cfg(windows)]
+        delete_pending(&file, false)?;
+        drop(file);
+        commit(&stage.0, dst, existed)
+    })
+}
+
 struct Count<T>(T, u64);
 impl<T: Read> Read for Count<T> {
     fn read(&mut self, b: &mut [u8]) -> io::Result<usize> {
@@ -167,7 +236,7 @@ impl Report {
 fn invalid(s: impl Into<String>) -> io::Error {
     io::Error::other(s.into())
 }
-fn safe_base(s: &str) -> bool {
+pub(super) fn safe_base(s: &str) -> bool {
     let stem = s.split('.').next().unwrap().trim_end().to_ascii_uppercase();
     !s.is_empty()
         && !s.contains(['/', '\\', ':', '*', '?', '"', '<', '>', '|'])
@@ -292,7 +361,11 @@ pub(super) fn run(cmd: &str, args: &[String]) -> i32 {
     for name in files {
         let src = crate::path::resolve(&cwd, name);
         if let Err(e) = visit(&o, &mut report, &src, name, name == "-") {
+            if e.kind() == io::ErrorKind::Interrupted {
+                return 130;
+            }
             if e.kind() == io::ErrorKind::BrokenPipe {
+                eprintln!("{cmd}: {e}");
                 return 141;
             }
             eprintln!("{cmd}: {name}: {e}");
@@ -491,14 +564,7 @@ fn visit(o: &Options, r: &mut Report, src: &Path, label: &str, stdin: bool) -> i
             Err(e) if e.kind() == io::ErrorKind::NotFound => false,
             Err(e) => return Err(e),
         };
-        let (stage, file) = StagedFile::create_with(&parent, |p| open_stage(p, o.synchronous))?;
-        #[cfg(windows)]
-        {
-            if existed {
-                super::metadata::stage_with_destination_dacl(&stage.0, &dst)?;
-            }
-            delete_pending(&file, true)?;
-        }
+        let (stage, file) = prepare(&parent, &dst, existed, o.synchronous)?;
         staging = Some((stage, dst, existed, file.try_clone()?));
         #[cfg(test)]
         if o.fail_write {
@@ -615,10 +681,7 @@ fn visit(o: &Options, r: &mut Report, src: &Path, label: &str, stdin: bool) -> i
         if original.is_none() || original != fs_ops::file_id_nlink(src, false) {
             return Err(invalid("source identity changed during processing"));
         }
-        #[cfg(windows)]
-        delete_pending(&file, false)?;
-        drop(file);
-        commit(&stage.0, &dst, existed)?;
+        publish(stage, file, &dst, existed)?;
         if !o.keep {
             if original != fs_ops::file_id_nlink(src, false) {
                 return Err(invalid("source changed; not removing it"));
