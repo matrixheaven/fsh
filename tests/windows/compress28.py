@@ -15,7 +15,7 @@ import tempfile
 import time
 from conpty import Console
 
-BIN = Path(__file__).resolve().parents[3] / "fsh-tools/target/test-all/bin"
+BIN = Path(__file__).resolve().parents[2] / "tools/target/test-all/bin"
 ENV = dict(os.environ, PATH="", LC_ALL="C")
 
 

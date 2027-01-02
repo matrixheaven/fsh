@@ -9,7 +9,7 @@ import sys
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[2]
-TOOLS = ROOT.parent / "fsh-tools"
+TOOLS = ROOT / "tools"
 TREE = TOOLS / "target/test-all"
 
 
@@ -61,7 +61,7 @@ def generate(output):
             if name in default:
                 assert digest == sha(TOOLS / "target/test-install/bin" / path.name)
             else:
-                assert (TOOLS / "tools" / name / "README.md").is_file()
+                assert (TOOLS / "commands" / name / "README.md").is_file()
             provider = "fsh-tools"
             version = tools_version
             if name in lock:

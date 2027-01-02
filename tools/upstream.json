@@ -7,7 +7,7 @@
     "member": "ripgrep-16.0.0-x86_64-pc-windows-msvc/rg.exe",
     "sha256": "a140ac0ec5346e6aa59e13bdb09f001237632bafcede54c13b885e08efcecf64",
     "license": "MIT",
-    "notice": "tools/rg/LICENSE-MIT",
+    "notice": "commands/rg/LICENSE-MIT",
     "changes": "none"
   },
   "fd": {
@@ -18,7 +18,7 @@
     "member": "fd-v10.5.2-x86_64-pc-windows-msvc/fd.exe",
     "sha256": "2fe8ed92c57e0d1b3a84b66cf69ec8fac15330d0012147a64b4be521bbddfa83",
     "license": "MIT",
-    "notice": "tools/fd/LICENSE-MIT",
+    "notice": "commands/fd/LICENSE-MIT",
     "changes": "none"
   },
   "bat": {
@@ -29,7 +29,7 @@
     "member": "bat-v0.27.0-x86_64-pc-windows-msvc/bat.exe",
     "sha256": "2bbc1d075854847671e92646fa3b8df65265683d82a4e0011dfbcd87e94b40f4",
     "license": "MIT",
-    "notice": "tools/bat/LICENSE-MIT",
+    "notice": "commands/bat/LICENSE-MIT",
     "changes": "none"
   }
 }

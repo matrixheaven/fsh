@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests/windows"))
 from gzip28 import run
 
-BIN = ROOT.parent / "fsh-tools/target/test-all/bin"
+BIN = ROOT / "tools/target/test-all/bin"
 
 
 def compare(label, pair, payload, validate):

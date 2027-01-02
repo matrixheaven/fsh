@@ -19,7 +19,7 @@ def query(line, path=None):
 
 
 def check(tmp):
-    tool_list = ROOT.parent / "fsh-tools/tools.txt"
+    tool_list = ROOT / "tools/tools.txt"
     for group in ("applets", "shell", "external"):
         path = ROOT / "completions" / (group + ".json")
         rows = json.loads(path.read_text(encoding="utf8"))

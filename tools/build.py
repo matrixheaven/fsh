@@ -40,11 +40,11 @@ if not args.test:
     components = json.loads((root / "components.json").read_text("utf8"))
     if os.name == "nt":
         import sys
-        sp.run([sys.executable, root / "tools/less/build.py"], check=True)
+        sp.run([sys.executable, root / "commands/less/build.py"], check=True)
         if args.all_tools or not args.stage_shell:
             from upstream import stage
             stage(root)
-            sp.run([sys.executable, "-B", root / "tools/rsync/build.py"], check=True)
+            sp.run([sys.executable, "-B", root / "commands/rsync/build.py"], check=True)
         else:
             components = [g for g in components if not g.get("upstream") and g["payload"] != "rsync"]
     else:

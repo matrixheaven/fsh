@@ -1,5 +1,5 @@
 param(
-    [string]$Tools = "$PSScriptRoot\..\..\fsh-tools",
+    [string]$Tools = "$PSScriptRoot\..\tools",
     [string]$MakeNSIS = "makensis.exe",
     [switch]$SkipBuild,
     [string]$SandboxId,

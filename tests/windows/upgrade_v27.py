@@ -524,7 +524,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--export-selections", type=Path, help="save three choices and candidate hashes")
     mode.add_argument("--replay-selections", type=Path, help="reinstall on a second Windows host")
-    parser.add_argument("--link-tests", type=Path, help="trusted fsh-tools/tests/workflows27.py")
+    parser.add_argument("--link-tests", type=Path, help="trusted tools/tests/workflows27.py")
     parser.add_argument("--cancel", action="store_true", help="test cancel on a private Windows desktop")
     parser.add_argument("--tools", type=Path, default=ROOT / "target/setup/tools.txt")
     args = parser.parse_args()

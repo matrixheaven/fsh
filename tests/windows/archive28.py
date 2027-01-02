@@ -12,7 +12,7 @@ import time
 import zipfile
 from conpty import Console
 
-BIN = Path(__file__).resolve().parents[3] / "fsh-tools/target/test-all/bin"
+BIN = Path(__file__).resolve().parents[2] / "tools/target/test-all/bin"
 ENV = dict(os.environ, LC_ALL="C", PATH="")
 TAR = Path(os.environ["SystemRoot"]) / "System32/tar.exe"
 

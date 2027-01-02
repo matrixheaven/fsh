@@ -11,7 +11,7 @@ import tempfile
 
 from gzip28 import run as measure
 
-BIN = Path(__file__).resolve().parents[3] / "fsh-tools/target/test-all/bin"
+BIN = Path(__file__).resolve().parents[2] / "tools/target/test-all/bin"
 TAR = Path(os.environ["SystemRoot"]) / "System32/tar.exe"
 ENV = dict(os.environ, LC_ALL="C", PATH="")
 

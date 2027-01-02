@@ -1,7 +1,7 @@
 {
   "version": "2.8.0",
   "owner": "Copyright (c) 2026 LarryE135 and fsh-tools contributors",
-  "source": "https://github.com/matrixheaven/fsh-tools (checkout the listed revision, then cargo build --locked --release)",
+  "source": "https://github.com/matrixheaven/fsh (checkout the listed revision, cd tools, then cargo build --locked --release)",
   "changes": "Derived from https://github.com/LarryE135/fl-bash v1.2.3. Separate PATH programs, Windows Unicode I/O, optional checksum, text and file commands. No vendored uutils code.",
   "distribution": "Windows user, no elevation. MIT, retain LICENSE and NOTICE. Rust dependencies as locked in Cargo.lock, unmodified. PATH alternatives are external and unmanaged.",
   "native": [
@@ -17,10 +17,10 @@
       "url": "https://www.greenwoodsoftware.com/less/less-710.tar.gz",
       "revision": "710",
       "license": "Less License and regexp.c notice",
-      "notice": "tools/less/NOTICE",
+      "notice": "commands/less/NOTICE",
       "changes": "MSVC build with /Brepro linker flag and fsh-tools VERSIONINFO resource. No source edits.",
-      "source": "tools/less/less-710.tar.gz in the listed fsh-tools revision. Build with python build.py on Windows x64.",
-      "path": "tools/less/less-710.tar.gz",
+      "source": "commands/less/less-710.tar.gz in the listed fsh-tools revision. Build with python build.py on Windows x64.",
+      "path": "commands/less/less-710.tar.gz",
       "sha256": "d1008fb78dcae1323ddab664bcb352a61f022b1b131bd8018548e021d975ec7a",
       "distribution": "Independent less.exe. Retain copyright and notices."
     }

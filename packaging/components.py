@@ -77,7 +77,7 @@ def generate(tools, stage, version):
         for k in ("source", "owner", "changes", "distribution", "native", "crates")
     ):
         raise ValueError("unversioned source")
-    expected = {"tools/less/less-710.tar.gz": "less"} if any(
+    expected = {"commands/less/less-710.tar.gz": "less"} if any(
         g["payload"] == "less" for g in groups
     ) else {}
     credits = []
@@ -87,7 +87,7 @@ def generate(tools, stage, version):
     for name, row in original.items():
         if (row["changes"] != "none" or row["license"] != "MIT"
             or sha(stage / (name + ".exe")) != row["sha256"]
-            or row["notice"] != f"tools/{name}/LICENSE-MIT"):
+            or row["notice"] != f"commands/{name}/LICENSE-MIT"):
             raise ValueError("unexpected upstream payload " + name)
         notice = (tools / row["notice"]).read_text("utf8")
         if "Permission is hereby granted" not in notice:
@@ -96,13 +96,13 @@ def generate(tools, stage, version):
                         row["url"], row["archive"], notice])
     credits.extend(["rg | PCRE2 10.45 | BSD-3-Clause WITH PCRE2-exception",
                     "https://github.com/PCRE2Project/pcre2/blob/pcre2-10.45/LICENCE.md",
-                    (tools / "tools/rg/LICENCE-PCRE2.md").read_text("utf8")])
+                    (tools / "commands/rg/LICENCE-PCRE2.md").read_text("utf8")])
     for asset in registry["assets"]:
         validate_asset(asset, tools)
         command = expected.pop(asset["path"], None)
         if not command or asset["kind"] != "port":
             raise ValueError("supply a deployment rule for " + asset["path"])
-        if asset["revision"] != "710" or asset["notice"] != "tools/less/NOTICE":
+        if asset["revision"] != "710" or asset["notice"] != "commands/less/NOTICE":
             raise ValueError("unexpected less version or notice")
         credits.extend([
             f"{command} | {asset['revision']} | {asset['owner']} | {asset['license']}",

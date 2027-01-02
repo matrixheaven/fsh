@@ -55,7 +55,7 @@ def prepare(dest, tools, jq, previous):
         path = dest / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-    shutil.copyfile(ROOT.parent / "fsh-tools/Cargo.toml", dest / "Cargo.toml")
+    shutil.copyfile(ROOT / "tools/Cargo.toml", dest / "Cargo.toml")
     pin = dest / "target/s56-jq-ref/jq.exe"
     pin.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(jq, pin)

@@ -1,5 +1,9 @@
 name: Offline package review
-on: [pull_request, push]
+on:
+  pull_request:
+    paths: ['catalog/**', '.github/workflows/catalog.yml']
+  push:
+    paths: ['catalog/**', '.github/workflows/catalog.yml']
 permissions:
   contents: read
 jobs:
@@ -16,11 +20,5 @@ jobs:
         with:
           path: candidate
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: matrixheaven/fl-bash
-          ref: 02079c5eb521b75b151b2cdae5cd1a6e1a9b26cb
-          path: engine
-          persist-credentials: false
-      - run: cargo build --manifest-path engine/Cargo.toml --locked -j 2
-      - run: python3 -I trusted/build.py engine/target/debug/flash-sh "$GITHUB_SHA" 1 1 1000 preview.json --packages candidate/packages
+      - run: cargo build --manifest-path trusted/Cargo.toml --locked -j 2
+      - run: python3 -I trusted/catalog/build.py trusted/target/debug/flash-sh "$GITHUB_SHA" 1 1 1000 preview.json --packages candidate/catalog/packages

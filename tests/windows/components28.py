@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "packaging"))
 from components import inventory, validate_asset
 
-TOOLS = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT.parent / "fsh-tools"
+TOOLS = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "tools"
 TREE = TOOLS / "target/test-all"
 BIN = TREE / "bin"
 EXE = TREE / "fsh.exe"

@@ -11,7 +11,7 @@ import tempfile
 
 root = Path(__file__).resolve().parents[2]
 registry = json.loads((root / "sources.json").read_text("utf8"))
-asset = next(a for a in registry["assets"] if a["path"] == "tools/less/less-710.tar.gz")
+asset = next(a for a in registry["assets"] if a["path"] == "commands/less/less-710.tar.gz")
 archive = root / asset["path"]
 if hashlib.sha256(archive.read_bytes()).hexdigest() != asset["sha256"]:
     raise ValueError("less archive checksum mismatch")

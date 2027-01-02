@@ -6,7 +6,7 @@ import subprocess as sp
 import sys
 import tempfile
 
-BIN = Path(__file__).resolve().parents[3] / "fsh-tools/target/test-all/bin"
+BIN = Path(__file__).resolve().parents[2] / "tools/target/test-all/bin"
 
 
 def run(exe, *args, data=b"", rc=0):

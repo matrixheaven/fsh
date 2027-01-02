@@ -69,7 +69,7 @@ def build(repo, ref, dest, mode):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
-    p.add_argument("--tools", type=Path, default=Path("../fsh-tools"))
+    p.add_argument("--tools", type=Path, default=Path("tools"))
     p.add_argument("--core-ref", default="HEAD")
     p.add_argument("--tools-ref", default="HEAD")
     args = p.parse_args()
