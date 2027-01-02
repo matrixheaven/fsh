@@ -31,7 +31,7 @@
 1. **读写交替后读到旧字节**（`deep-effects/read-write-gate`）。文件初始为 `ab`，用 `exec 3<>data` 读走 `a`，写入 `Z`，随后只在再读成功时把读到的字符写回。Bash 已到 EOF，文件为 `61 5a`；flash-sh 读到旧的 `b`，最终为 `61 5a 00 62`。两端均退出 0，无标准输出。可先用只读 FD 读取、把替换结果写入独立文件。排查 [read 窗口复用](../../src/builtins.rs) 中 `keeps_read_window`、`take_window` 和已有 FD 上的 `printf` / `echo` 写入；固定编号、复制的 FD 和动态 FD 均有复现。
 2. **动态 FD 目标求值两次**（`deep-effects/dup-out-arithmetic`）。先打开 `3>left 4>right`，再执行 `i=3; exec {w}>&$((i++)); printf data >&"$w"`。Bash 的 `i=4`，写入 `left`；flash-sh 的 `i=5`，写入 `right`。换为命令替换时，计数文件也写了两次。可先执行 `src=$((i++))`，再用 `exec {w}>&"$src"`。[apply_redirs](../../src/shell.rs) 在判断动态关闭目标时展开一次，非关闭路径上又展开一次。
 3. **非 exec 动态 FD 未保留**（`deep-offset/failure-gate`）。默认选项下，`: {w}>out` 之后 Bash 仍能写入，flash-sh 报坏描述符；启用 `set -e` 后会跳过后续命令。明确用 `exec {w}>out` 并在用完后 `exec {w}>&-`，两端结果相同。
-4. **其他写盘差异**：`((b[i++] = b[i++]))` 在 `b=(2 3); i=0` 时，Bash 得到 `2 2`，flash-sh 得到 `3 3`（[算术求值](../../src/arith.rs)）。`diff -qwB` 对新增的纯空格行返回不同状态，会误触发“文件有变化”分支（[空行过滤](../../src/applets/diff.rs)）。`shopt -s nocasematch` 后对数组做模式替换未忽略大小写（[参数替换](../../src/expand.rs)）。
+4. **其他写盘差异**：`((b[i++] = b[i++]))` 在 `b=(2 3); i=0` 时，Bash 得到 `2 2`，flash-sh 得到 `3 3`（[算术求值](../../src/arith.rs)）。`diff -qwB` 对新增的纯空格行返回不同状态，会误触发“文件有变化”分支（[空行过滤](../../tools/src/applets/diff.rs)）。`shopt -s nocasematch` 后对数组做模式替换未忽略大小写（[参数替换](../../src/expand.rs)）。
 
 ## 参照与复跑
 

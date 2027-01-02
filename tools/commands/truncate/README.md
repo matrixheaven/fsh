@@ -1,6 +1,10 @@
-# `truncate`
+# truncate · 调整文件长度
 
-[S232](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) · [命令索引](../) · 可选安装，默认关闭。
+安装时勾选 `truncate`。Windows 程序为 `truncate.exe`。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S232](../../../docs/ROADMAP-v2.8.md#batch-2)
+
+## 使用与限制
 
 覆盖扩展、缩短、相对长度与不创建模式。遇无效长度时原文件不变。
 

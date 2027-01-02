@@ -1,6 +1,10 @@
-# `numfmt`
+# numfmt · 数值与单位转换
 
-[S231](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) · [命令索引](../) · 可选安装，默认关闭。
+安装时勾选 `numfmt`。Windows 程序为 `fsh-text.exe`。共享此程序的入口还有 [unexpand](../unexpand/)、[csplit](../csplit/)。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S231](../../../docs/ROADMAP-v2.8.md#batch-2)
+
+## 使用与限制
 
 覆盖 SI、IEC、舍入、指定字段、无效数值及区域设置。
 

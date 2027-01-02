@@ -14,14 +14,14 @@ fsh 与 fsh-tools 同步升级。安装器默认选择 71 项，全选 110 项�
 
 ### 2.7.0 本地安装构建 · 2027-01-01
 
-fsh 与 fsh-tools 的源码版本同步升至 `2.7.0`。本次未运行 CI，也未发布 GitHub Release。[上一次验收报告](docs/VERIFICATION-v2.7.md)中的文件摘要、兼容性和性能数据只适用于当时冻结的 `2.3.0` 构建。
+fsh 与 fsh-tools 的源码版本同步升至 `2.7.0`。本次未运行 CI，也未发布 GitHub Release。[上一次验收报告](docs/history/VERIFICATION-v2.7.md)中的文件摘要、兼容性和性能数据只适用于当时冻结的 `2.3.0` 构建。
 
 - 修复 Windows 中文控制台中 71 个配套工具的帮助、命令输出和报错乱码，以及 `fsh -c` 内建命令的同类问题。无需手动切换代码页，管道和文件保留原始字节。[控制台回归](tests/windows/tool_encoding.py)覆盖 CP936、UTF-8、中英文帮助和跨缓冲区的中文字符。
 - Windows 打包支持[可选的 Authenticode 签名](docs/SETUP.md#本地-authenticode-签名)，覆盖核心、工具镜像、安装辅助程序、卸载器及安装器。默认构建保持未签名。
-- [迁移指南](docs/PRODUCT-v2.7.md)新增版本核对、工具选择导出和回退。核心、配套镜像和安装器均带 Windows 版本信息。
+- [迁移指南](docs/history/PRODUCT-v2.7.md)新增版本核对、工具选择导出和回退。核心、配套镜像和安装器均带 Windows 版本信息。
 - `--doctor --find` 只读取本地来源。工具参数补全跟随 PATH，`--completions query --live` 可预览，`recommend --details` 展开限制。中英文帮助列出退出码及覆盖风险。
 - 修复菜单布局失效、配套 cat/head/tee 的流式进程替换，以及参数展开更换命令时的管道处理。保留第三方命令的可回读输入。
-- [工具仓](https://github.com/matrixheaven/fsh-tools/blob/main/docs/WORKFLOWS-v2.7.md)支持 sort 分块归并、tee 忽略 Ctrl+C、ls 文件号、du 子树时间和换行转换新文件模式。timeout --foreground 返回 125。
+- [工具仓](tools/docs/WORKFLOWS-v2.7.md)支持 sort 分块归并、tee 忽略 Ctrl+C、ls 文件号、du 子树时间和换行转换新文件模式。timeout --foreground 返回 125。
 
 - Shell 与 [fsh-tools](https://github.com/matrixheaven/fsh-tools) 分离。原 71 个工具作为可选的外部命令按 PATH 顺序查找。移除 `--applets`、`--doctor --tools` 和工具回退逻辑。依赖空 PATH 的脚本需显式传入 bin。
 - 新增 Windows [setup.exe 与 uninstall.exe](docs/SETUP.md)，默认全选，可只安装 Shell。旧版安装独立保留。
@@ -32,7 +32,7 @@ fsh 与 fsh-tools 的源码版本同步升至 `2.7.0`。本次未运行 CI，也
 
 - On Windows, try available PowerShell interpreters for implicit .ps1 execution without rerunning a started script. Pin one with FLASH_SH_PWSH.
 - Normalize CRLF consistently in Windows text pipelines. FLASH_SH_PIPE_TEXT=legacy restores prior behavior and strict_line_endings takes precedence.
-- Convert exported PWD, OLDPWD and HOME at the native Windows process boundary. See the [migration notes](docs/WINDOWS-INTEROP-v2.7.md).
+- Convert exported PWD, OLDPWD and HOME at the native Windows process boundary. See the [migration notes](docs/history/WINDOWS-INTEROP-v2.7.md).
 
 - Remove the chmod applet and FLASH_SH_CHMOD_COMPAT. Scripts now require an external chmod on PATH or receive exit status 127.
 - Support content-dependent gzip sync points and synchronous output file writes.
@@ -45,7 +45,7 @@ fsh 与 fsh-tools 的源码版本同步升至 `2.7.0`。本次未运行 CI，也
 - Support common chmod +x scripts, UTF-16 BOM input and explicit extensionless text scripts on Windows.
 - Normalize CRLF in Windows sed and awk text pipes. Keep byte-oriented pipelines and file edits unchanged.
 - Add envsubst, nohup, gzip and gunzip applets plus optional tool directories and tool diagnostics.
-- Recover the interactive prompt and cursor after Windows resize and cursor drift. See [migration and validation](docs/ROADMAP-v2.3.md).
+- Recover the interactive prompt and cursor after Windows resize and cursor drift. See [migration and validation](docs/history/ROADMAP-v2.3.md).
 
 - Honor DEBUG inheritance and RETURN locations for sourced scripts. Toggling `extdebug` also toggles function and error tracing. A DEBUG handler returning 2 leaves the current function or sourced script with status 2.
 - Expand simple parameters in `PS4` and mark nested source levels in xtrace output.
@@ -82,14 +82,14 @@ fsh 与 fsh-tools 的源码版本同步升至 `2.7.0`。本次未运行 CI，也
 - Added a per-user Windows installer with optional PATH and Windows Terminal integration, verified rollback, and explicit adoption of existing installations. The optional standalone compatibility entry checks for an existing Bash before installation.
 - Released completed process substitution and native job handles during interactive sessions with job notifications disabled. Preserved recent job statuses for `wait` and `wait -n`.
 - Fixed direct CMD launches through forward-slash absolute paths. Added isolated real-program and long-session verification, including parallel one-frame standby workers.
-- See the [release candidate guide](docs/RELEASE_CANDIDATE.md) for migration, rollback and promotion criteria.
+- See the [release candidate guide](https://github.com/matrixheaven/fsh/blob/a2b3e89e7ebddd89cac1a2270b2068196a9b964b/docs/RELEASE_CANDIDATE.md) for migration, rollback and promotion criteria.
 
 ## [1.6.0]
 
 - Added optional Windows editor syntax highlighting, inline history suggestions, and an asynchronous completion menu with explicit typo confirmation. Only explicit Tab requests run programmable completion.
 - Added a cached, bounded Git status prompt and coordinated display of UTF-8 output from shell jobs while editing. Native subprocess output still goes directly to the console.
 - Added protected multiline paste for supported hosts, light and dark palettes with `NO_COLOR` support, and Windows Terminal and VS Code working-directory and command markers.
-- All enhancements default to off. See the [configuration guide](docs/MODERN_TERMINAL.md) and [v1.6 verification](docs/ROADMAP-v1.0.md#v16).
+- All enhancements default to off. See the [configuration guide](docs/MODERN_TERMINAL.md) and [v1.6 verification](docs/history/ROADMAP-v1.0.md#v16).
 
 ## [1.5.0]
 
@@ -97,19 +97,19 @@ fsh 与 fsh-tools 的源码版本同步升至 `2.7.0`。本次未运行 CI，也
 - Added `stat`, `chmod`, and `install`. Windows reports the read-only attribute as a synthetic mode, rejects unsupported Unix permissions, and preserves the destination DACL during replacement.
 - Added grapheme-aware `rev`, UTF-8 line-ending filters `dos2unix` and `unix2dos`, read-only `hostname`, and `winpath` and `unixpath` as defaults for `cygpath`.
 - Added `--doctor` and `--doctor --json` for executable, terminal, command conflict, and optional dependency diagnostics.
-- Added Windows CI coverage with an empty candidate PATH and with in-process applets both enabled and disabled. The [v1.5 support notes](docs/ROADMAP-v1.0.md#v15) list platform behavior and deferred tools.
+- Added Windows CI coverage with an empty candidate PATH and with in-process applets both enabled and disabled. The [v1.5 support notes](docs/history/ROADMAP-v1.0.md#v15) list platform behavior and deferred tools.
 
 ## [1.4.0]
 
 - Added automatic terminal detection, explicit interactive and login modes, and isolated startup configuration with `~/.fshrc` as the default. Script, static analysis, and standby entry points retain their startup behavior.
 - Added a persistent session with multiline syntax, `PS1`, `PS2`, `PROMPT_COMMAND`, and recovery from editing and foreground interrupts. The Windows console adapter restores modes when handing input to commands and when the shell exits.
 - Added Windows Unicode line editing, basic Tab completion, and history with filtering and concurrent saves. System line input remains available via `--nolineediting`. The Windows editor adds two permissive Unicode dependencies.
-- Added startup, ConPTY, and Win32 console regression tests and a Windows interactive benchmark. See the [verification record](docs/ROADMAP-v1.0.md#v13-acceptance) for supported scenarios and remaining terminal checks.
+- Added startup, ConPTY, and Win32 console regression tests and a Windows interactive benchmark. See the [verification record](docs/history/ROADMAP-v1.0.md#v13-acceptance) for supported scenarios and remaining terminal checks.
 - Fixed Unicode editor redraw after resizing. Windows CI checks the screen buffer and cursor after editing Chinese characters, combining accents, emoji, and literal tabs in narrow windows.
 - Added streaming process substitution through standard streams and selected in-process applet arguments. External pathname consumers can still seek and reopen the temporary file.
 - Added `set -k/-t/-v`, physical directory options, strict line endings, `select` and named or anonymous `coproc`. Waiting for a coprocess releases its original descriptors and clears its associated variables.
 - Added cooperative stop and resume for supported shell jobs. On Windows, a promoted in-process `sleep` supports Ctrl+Z. Native background programs with console stdin start with empty stdin, which keeps the shell's input available for editing.
-- Added programmable Tab completion, `compgen -V`, and a Windows subset of Readline configuration, Emacs and Vi bindings, and `read -e/-E -i`. See the [v1.4 support matrix](docs/ROADMAP-v1.0.md#v14) for examples of verified behavior and remaining compatibility limits.
+- Added programmable Tab completion, `compgen -V`, and a Windows subset of Readline configuration, Emacs and Vi bindings, and `read -e/-E -i`. See the [v1.4 support matrix](docs/history/ROADMAP-v1.0.md#v14) for examples of verified behavior and remaining compatibility limits.
 
 ## [1.2.3] - 2026-12-27
 
@@ -137,7 +137,7 @@ fsh 与 fsh-tools 的源码版本同步升至 `2.7.0`。本次未运行 CI，也
 - **Zero new Cargo crate dependencies** (`Cargo.lock` external crate set unchanged); Windows x64 Dist (`BUILD_STD=1`): **3,271,168 B** (3.12 MiB).
 
 ### Verification
-- Added `applets::fs_ops::audit_tests::issue_29_ln_symlink_target_normalization` in [src/applets/fs_ops.rs](src/applets/fs_ops.rs) and `issue_29_relative_and_slash_symlinks` in [tests/compat_regressions.rs](tests/compat_regressions.rs) (verifying live NTFS reparse points & native OS reads on Windows CI).
+- Added `applets::fs_ops::audit_tests::issue_29_ln_symlink_target_normalization` in [src/applets/fs_ops.rs](tools/src/applets/fs_ops.rs) and `issue_29_relative_and_slash_symlinks` in [tests/compat_regressions.rs](tests/compat_regressions.rs) (verifying live NTFS reparse points & native OS reads on Windows CI).
 - **157/157** Rust unit & black-box tests (`cargo test --release --locked`, 65 unit + 92 integration, 0 Rust warnings), **181/181** `jq`, **30/30** `wintest.py`, **35/35** `job_control.py`, **5/5** standby, **16/16** `module-awk-sed` (0 diffs), and **38/38** unpacked `fl-bash-mcp-1.2.2` self-tests.
 
 ## [1.2.1] - 2026-12-27

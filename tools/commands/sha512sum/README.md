@@ -1,6 +1,10 @@
-# `sha512sum`
+# sha512sum · 生成与核对 SHA-512 清单
 
-[S230](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) · [命令索引](../) · 可选安装，默认关闭。
+安装时勾选 `sha512sum`。Windows 程序为 `fsh-checks.exe`。共享此程序的入口还有 [base32](../base32/)、[cksum](../cksum/)、[sha1sum](../sha1sum/)。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S230](../../../docs/ROADMAP-v2.8.md#batch-2)
+
+## 使用与限制
 
 对照长文件、标准输入和含反斜杠的中文文件名。核对校验模式与错误输出。
 

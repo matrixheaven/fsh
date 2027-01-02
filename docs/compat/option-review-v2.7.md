@@ -2,7 +2,7 @@
 
 > 拆分前的历史报告。旧审计脚本已归档。如需复现，请使用 `git worktree add --detach ../fsh-audit ee2f4ae` 后在该目录构建并运行。
 
-[逐项表](option-review-v2.7.csv) · [实际字段](option-evidence-v2.7.json) · [复跑脚本](https://github.com/matrixheaven/fsh/blob/ee2f4ae/tests/compat-edge/review27.py) · [返回路线图](../ROADMAP-v2.7.md#audit)
+[逐项表](option-review-v2.7.csv) · [实际字段](option-evidence-v2.7.json) · [复跑脚本](https://github.com/matrixheaven/fsh/blob/ee2f4ae/tests/compat-edge/review27.py) · [返回路线图](../history/ROADMAP-v2.7.md#audit)
 
 2027-01-01，Windows 11 x64，NTFS。先用 `ec66c31` 对照 2.6 留存的 707 组观察和各自差异字段，全部复现。再用源码提交 `917fc2a` 的 Release 同机复跑。大小 5,137,920 字节，SHA-256 见实际字段文件。未更改产品版本、发布包或本机安装。
 

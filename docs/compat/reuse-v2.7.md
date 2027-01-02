@@ -1,6 +1,6 @@
 # 2.7 第六批 · Rust 实现选型实测
 
-[路线图 S196–S200](../ROADMAP-v2.7.md#reuse) · [14 个项目初筛](rust-candidates-v2.7.md) · [原始结果与 SHA-256](reuse-v2.7.json) · [复跑程序](../../tests/reuse/compare.py)
+[路线图 S196–S200](../history/ROADMAP-v2.7.md#reuse) · [14 个项目初筛](rust-candidates-v2.7.md) · [原始结果与 SHA-256](reuse-v2.7.json) · [复跑程序](../../tests/reuse/compare.py)
 
 **保留工具仓的 wc、cp 和 diff。** diffy 只参与补丁回归。uu_wc 可独立验证旧 GNU wc 缺少的 `--total=only`。sysinfo 的读数需要按 Windows 语义解释，暂不新增 ps、df 或 free。测试工具单独编译，正式依赖、启动路径、工具选择和安装包均未加入这些候选。
 

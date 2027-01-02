@@ -1,16 +1,25 @@
-# fsh completion packages
+# 按需安装的补全规则
 
-正式签名目录 [catalog-2](https://github.com/matrixheaven/fsh-completions/releases/tag/catalog-2) 提供 17 组共 200 个可选包，其中 16 个限 Windows。见[核验清单](inventory.json)与[变更报告](REVIEW.md)。使用 [fsh 补全包 v1](https://github.com/matrixheaven/fl-bash/blob/02079c5eb521b75b151b2cdae5cd1a6e1a9b26cb/completions/PACKAGES.md) 的开发构建。安装无需执行目标工具。
+[正式目录 catalog-2](https://github.com/matrixheaven/fsh-completions/releases/tag/catalog-2) 收录 17 组、200 个静态 JSON 包，其中 16 个仅限 Windows。这里维护[包源码](packages/)、[核验清单](inventory.json)和[审核记录](REVIEW.md)。安装补全包只增加候选，命令本身需另行安装。
 
-## 贡献一条命令
-
-1. 复制 [rg.json](packages/rg.json) 或 [kubectl.json](packages/kubectl.json)，按命令命名。每项使用自己的描述、MIT 授权和可核对的作者。按实际核对版本填写 tool，limits 说明未覆盖范围。
-2. 按 v1 规范填写参数位置、取值类型与路径回退。至少提供一个能触发候选的前缀，一个无效位置和一个双横线后的负例。发布过的内容变更应递增版本。
-3. 在本地固定提交后运行以下命令。时间使用示例值，只做离线检查。校验器在临时 HOME 和空 PATH 中安装并复查每个包，不调用命令本身。
-4. 可在个人仓库发布标签 `ship-v1.0.0` 和资产 `ship.json`，通过另一条可信渠道提供 SHA-256。提交目录时只提交包 JSON 和 inventory.json 的对应记录，按 [PR 样例](.github/PULL_REQUEST_TEMPLATE.md) 填写。用户需明确选择 `install ship --switch-source` 才能换源。
+## 使用
 
 ```powershell
-python build.py C:/tools/fsh.exe (git rev-parse HEAD) 2 1 1000 catalog.preview.json
+fsh --completions recommend
+fsh --completions recommend --select
+fsh --completions explain rg
 ```
 
-[维护与撤销](MAINTAINERS.md) · [MIT](LICENSE)
+推荐结果取决于本机 PATH 和已缓存目录。首次取得签名目录、切换来源和离线恢复见[补全包指南](../completions/PACKAGES.md)。只想给个人脚本添加提示，可直接写[本地规则](../completions/README.md)。
+
+## 提交规则
+
+1. 参考 [rg](packages/rg.json) 或 [kubectl](packages/kubectl.json)，按命令命名，注明作者、MIT 授权、实际核对的工具版本和未覆盖范围。已发布内容变更须递增版本。
+2. 同步更新 inventory.json。为有效前缀、错误参数位置和双横线后的行为各留一个例子。按[提交模板](CONTRIBUTING.md)列出证据。
+3. 在仓库根目录用已构建的 Shell 做离线检查。以下序号和时间只用于生成预览，不用于发布。
+
+```powershell
+python -I catalog/build.py target/release/flash-sh.exe (git rev-parse HEAD) 3 1 1000 target/catalog.preview.json
+```
+
+检查在临时 HOME 和空 PATH 下运行，不调用目标命令。合并源码不会签发目录。维护者按[签发与撤销流程](MAINTAINERS.md)处理正式资产，旧客户端继续使用原发布地址。

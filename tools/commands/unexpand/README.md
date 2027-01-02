@@ -1,6 +1,10 @@
-# `unexpand`
+# unexpand · 空格转制表符
 
-[S231](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) · [命令索引](../) · 可选安装，默认关闭。
+安装时勾选 `unexpand`。Windows 程序为 `fsh-text.exe`。共享此程序的入口还有 [numfmt](../numfmt/)、[csplit](../csplit/)。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S231](../../../docs/ROADMAP-v2.8.md#batch-2)
+
+## 使用与限制
 
 覆盖首部和行内空格、自定义制表位、混合制表符、中文与 CRLF。
 

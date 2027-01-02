@@ -1,6 +1,6 @@
 # 哪些 Rust 实现值得复用
 
-[安装版与 GNU 性能对照、可选工具和来源](tools-windows-v2.7.md) · [返回 Roadmap 2.7 · 第六批](../ROADMAP-v2.7.md#reuse) · [2.6 对照结果](applets-v2.6.md) · [第六批实测与结论](reuse-v2.7.md) · [164 条复核表](option-review-v2.7.csv)
+[安装版与 GNU 性能对照、可选工具和来源](tools-windows-v2.7.md) · [返回 Roadmap 2.7 · 第六批](../history/ROADMAP-v2.7.md#reuse) · [2.6 对照结果](applets-v2.6.md) · [第六批实测与结论](reuse-v2.7.md) · [164 条复核表](option-review-v2.7.csv)
 
 **初筛结论**　优先尝试用现成库减少重复工作。第一轮让 diffy 校验补丁、拿 uutils 的 wc 对照中文计数、用 sysinfo 评估缺少的系统信息。已有 awk、sed、jq、gzip 和文件操作继续保留。若实测出现行为退化、收益不明显或维护成本增加，保留现有实现。
 

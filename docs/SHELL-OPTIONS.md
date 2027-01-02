@@ -1,6 +1,6 @@
 # fsh 选项清单 · S02、S23–S28、S30–S55
 
-当前行为见 [v2.1](ROADMAP-v2.1.md) 和 [v2.2 第五批](ROADMAP-v2.2.md#release)。范围是当前 fsh 的 `set -o` 和 `shopt` 无参数清单。默认值按无启动文件、非登录 Shell 记录。斜线左边为脚本，右边为交互，单值表示两者相同。探针请在独立会话的临时目录运行，先开关选项，再另起一行输入例子。涉及文件的例子先准备所述文件。
+当前行为见 [v2.1](history/ROADMAP-v2.1.md) 和 [v2.2 第五批](history/ROADMAP-v2.2.md#release)。范围是当前 fsh 的 `set -o` 和 `shopt` 无参数清单。默认值按无启动文件、非登录 Shell 记录。斜线左边为脚本，右边为交互，单值表示两者相同。探针请在独立会话的临时目录运行，先开关选项，再另起一行输入例子。涉及文件的例子先准备所述文件。
 
 - **完整** 表示已有执行路径，覆盖表内描述的开关语义。此清单不保证所有 GNU Bash 边界都兼容。
 - **部分** 表示有行为，但只覆盖部分场景，或有平台、交互、嵌套等限制。
@@ -15,7 +15,7 @@
 
 [选项登记和查询](../src/builtins.rs)见 `set_opt_entries`、`set_opt`、`shopt_is_enabled`、`shopt`。表中读取点以 `src/` 为根，斜线后列出函数、字段或搜索词。常用入口有 [执行器](../src/shell.rs)、[展开](../src/expand.rs)、[解析器](../src/parser.rs)、[交互循环](../src/interactive/mod.rs) 和 [启动参数](../src/main.rs)。
 
-**回归索引**　用斜线后的函数名定位行为测试。[rust](../tests/compat_regressions.rs) 随 Cargo 运行，[shell](../tests/conformance/semantics_v22.py) 运行脚本和文件系统测试，[win](../tests/windows/interactive_v22.py) 与 [pty](../tests/windows/partial_v22.py) 使用 Windows ConPTY。平台列表示该回归的适用范围，实测系统见[第五批记录](ROADMAP-v2.2.md#results5)。完整项的“表内无已知差异”仅限本行探针。
+**回归索引**　用斜线后的函数名定位行为测试。[rust](../tests/compat_regressions.rs) 随 Cargo 运行，[shell](../tests/conformance/semantics_v22.py) 运行脚本和文件系统测试，[win](../tests/windows/interactive_v22.py) 与 [pty](../tests/windows/partial_v22.py) 使用 Windows ConPTY。平台列表示该回归的适用范围，实测系统见[第五批记录](history/ROADMAP-v2.2.md#results5)。完整项的“表内无已知差异”仅限本行探针。
 
 ## set
 

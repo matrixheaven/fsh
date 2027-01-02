@@ -1,6 +1,10 @@
-# `zip`
+# zip · 创建 ZIP
 
-[S247](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-6) · [命令索引](../) · Windows 可选安装
+安装时勾选 `zip`。Windows 程序为 `fsh-archive.exe`。共享此程序的入口还有 [tar](../tar/)、[unzip](../unzip/)、[7z](../7z/)。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S247](../../../docs/ROADMAP-v2.8.md#batch-6)
+
+## 使用与限制
 
 `zip -r app.zip src` 新建 Deflate ZIP，拒绝更新已有包。
 
@@ -8,4 +12,4 @@
 
 [zip 9.10.1](https://github.com/zip-rs/zip2/tree/2751e6df15df32d56d545951ce9a8333bbe2510c) · Mathijs van de Nes 与 zip-rs 贡献者 · MIT。Cargo 原样链接，不分发外部参照程序。保留 [NOTICE](../../NOTICE)、[随包许可](../../THIRD_PARTY_LICENSE_TEXTS.txt)和 [来源记录](../../sources.json)。
 
-在全选测试树运行 `python -B tests/optional28.py`。见[跨工具回归](../../tests/archive28.py)及 [Windows 实测、边界和复跑步骤](https://github.com/matrixheaven/fsh/blob/main/docs/compat/archive-v2.8.md)。
+在全选测试树运行 `python -B tools/tests/optional28.py`。见[跨工具回归](../../tests/archive28.py)及 [Windows 实测、边界和复跑步骤](../../../docs/compat/archive-v2.8.md)。

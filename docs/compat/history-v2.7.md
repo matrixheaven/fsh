@@ -1,6 +1,6 @@
 # S221 · Windows 工具固定集复跑
 
-[共同验收](../ROADMAP-v2.7.md#release) · [分项结果与文件摘要](history-v2.7.json) · [参数差异原表](option-review-v2.7.csv) · [Rust 候选实验](reuse-v2.7.md)
+[共同验收](../history/ROADMAP-v2.7.md#release) · [分项结果与文件摘要](history-v2.7.json) · [参数差异原表](option-review-v2.7.csv) · [Rust 候选实验](reuse-v2.7.md)
 
 2027-01-01，Windows x64 MSVC，Rust 1.100.1，Python 3.12。冻结的核心 `6b0e4960f91b842e`，工具镜像 `1fa09e5999d9e420`。名称用 SHA-256 前缀标识。对照组为第四批 `49d80bab33d23aad` 和 `102b0e952a53b2d4`。两组分别运行。参照为[原始 PortableGit 与 jq 哈希清单](applet-v2.6-refs.json)。未运行 Linux 实机。
 

@@ -1,6 +1,10 @@
-# `csplit`
+# csplit · 按内容切分文件
 
-[S232](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) · [命令索引](../) · 可选安装，默认关闭。
+安装时勾选 `csplit`。Windows 程序为 `fsh-text.exe`。共享此程序的入口还有 [numfmt](../numfmt/)、[unexpand](../unexpand/)。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S232](../../../docs/ROADMAP-v2.8.md#batch-2)
+
+## 使用与限制
 
 按行号和正则切片，区分匹配失败与写入失败，保护已有输出并核对清理策略。
 

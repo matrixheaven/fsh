@@ -1,6 +1,8 @@
 # 换到分离版 fsh
 
-[安装与卸载](SETUP.md) · [Windows 互操作细节](WINDOWS-INTEROP-v2.7.md) · [工具工作流](https://github.com/matrixheaven/fsh-tools/blob/main/docs/WORKFLOWS-v2.7.md) · [验收进度](ROADMAP-v2.7.md#release)
+> 历史记录 · 命令、仓库布局和数据按当时版本保留。当前入口见[文档索引](../README.md)。
+
+[安装与卸载](../SETUP.md) · [Windows 互操作细节](WINDOWS-INTEROP-v2.7.md) · [工具工作流](../../tools/docs/WORKFLOWS-v2.7.md) · [验收进度](ROADMAP-v2.7.md#release)
 
 ## 我运行的是哪一份
 
@@ -45,7 +47,7 @@ type -a jq
 
 Shell 内建使用 `help cd`、`help --support shopt execfail`。外部程序先看 `type -a gzip`，再运行 `gzip --help`。中文区域使用中文，其他区域默认英文。第三方程序使用自己的语言。`du ls sort grep egrep fgrep touch nl od` 的 `-h` 保留原功能。其他配套工具单独使用 `-h` 或 `--help` 均可查看帮助。
 
-[历史参数清单](compat/applet-v2.6-options.csv)加上[变更表](compat/options-v2.7.csv)，按入口和参数拼写覆盖旧记录。`partial` 表示已有行为且存在适用边界，`recognized` 仅识别，`unsupported` 拒绝。后两类不推荐。941 条索引记录与 707 条逐参数对照是不同口径。
+[历史参数清单](../compat/applet-v2.6-options.csv)加上[变更表](../compat/options-v2.7.csv)，按入口和参数拼写覆盖旧记录。`partial` 表示已有行为且存在适用边界，`recognized` 仅识别，`unsupported` 拒绝。后两类不推荐。941 条索引记录与 707 条逐参数对照是不同口径。
 
 ~~~bash
 fsh --completions query --live --line 'gzip -S ' --json
@@ -66,13 +68,13 @@ fsh --completions recommend --details
 | 调用 PowerShell | .ps1 优先 pwsh，只有特定创建失败才尝试下一候选。兼容脚本才允许 5.1。`FLASH_SH_PWSH` 可固定受信解释器。已启动的脚本不重试 |
 | 原生程序中的路径 | 导出的 PWD、HOME 和 PATH 在原生边界转换。用独立参数传路径，避免直接拼进内联源码。`MSYS_NO_PATHCONV=1` 或 `MSYS2_ARG_CONV_EXCL='*'` 可按命令关闭 |
 | 链接和后台作业 | `ln -s` 需要相应权限，失败不改成复制。Windows 原生后台作业的 fg 只能等待，不能承诺重新获取键盘。`timeout --foreground` 返回 125 |
-| 旧版安装 | `install.ps1` 面向旧式核心布局。新安装用 setup.exe，卸载用 uninstall.exe。升级前保存原版安装器、工具名清单、rc 和补全锁。按[回退演练](compat/upgrade-v2.7.md)恢复 |
+| 旧版安装 | `install.ps1` 面向旧式核心布局。新安装用 setup.exe，卸载用 uninstall.exe。升级前保存原版安装器、工具名清单、rc 和补全锁。按[回退演练](../compat/upgrade-v2.7.md)恢复 |
 
 ## 历史数据的适用范围
 
 | 时间和构建 | 运行环境与方法 | 记录 |
 |---|---|---|
 | 2027-01-01，第四批 `6ab5c2d` | Windows x64 MSVC，release 文件字节，匿名管道，预热后 11 次中位 | [核心 2,860,544 字节](ARCHITECTURE-v2.7.md) |
-| 2027-01-01，2.3.0 核心 `6b0e4960` | Windows x64，系统和独立 ConPTY 计到输出管道，另测 WT 和 VS Code 可见帧 | [五宿主记录](TERMINAL-v2.7.md) · [非交互数据](compat/noninteractive-v2.7.md) |
+| 2027-01-01，2.3.0 核心 `6b0e4960` | Windows x64，系统和独立 ConPTY 计到输出管道，另测 WT 和 VS Code 可见帧 | [五宿主记录](TERMINAL-v2.7.md) · [非交互数据](../compat/noninteractive-v2.7.md) |
 
-历史基线有自己的提交、口径和适用范围。缺少完整构建信息的早期数字仅保留在[归档](compat/README.md)，不用于承诺当前性能。
+历史基线有自己的提交、口径和适用范围。缺少完整构建信息的早期数字仅保留在[归档](../compat/README.md)，不用于承诺当前性能。

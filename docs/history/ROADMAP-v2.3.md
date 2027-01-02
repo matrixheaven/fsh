@@ -1,11 +1,13 @@
 # fsh 2.3 · Windows 原生互操作与脚本迁移
 
+> 历史记录 · 命令、仓库布局和数据按当时版本保留。当前入口见[文档索引](../README.md)。
+
 2.3.0 让 Bash 项目脚本能在没有 Git 工具目录的 Windows PATH 下运行。下列记录针对本地 MSVC x64 候选，正式下载入口仍指向已发布的包。
 
 ## S58–S62 · 进程、权限和管道
 
 - [x] **S58**　Windows 原生子进程接收分号分隔的 PATH。保留顺序、重复项、空格和中文，支持混合盘符及 UNC 表示。纯原生列表走快速路径，常见混合列表每线程缓存最近一次转换。`MSYS_NO_PATHCONV=1` 或 `MSYS2_ARG_CONV_EXCL='*'` 可禁用转换。
-- [x] **S59**　[入口回归](../tests/interop_v23.rs)覆盖文件、`-c`、standby，各跑默认及 `FLASH_SH_NO_INPROC=1`。检查直接调用、`env`、`exec`、临时 PATH 和转换禁用开关。
+- [x] **S59**　[入口回归](../../tests/interop_v23.rs)覆盖文件、`-c`、standby，各跑默认及 `FLASH_SH_NO_INPROC=1`。检查直接调用、`env`、`exec`、临时 PATH 和转换禁用开关。
 - [x] **S60**　`chmod +x`、`u+x`、`a+x` 在 Windows 验证普通非重解析文件后成功，不写 ACL，也不会改变 `test -x` 的判定。`FLASH_SH_CHMOD_COMPAT=1 chmod 755 tool.sh` 和 644 只清除只读属性。默认拒绝 755/644，600、700 和 777 继续拒绝。Unix 实际更新执行位。
 - [x] **S61**　Windows 管道上的 sed 与 awk 默认行模式将 CRLF 作为一个换行。`shopt -s strict_line_endings` 可保留 CR。awk 按打开输入时的 RS 判定，读取中途变更 RS 不会重新设置过滤器。`sed -z` 和文件原地编辑沿用字节语义。`mapfile -t` 默认保留 CR，设置 `FLASH_SH_MAPFILE_CRLF=1` 可对 LF 分隔的记录去 CR。grep 与 Git Bash 的 `beta$` 均能匹配，fsh 输出保留 CR，Git Bash 输出 LF。
 - [x] **S62**　cat、tee、重定向、NUL 和无效 UTF-8 用逐字节比较验收。需要文本转换时可显式管道到 `dos2unix`。
@@ -33,7 +35,7 @@ python -c "import subprocess; subprocess.run(['local-only-probe'], check=True)"
 
 ## S71–S72 · 2026-12-30 验证
 
-- [x] **S71**　[Windows 工作流](../tests/windows/interop_v23.py)已接入 CI。直接执行、cmd.exe、Python、Node、npm 离线脚本共 30 次调用通过。另验证 gzip 双向互操作、扩展目录、编码、混合 PATH 及禁用转换。
+- [x] **S71**　[Windows 工作流](../../tests/windows/interop_v23.py)已接入 CI。直接执行、cmd.exe、Python、Node、npm 离线脚本共 30 次调用通过。另验证 gzip 双向互操作、扩展目录、编码、混合 PATH 及禁用转换。
 - [x] **S72**　Windows 11 本地 Release 为 4,518,912 字节，SHA-256 `51b3e472a8f02e9d03e97e1a398e9c1b8bbb7ac4e51d12e7552f93e38aea4394`。Rust 串行测试 84 + 134 + 4 + 3 通过。Git Bash 5.3.20 新增 5 组一致，grep 输出差异单列，v2.2 配对 29 组通过。历史固定集 490 项中原样匹配 481，路径归一后另 4，已知权限差异 3，read 换行差异 1，参考缺 jq 1，无新增差异及超时。安装器沙盒通过真实 2.2.0 升级、校验失败、锁定、中断恢复、回退与卸载测试。
 
 以下性能和三宿主记录对应上面的首轮构建。非交互对照使用 2.2.0，每组预热 5 次、采样 51 次，三轮交换顺序。正数表示耗时增加。

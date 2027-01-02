@@ -1,6 +1,6 @@
 # Windows 终端兼容性与独立终端评估
 
-[查看 Roadmap 2.7 的五宿主实测、窗口截图和交错样本](TERMINAL-v2.7.md)。下文保留 2026-12-30 的历史基线。
+[查看 Roadmap 2.7 的五宿主实测、窗口截图和交错样本](history/TERMINAL-v2.7.md)。下文保留 2026-12-30 的历史基线。
 
 2026-12-30 在 Windows 11 26300 x64、Ryzen 7 9850X3D 上验证。Release 文件 4,426,752 字节，SHA-256 前缀 `1b0b8d6710a247bb`。[样本、文件指纹和逐组结果](compat/logs/terminal-matrix.json)与[上次测量](compat/logs/s57-latency.json)分开保存。
 

@@ -57,4 +57,8 @@ Optional unmodified Windows x64 programs: ripgrep 16.0.0 (Andrew Gallant),
 fd 10.5.2 (The fd developers), bat 0.27.0 (bat-developers). Distributed
 under MIT. See SOURCES.txt for the full upstream notices and release URLs.
 For embedded bat resources run bat --acknowledgements. Microsoft Edit,
-oc-rsync, GNU patch and diffy are not distributed.
+GNU patch and diffy are not distributed.
+
+Optional rsync.exe is a modified oc-rsync 0.6.4 (Ofer Chen and contributors),
+GPL-3.0-or-later. See tools/commands/rsync for changes and COPYING.
+Redistribute the matching rsync-source.tar.xz with the executable.

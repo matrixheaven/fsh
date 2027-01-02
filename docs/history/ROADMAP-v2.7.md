@@ -1,10 +1,12 @@
 # Roadmap 2.7 · 核心收敛、架构治理与开放工具生态
 
-**S168–S224 · 第五至十批已交付实现与评估，暂缓正式发布**　[总索引](ROADMAP.md) · [后续可选工具计划](ROADMAP-v2.8.md) · [第四批报告](ARCHITECTURE-v2.7.md)
+> 历史记录 · 命令、仓库布局和数据按当时版本保留。当前入口见[文档索引](../README.md)。
+
+**S168–S224 · 第五至十批已交付实现与评估，暂缓正式发布**　[总索引](../ROADMAP.md) · [后续可选工具计划](../ROADMAP-v2.8.md) · [第四批报告](ARCHITECTURE-v2.7.md)
 
 **Shell 单文件，工具独立安装。** [fsh](https://github.com/matrixheaven/fsh) 负责解释和执行脚本，[fsh-tools](https://github.com/matrixheaven/fsh-tools) 维护可选程序，[fsh-completions](https://github.com/matrixheaven/fsh-completions) 继续分发补全规则。
 
-**当前源码版本为 `2.7.0`。** 2027-01-01，fsh 与 fsh-tools 在前次验收后同步升级版本号，用于本机安装。本次未运行 CI，未发布 GitHub Release。可对照 [Cargo.toml](../Cargo.toml) 和 `fsh --version` 确认实际版本。早期结果见[第一批验证与迁移](WINDOWS-INTEROP-v2.7.md)和[第二批复核报告](compat/option-review-v2.7.md)。
+**当前源码版本为 `2.7.0`。** 2027-01-01，fsh 与 fsh-tools 在前次验收后同步升级版本号，用于本机安装。本次未运行 CI，未发布 GitHub Release。可对照 [Cargo.toml](../../Cargo.toml) 和 `fsh --version` 确认实际版本。早期结果见[第一批验证与迁移](WINDOWS-INTEROP-v2.7.md)和[第二批复核报告](../compat/option-review-v2.7.md)。
 
 ## 本轮进度
 
@@ -13,12 +15,12 @@
 | 批次 | 进度 | 本轮结果与证据 |
 |---|---:|---|
 | 五 | 4/4 | [五宿主和真实可见延迟](TERMINAL-v2.7.md)。保留重影、灰字光标、中文输入和缩放测试，分别记录耗时 |
-| 六 | 5/5 | [三方实测](compat/reuse-v2.7.md)。保留 wc、cp 和 diff，diffy 仅用于测试，暂缓 sysinfo |
+| 六 | 5/5 | [三方实测](../compat/reuse-v2.7.md)。保留 wc、cp 和 diff，diffy 仅用于测试，暂缓 sysinfo |
 | 七 | 8/8 | [原工具仓 22 项工作流](https://github.com/matrixheaven/fsh-tools/blob/b11aae9b417faabe6581cacc4042e29d03048edc/docs/WORKFLOWS-v2.7.md)通过 21 项，跳过 1 项。[S206 专项复测](https://github.com/matrixheaven/fsh-tools/blob/b7ae6020b797fd06e3606a4adef3242643c50eb5/docs/WORKFLOWS-v2.7.md#s206-复测)覆盖权限拒绝和真实符号链接创建成功两种情况 |
-| 八 | 5/5 | [版本核验](../tests/release/candidate.py)和[产品回归](../tests/windows/product_v27.py)覆盖版本、来源、双语帮助、888 个提示及真实 Tab。[参数变更](compat/options-v2.7.csv)保留受限范围 |
-| 九 | 3/4 | [三种来源切换](../tests/windows/sources_v27.py)六组通过。S217 [安装选择](SETUP.md)完成同机迁移 |
-| 十 | 3/3 | [配对测试](../tests/windows/runtime_v27.py)通过。[安装与更新成本](compat/upgrade-v2.7.md)支持保留单一可选镜像。未批准二进制发布 |
-| 共同验收 | 4/4 | [固定集](compat/history-v2.7.md)、[非交互](compat/noninteractive-v2.7.md)、[交互](TERMINAL-v2.7.md)、[回退](compat/upgrade-v2.7.md)分开记录，未测分支和预算差距保留 |
+| 八 | 5/5 | [版本核验](../../tests/release/candidate.py)和[产品回归](../../tests/windows/product_v27.py)覆盖版本、来源、双语帮助、888 个提示及真实 Tab。[参数变更](../compat/options-v2.7.csv)保留受限范围 |
+| 九 | 3/4 | [三种来源切换](../../tests/windows/sources_v27.py)六组通过。S217 [安装选择](../SETUP.md)完成同机迁移 |
+| 十 | 3/3 | [配对测试](../../tests/windows/runtime_v27.py)通过。[安装与更新成本](../compat/upgrade-v2.7.md)支持保留单一可选镜像。未批准二进制发布 |
+| 共同验收 | 4/4 | [固定集](../compat/history-v2.7.md)、[非交互](../compat/noninteractive-v2.7.md)、[交互](TERMINAL-v2.7.md)、[回退](../compat/upgrade-v2.7.md)分开记录，未测分支和预算差距保留 |
 
 ## 怎么读这份计划
 
@@ -29,7 +31,7 @@
 | [三 · Shell 与工具分发](#resolver) | S180–S185 | P0 | 选装工具，用 PATH 更换实现 |
 | [四 · 拆分与测量](#architecture) | S186–S191 | P0 | 工具、交互和命令执行能独立测试，量出各模块真实代价 |
 | [五 · 交互与性能](#terminal) | S192–S195 | P0 | 连按 Tab 只有一个菜单，连续删除不跳光标，缩放不重影 |
-| [六 · Rust 实现选型](#reuse) | S196–S200 | P1 | [14 个项目](compat/rust-candidates-v2.7.md)逐工具比较，自研表现更好的继续保留 |
+| [六 · Rust 实现选型](#reuse) | S196–S200 | P1 | [14 个项目](../compat/rust-candidates-v2.7.md)逐工具比较，自研表现更好的继续保留 |
 | [七 · 常用工具补强](#tools) | S201–S208 | P1 | 依据真实脚本修复文本、文件、系统与进程行为 |
 | [八 · 产品完成度](#product) | S209–S213 | P1 | 版本、帮助、Tab、诊断和文档能说清实际运行的内容 |
 | [九 · 本机与离线生态](#local) | S214–S217 | P1 | 可发现已有工具、查看缺口，跨机迁移时不误绑 |
@@ -43,7 +45,7 @@
 
 **L1 Shell 核心**　持续投入 Bash 语法、展开、数组、函数、作用域、退出状态、重定向、命令替换、管道、进程树、作业控制、信号、脚本和 Agent standby。Windows 路径、环境、编码与原生程序启动在这一层定义统一规则。
 
-**L2 基础工具与 L3 复杂工具**　下表列出[独立仓库的 71 个入口](https://github.com/matrixheaven/fsh-tools/blob/main/tools.txt)。两层均走 PATH。
+**L2 基础工具与 L3 复杂工具**　下表列出[独立仓库的 71 个入口](../../tools/tools.txt)。两层均走 PATH。
 
 | 层 | 保留的入口 | 继续维护的边界 |
 |---|---|---|
@@ -57,21 +59,21 @@
 | L3 压缩与差异 | `gzip gunzip diff` | 格式互通、元数据、损坏流保护和常用补丁。压缩器输出可有不同编码 |
 | L3 系统视图 | `ls stat du` | 读取可证实的文件属性、标识和占用，标注 Windows 映射，避免虚构 Unix 权限 |
 
-**L4 现代交互**　保留历史、多行编辑、Emacs/Vi、补全、灰色建议、中文输入、规则扩展和终端恢复。非交互路径按需使用功能，避免为每次 `-c` 初始化编辑器或扫描包。独立终端宿主按[既有评估](TERMINAL-MATRIX.md)单独判断。
+**L4 现代交互**　保留历史、多行编辑、Emacs/Vi、补全、灰色建议、中文输入、规则扩展和终端恢复。非交互路径按需使用功能，避免为每次 `-c` 初始化编辑器或扫描包。独立终端宿主按[既有评估](../TERMINAL-MATRIX.md)单独判断。
 
-**新增工具**　先核实真实项目需求、上游实现、许可证、维护成本和实际收益，再决定是否加入工具仓。见[Windows 2.7.0 实测、候选清单和上游署名](compat/tools-windows-v2.7.md)。
+**新增工具**　先核实真实项目需求、上游实现、许可证、维护成本和实际收益，再决定是否加入工具仓。见[Windows 2.7.0 实测、候选清单和上游署名](../compat/tools-windows-v2.7.md)。
 
 <a id="windows"></a>
 ## 第一批 · Windows 互操作
 
 **要解决的日常问题**　安装了 PowerShell 7，却因 PATH 前面的失效别名无法运行脚本。一行数据经不同工具后多出一个 CR。程序拿到的工作目录无法直接传给原生文件 API。三项都用同一套真实子进程测试，先记录基线，再改默认值。
 
-- [x] **S168　建立可复现的 Windows 样例。** 扩展 [Rust 互操作测试](../tests/interop_v23.rs)、[Windows 工作流](../tests/windows/interop_v23.py)与[原生工具测试](../tests/windows/native_v15.py)。每例独立工作目录和 HOME，固定 PATH、PATHEXT、区域、编码与配置。跑文件、`-c`、单帧 standby，默认与 `FLASH_SH_NO_INPROC=1` 各一次。记录 argv、cwd、选定环境字段、stdout/stderr 字节、状态、文件树和实际启动次数。禁止记录完整个人环境。
-- [x] **S169　让 `.ps1` 解释器可用且可诊断。** 在 [native_command 与进程创建处](../src/shell.rs)分开记录候选发现、启动失败和脚本退出。显式指定的绝对解释器路径具有约束力。自动模式先按有效 PATH 依次尝试 `pwsh.exe`，对已确认未创建进程的失效别名（含错误 1920）继续找下一个。可用 WindowsApps 别名照常使用。无可用 7 时，仅对允许兼容的普通脚本尝试有效 PATH 中的 Windows PowerShell 5.1（`powershell.exe`）。空 PATH、`env -i` 和显式限制下不偷偷补搜系统目录。
-- [x] **S170　保护版本要求和单次执行。** 自动模式遇到 `#requires -Version 7`、Core 约束、明确的 pwsh 入口、无法确认的解释器要求或执行策略拒绝时，不降级。保留 `-NoProfile -File`、参数边界、中文路径和原始退出码，不绕过策略。[安装器](../install.ps1)仍要求 PowerShell 7。启动后返回 1、23、126、127 或中断都不重跑。用写文件哨兵校验一次写入。已定位脚本而无合适解释器返回 126，找不到脚本返回 127。诊断给出候选路径、失败阶段、系统原因和操作建议。`--doctor` 区分“发现”与“验证能启动”，默认不启动未知程序。
-- [x] **S171　统一 Windows 文本消费者。** 以 [pipe_text.rs](https://github.com/matrixheaven/fsh-tools/blob/main/src/applets/pipe_text.rs) 为起点，在读记录的一侧处理行尾，覆盖 sed、awk/gawk、grep 家族、cut 字段模式、read、mapfile 和命令替换。同步检查 [内存管道](../src/shell.rs)、[旧进程内分派](https://github.com/matrixheaven/fsh/blob/ee2f4ae/src/fast.rs)和子进程入口。加入跨缓冲区 CRLF、单字节读取、孤立 CR、连续 CR、混合换行、空行、末行无 LF、无效 UTF-8、断管及超长行。连续文本阶段不得每经过一段就再吞一个 CR。
+- [x] **S168　建立可复现的 Windows 样例。** 扩展 [Rust 互操作测试](../../tests/interop_v23.rs)、[Windows 工作流](../../tests/windows/interop_v23.py)与[原生工具测试](../../tests/windows/native_v15.py)。每例独立工作目录和 HOME，固定 PATH、PATHEXT、区域、编码与配置。跑文件、`-c`、单帧 standby，默认与 `FLASH_SH_NO_INPROC=1` 各一次。记录 argv、cwd、选定环境字段、stdout/stderr 字节、状态、文件树和实际启动次数。禁止记录完整个人环境。
+- [x] **S169　让 `.ps1` 解释器可用且可诊断。** 在 [native_command 与进程创建处](../../src/shell.rs)分开记录候选发现、启动失败和脚本退出。显式指定的绝对解释器路径具有约束力。自动模式先按有效 PATH 依次尝试 `pwsh.exe`，对已确认未创建进程的失效别名（含错误 1920）继续找下一个。可用 WindowsApps 别名照常使用。无可用 7 时，仅对允许兼容的普通脚本尝试有效 PATH 中的 Windows PowerShell 5.1（`powershell.exe`）。空 PATH、`env -i` 和显式限制下不偷偷补搜系统目录。
+- [x] **S170　保护版本要求和单次执行。** 自动模式遇到 `#requires -Version 7`、Core 约束、明确的 pwsh 入口、无法确认的解释器要求或执行策略拒绝时，不降级。保留 `-NoProfile -File`、参数边界、中文路径和原始退出码，不绕过策略。[安装器](../../install.ps1)仍要求 PowerShell 7。启动后返回 1、23、126、127 或中断都不重跑。用写文件哨兵校验一次写入。已定位脚本而无合适解释器返回 126，找不到脚本返回 127。诊断给出候选路径、失败阶段、系统原因和操作建议。`--doctor` 区分“发现”与“验证能启动”，默认不启动未知程序。
+- [x] **S171　统一 Windows 文本消费者。** 以 [pipe_text.rs](../../tools/src/applets/pipe_text.rs) 为起点，在读记录的一侧处理行尾，覆盖 sed、awk/gawk、grep 家族、cut 字段模式、read、mapfile 和命令替换。同步检查 [内存管道](../../src/shell.rs)、[旧进程内分派](https://github.com/matrixheaven/fsh/blob/ee2f4ae/src/fast.rs)和子进程入口。加入跨缓冲区 CRLF、单字节读取、孤立 CR、连续 CR、混合换行、空行、末行无 LF、无效 UTF-8、断管及超长行。连续文本阶段不得每经过一段就再吞一个 CR。
 - [x] **S172　为换行变化提供迁移期。** 固定默认文本、旧兼容、严格保留三种模式。先提供按会话试用和旧模式回退，保存 2.3 的 grep 与 mapfile 反例。新默认只在字节保护测试及迁移文档齐备后切换。`strict_line_endings` 的保留要求优先，兼容模式下继承 `FLASH_SH_MAPFILE_CRLF=1`。给出模式优先级和脚本级切换示例。普通文件、原地编辑、重定向文件输入及非 Windows 宿主保持原约定。原生外部工具自行解释收到的字节。
-- [x] **S173　统一原生参数和环境变量。** 对照 [path.rs](../src/path.rs) 当前对 PWD、OLDPWD、HOME 的豁免。Shell 逻辑路径和内置环境保持原样，为依赖旧 PWD 表示的脚本给出关闭转换的示例。只在原生子进程边界转换已导出的单路径值，包括 PWD、OLDPWD、HOME、TMPDIR 和完整路径变量。PATH 转为有序分号列表。保留空项、重复、UNC、中文、空格、盘符、逻辑链接和临时赋值。未导出或已清空的字段不补回。复测 `MSYS_NO_PATHCONV`、`MSYS2_ARG_CONV_EXCL`、`posix_path`、`env`、`exec`、`find -exec`、`xargs`、Python/Node/npm/cmd 嵌套调用，以及 MSYS 和 fsh 自身不被二次转换。
+- [x] **S173　统一原生参数和环境变量。** 对照 [path.rs](../../src/path.rs) 当前对 PWD、OLDPWD、HOME 的豁免。Shell 逻辑路径和内置环境保持原样，为依赖旧 PWD 表示的脚本给出关闭转换的示例。只在原生子进程边界转换已导出的单路径值，包括 PWD、OLDPWD、HOME、TMPDIR 和完整路径变量。PATH 转为有序分号列表。保留空项、重复、UNC、中文、空格、盘符、逻辑链接和临时赋值。未导出或已清空的字段不补回。复测 `MSYS_NO_PATHCONV`、`MSYS2_ARG_CONV_EXCL`、`posix_path`、`env`、`exec`、`find -exec`、`xargs`、Python/Node/npm/cmd 嵌套调用，以及 MSYS 和 fsh 自身不被二次转换。
 
 ### 换行与路径验收样本
 
@@ -100,13 +102,13 @@ MY_TMP="$TMPD" python -c 'import os; print(os.path.join(os.environ["MY_TMP"], "f
 
 | 范围 | 2.6 留存证据 | 2.7 怎么用 |
 |---|---|---|
-| [能力索引](compat/applet-v2.6-options.csv) | 原 947 行随 chmod 退役 14 行。剩 933 行，896 部分、13 仅识别、24 不支持、0 未验证 | 一行对应一个已登记的拼写或格式项。单例通过不能升级为完整支持。13 项各补有无开关的行为对照，24 项核实拒绝发生在产生副作用前 |
-| [原先未逐项验证的部分](../tests/compat-edge/option-cases.txt) | 708 行中 1 行随 chmod 退役。其余 707 行有 [Windows 快照](compat/option-effects-v2.6.json)，其中 684 行有外部对照，23 行仅本机断言 | [外部对照](compat/option-diffs-v2.6.json)中 543 行在所比字段一致，141 行存在差异。双方都拒绝也可能一致。保留 543 行做防退化 |
-| [历史与扩展用例](compat/applets-v2.6.md) | 原 A 组 108 例，A005、A098 退役后活跃 106 例。B 组 71 例，C 组 12 例，B005、C001 已退役 | 固定编号，另计新增例、平台、参照缺失和跳过原因。与逐参数样例可能重叠，禁止合并成一个通过率 |
+| [能力索引](../compat/applet-v2.6-options.csv) | 原 947 行随 chmod 退役 14 行。剩 933 行，896 部分、13 仅识别、24 不支持、0 未验证 | 一行对应一个已登记的拼写或格式项。单例通过不能升级为完整支持。13 项各补有无开关的行为对照，24 项核实拒绝发生在产生副作用前 |
+| [原先未逐项验证的部分](../../tests/compat-edge/option-cases.txt) | 708 行中 1 行随 chmod 退役。其余 707 行有 [Windows 快照](../compat/option-effects-v2.6.json)，其中 684 行有外部对照，23 行仅本机断言 | [外部对照](../compat/option-diffs-v2.6.json)中 543 行在所比字段一致，141 行存在差异。双方都拒绝也可能一致。保留 543 行做防退化 |
+| [历史与扩展用例](../compat/applets-v2.6.md) | 原 A 组 108 例，A005、A098 退役后活跃 106 例。B 组 71 例，C 组 12 例，B005、C001 已退役 | 固定编号，另计新增例、平台、参照缺失和跳过原因。与逐参数样例可能重叠，禁止合并成一个通过率 |
 
-[复核表](compat/option-review-v2.7.csv)按 `rc → files → stdout → stderr` 的顺序归入首个命中字段，保留全部实际差异字段。`host` 单列。这样 11 + 14 + 28 + 88 = 141，再加 23，合计 164 条。
+[复核表](../compat/option-review-v2.7.csv)按 `rc → files → stdout → stderr` 的顺序归入首个命中字段，保留全部实际差异字段。`host` 单列。这样 11 + 14 + 28 + 88 = 141，再加 23，合计 164 条。
 
-**第二批已完成复核。** [实测报告](compat/option-review-v2.7.md)与[逐项证据](compat/option-evidence-v2.7.json)记录 17 条修复、143 条确认保留和 4 条权限受阻。原 543 条一致项无退化，当前 684 组外部对照中 560 组一致、124 组仍有差异。受阻项仅验证拒绝分支。
+**第二批已完成复核。** [实测报告](../compat/option-review-v2.7.md)与[逐项证据](../compat/option-evidence-v2.7.json)记录 17 条修复、143 条确认保留和 4 条权限受阻。原 543 条一致项无退化，当前 684 组外部对照中 560 组一致、124 组仍有差异。受阻项仅验证拒绝分支。
 
 | 任务 | 条数 | 复核范围 | 具体验收 |
 |---|---:|---|---|
@@ -135,9 +137,9 @@ MY_TMP="$TMPD" python -c 'import os; print(os.path.join(os.environ["MY_TMP"], "f
 | `unsupported` | 明确拒绝并提供可行替代，验证拒绝时没有意外副作用 |
 | `unverified` | 缺参照、权限、平台或反例。列出缺少的证据，禁止计为通过 |
 
-这些结论用于具体样例。原能力索引中的 `full` 仍要求在声明范围内有正例、负例和可观察效果。`help --support` 继续沿用 [Shell 选项](SHELL-OPTIONS.md)的返回约定。复核表不参与执行，也不作为自动切换工具的规则。
+这些结论用于具体样例。原能力索引中的 `full` 仍要求在声明范围内有正例、负例和可观察效果。`help --support` 继续沿用 [Shell 选项](../SHELL-OPTIONS.md)的返回约定。复核表不参与执行，也不作为自动切换工具的规则。
 
-**历史复跑示例**　请在独立的 `ee2f4ae` 工作树运行下列旧审计脚本。　在 Windows 准备[固定参照](compat/applet-v2.6-refs.json)对应的 Git Bash 和 `target/s56-jq-ref/jq.exe` 后运行。用例表与 [运行器](https://github.com/matrixheaven/fsh/blob/ee2f4ae/tests/compat-edge/option_effects.py)负责构造输入。加 `--reviewed` 使用 2.7 候选预期，不加时检查原始快照和差异字段。保留原始观察，先复看变化再更新候选预期，禁止批量重录来消除失败。
+**历史复跑示例**　请在独立的 `ee2f4ae` 工作树运行下列旧审计脚本。　在 Windows 准备[固定参照](../compat/applet-v2.6-refs.json)对应的 Git Bash 和 `target/s56-jq-ref/jq.exe` 后运行。用例表与 [运行器](https://github.com/matrixheaven/fsh/blob/ee2f4ae/tests/compat-edge/option_effects.py)负责构造输入。加 `--reviewed` 使用 2.7 候选预期，不加时检查原始快照和差异字段。保留原始观察，先复看变化再更新候选预期，禁止批量重录来消除失败。
 
 ```powershell
 python -B tests/compat-edge/option_effects.py target/release/flash-sh.exe --id "wc -w" --reviewed --compare
@@ -153,13 +155,13 @@ python -B tests/compat-edge/option_effects.py target/release/flash-sh.exe --id "
 | 用户自己的工具 | 用户维护的目录排在工具 bin 前面 | 用 `type -a awk` 核对，用 `hash -r` 清除会话缓存 |
 
 - [x] **S180　确定三个仓库的边界。** 主库改名 fsh，公开 fsh-tools，保留 fsh-completions。
-- [x] **S181　移出工具实现。** 主库移除 applet 分派、进程内管道和命令替换捷径。保留 [Shell 所需的数据解析与运行支持](../src/runtime/)，核心独立编译。
+- [x] **S181　移出工具实现。** 主库移除 applet 分派、进程内管道和命令替换捷径。保留 [Shell 所需的数据解析与运行支持](../../src/runtime/)，核心独立编译。
 - [x] **S182　验证普通 PATH 查找。** 覆盖同名覆盖、临时 PATH、空 PATH、函数、脚本、命令替换、管道、exec 和 standby。检查失败后无第二次执行。
 - [x] **S183　打通工具仓与子命令。** 单独构建，验证全部入口的帮助，以及 awk、sed、env、find、xargs、timeout 嵌套执行。
 - [x] **S184　交付 Windows setup.exe 和 uninstall.exe。** 默认全选，支持只装 Shell、逐项选择、改选、Windows 应用列表卸载、冲突保护与离线安装。
 - [x] **S185　整理仓库和迁移说明。** 移除一次性探针和旧审计入口，保留单元测试、长期回归及历史结论。记录实测体积与未覆盖环境。
 
-**实测记录 · Windows x64**　[安装和复跑说明](SETUP.md) · [工具仓 62348c9](https://github.com/matrixheaven/fsh-tools/tree/62348c9) · [安装回归](../tests/windows/setup.ps1) · [PATH 回归](../tests/compat_regressions.rs)
+**实测记录 · Windows x64**　[安装和复跑说明](../SETUP.md) · [工具仓 62348c9](https://github.com/matrixheaven/fsh-tools/tree/62348c9) · [安装回归](../../tests/windows/setup.ps1) · [PATH 回归](../../tests/compat_regressions.rs)
 
 | 证据 | 结果 |
 |---|---|
@@ -176,27 +178,27 @@ python -B tests/compat-edge/option_effects.py target/release/flash-sh.exe --id "
 <a id="architecture"></a>
 ## 第四批 · 先切依赖，再拆文件，用构建测成本
 
-`405b347` 的 `src/` 下共 77 个 Rust 文件、131,144 行，含注释、空行和文件内测试。其中 `applets/` 81,580 行（62.2%），`interactive/` 12,321 行（9.4%），其余 37,243 行。[Windows x64 审计构建](compat/applets-v2.6.md)为 5,124,608 字节，约 4.89 MiB，距 6 MiB 还剩 1,166,848 字节。**行数说明审阅范围，不能按行数推算删掉一个模块能省多少字节。**
+`405b347` 的 `src/` 下共 77 个 Rust 文件、131,144 行，含注释、空行和文件内测试。其中 `applets/` 81,580 行（62.2%），`interactive/` 12,321 行（9.4%），其余 37,243 行。[Windows x64 审计构建](../compat/applets-v2.6.md)为 5,124,608 字节，约 4.89 MiB，距 6 MiB 还剩 1,166,848 字节。**行数说明审阅范围，不能按行数推算删掉一个模块能省多少字节。**
 
 下表为拆分前基线。前四个文件在工具仓继续拆分，后两个留在主库。
 
 | 现有文件 | 行数 | 先拆的职责 | 每次移动后的对照 |
 |---|---:|---|---|
-| [text.rs](https://github.com/matrixheaven/fsh-tools/blob/main/src/applets/text.rs) | 15,108 | 共享区域和文件身份，之后分记录读取、sort、字段、计数和跟随 | C/UTF-8、字节、断管、排序资源与日志轮转 |
-| [jq.rs](https://github.com/matrixheaven/fsh-tools/blob/main/src/applets/jq.rs) | 18,961 | JSON 数据与解析、过滤器解析、求值、内建函数、输入输出、CLI | 严格规则、项目夹具、固定与生成用例 |
-| [awk.rs](https://github.com/matrixheaven/fsh-tools/blob/main/src/applets/awk.rs) | 16,952 | 词法与语法、值与数组、记录与 CSV、执行、格式化、CLI | gawk 固定集、跨行字段、数值和退出 |
-| [sed.rs](https://github.com/matrixheaven/fsh-tools/blob/main/src/applets/sed.rs) | 9,660 | 地址与命令编译、正则、执行循环、流与原地编辑 | 延迟、沙箱、备份和中断 |
-| [shell.rs](../src/shell.rs) | 11,157 | 会话状态、解析与缓存、重定向、进程创建、管道与等待 | 文件、命令替换、前后台、信号和三入口 |
-| [builtins.rs](../src/builtins.rs) | 8,655 | 选项与帮助、目录、环境与作用域、读入、作业相关内建 | Shell 选项清单、作用域、历史与作业 |
+| [text.rs](../../tools/src/applets/text.rs) | 15,108 | 共享区域和文件身份，之后分记录读取、sort、字段、计数和跟随 | C/UTF-8、字节、断管、排序资源与日志轮转 |
+| [jq.rs](../../tools/src/applets/jq.rs) | 18,961 | JSON 数据与解析、过滤器解析、求值、内建函数、输入输出、CLI | 严格规则、项目夹具、固定与生成用例 |
+| [awk.rs](../../tools/src/applets/awk.rs) | 16,952 | 词法与语法、值与数组、记录与 CSV、执行、格式化、CLI | gawk 固定集、跨行字段、数值和退出 |
+| [sed.rs](../../tools/src/applets/sed.rs) | 9,660 | 地址与命令编译、正则、执行循环、流与原地编辑 | 延迟、沙箱、备份和中断 |
+| [shell.rs](../../src/shell.rs) | 11,157 | 会话状态、解析与缓存、重定向、进程创建、管道与等待 | 文件、命令替换、前后台、信号和三入口 |
+| [builtins.rs](../../src/builtins.rs) | 8,655 | 选项与帮助、目录、环境与作用域、读入、作业相关内建 | Shell 选项清单、作用域、历史与作业 |
 
 - [x] **S186　解除工具构建对主库历史的依赖。** 第三批曾从固定提交提取兼容运行时。提取最小共享库并验证干净检出、离线构建与两库独立升级。
 - [x] **S187　核对共享文件与区域逻辑。** 对照两库的文件身份、时区、区域排序和数字格式，复测文件轮换与缓存失效。
-- [x] **S188　解除补全对 jq 求值器的依赖。** 为 `J`、`parse_rule`、`parse_fixture` 划清边界，迁移[补全目录下](../src/interactive/completion/)的 author、packages、catalog、cli 与 project。规则输入保持严格校验，测试重复键、非有限数、孤立代理项、过深嵌套、大小上限与非法 UTF-8。项目夹具与 jq 的宽松输入分别保留原有语义。去掉 jq 求值器的实验构建仍须通过规则、目录和离线包测试。
+- [x] **S188　解除补全对 jq 求值器的依赖。** 为 `J`、`parse_rule`、`parse_fixture` 划清边界，迁移[补全目录下](../../src/interactive/completion/)的 author、packages、catalog、cli 与 project。规则输入保持严格校验，测试重复键、非有限数、孤立代理项、过深嵌套、大小上限与非法 UTF-8。项目夹具与 jq 的宽松输入分别保留原有语义。去掉 jq 求值器的实验构建仍须通过规则、目录和离线包测试。
 - [x] **S189　按表拆分高维护成本的实现。** 每个工具先固化公共入口、输入输出、环境、错误与取消约定，再移动内部模块。Shell 分派、快速路径和子进程不维护三套参数表。先完成一组 text 与 jq 拆分作为样板，确认审阅范围和编译开销后继续其余四个文件。移动提交不得顺带改变默认输出、诊断或状态。
 - [x] **S190　建立三种安装基准。** 只装核心、精选工具、全选各测启动、真实磁盘占用、子进程开销和包体。
 - [x] **S191　提交模块成本报告。** 锁定提交、Rust 工具链、目标、依赖、`opt-level=z`、fat LTO 和 strip。每次只改一个变量，与完整基线比较文件字节、代码与只读数据、启动、空闲工作集、吞吐和构建时间。用另存符号的分析构建定位大项，最终以相同发布参数复测。LTO 和共享依赖会改变边际成本，禁止将各组差值相加。分别报告核心、工具镜像和安装包，另测实际分配的磁盘空间。
 
-**第四批结果 · Windows x64**　[架构与成本报告](ARCHITECTURE-v2.7.md) · [原始样本](architecture-v2.7.json) · [跨版本回归](../tests/windows/runtime_v27.py)
+**第四批结果 · Windows x64**　[架构与成本报告](ARCHITECTURE-v2.7.md) · [原始样本](../architecture-v2.7.json) · [跨版本回归](../../tests/windows/runtime_v27.py)
 
 | 进度 | 结果 |
 |---|---|
@@ -209,11 +211,11 @@ Git Bash 日期套件每入口保留 5 个结果差异。与第三批相比，�
 <a id="terminal"></a>
 ## 第五批 · 交互稳定性与真实可见延迟
 
-[2.3 旧测量](ROADMAP-v2.3.md)中，系统 ConPTY 的首屏中位为 38.45 ms、按键 P95 为 16.05 ms。独立版 `39fba271` 分别为 16.12 ms 和 0.17 ms。[另一轮宿主矩阵](TERMINAL-MATRIX.md)中，系统版最小 Win32 回显 P95 也达到 16.050 ms。这些是不同构建的历史样本，计时止于输出管道。**2.7 必须重测，不能用独立版的数字代表系统版，也不能把管道到达当成用户已经看到。**
+[2.3 旧测量](ROADMAP-v2.3.md)中，系统 ConPTY 的首屏中位为 38.45 ms、按键 P95 为 16.05 ms。独立版 `39fba271` 分别为 16.12 ms 和 0.17 ms。[另一轮宿主矩阵](../TERMINAL-MATRIX.md)中，系统版最小 Win32 回显 P95 也达到 16.050 ms。这些是不同构建的历史样本，计时止于输出管道。**2.7 必须重测，不能用独立版的数字代表系统版，也不能把管道到达当成用户已经看到。**
 
-- [x] **S192　把用户遇过的故障保留为回归。** 在 [2.4 菜单](../tests/windows/completion_v24.py)和 [2.5 交互](../tests/windows/completion_v25.py)中输入 `cargo ` 连按 Tab、反选、跨页、取消和撤销。屏幕只能保留一个菜单，旧行清空，输入行不复制。用固定历史 `whoami`，在 `who` 后有灰色 `ami` 时连续退格和左移，检查中间帧光标不跳到建议末尾。再用真实参数打印器核对中文、空格、尾部反斜杠、前后缀、确认和撤销。
-- [x] **S193　保住宽度失效和异常恢复。** 系统与独立 ConPTY 各跑 3 轮 × 80 次[缩放](../tests/windows/resize_stress.py)，加 [Unicode](../tests/windows/unicode_console.py) 和[经典控制台](../tests/windows/classic_console.py)。覆盖 12 列、底行菜单、先缩后还原、无事件漂移、组合字符、家庭 Emoji、中文 IME、异步结果和作业通知。尺寸、光标、提示内容、宽度依据或宿主变化后丢弃旧布局。查询失败保留输入，恢复后整区重绘。核对上下行哨兵、空白、光标和实际提交文本。
-- [x] **S194　分段测量再优化。** 用[交互基准](../bench/interactive_windows.py)同时测最小回显和 fsh，拆开进程启动、提示符、输入处理、宽度查询、候选计算、写出和可见刷新。对照关闭、纯内置、10、40、200 个规则包及 500 个合成包，分冷读、热缓存、空结果、失败和取消。优先减少重复初始化、整库扫描、重复渲染和无效写出。每个优化先过 S192、S193，禁止为改善跑分撤掉逐键尺寸和漂移保护。
+- [x] **S192　把用户遇过的故障保留为回归。** 在 [2.4 菜单](../../tests/windows/completion_v24.py)和 [2.5 交互](../../tests/windows/completion_v25.py)中输入 `cargo ` 连按 Tab、反选、跨页、取消和撤销。屏幕只能保留一个菜单，旧行清空，输入行不复制。用固定历史 `whoami`，在 `who` 后有灰色 `ami` 时连续退格和左移，检查中间帧光标不跳到建议末尾。再用真实参数打印器核对中文、空格、尾部反斜杠、前后缀、确认和撤销。
+- [x] **S193　保住宽度失效和异常恢复。** 系统与独立 ConPTY 各跑 3 轮 × 80 次[缩放](../../tests/windows/resize_stress.py)，加 [Unicode](../../tests/windows/unicode_console.py) 和[经典控制台](../../tests/windows/classic_console.py)。覆盖 12 列、底行菜单、先缩后还原、无事件漂移、组合字符、家庭 Emoji、中文 IME、异步结果和作业通知。尺寸、光标、提示内容、宽度依据或宿主变化后丢弃旧布局。查询失败保留输入，恢复后整区重绘。核对上下行哨兵、空白、光标和实际提交文本。
+- [x] **S194　分段测量再优化。** 用[交互基准](../../bench/interactive_windows.py)同时测最小回显和 fsh，拆开进程启动、提示符、输入处理、宽度查询、候选计算、写出和可见刷新。对照关闭、纯内置、10、40、200 个规则包及 500 个合成包，分冷读、热缓存、空结果、失败和取消。优先减少重复初始化、整库扫描、重复渲染和无效写出。每个优化先过 S192、S193，禁止为改善跑分撤掉逐键尺寸和漂移保护。
 - [x] **S195　给出宿主选择依据。** 系统 ConPTY、可信独立版 ConPTY、经典控制台、Windows Terminal、VS Code 分行记录构建、字体、输入法、采样端点、缺陷与未测项。真实 GUI 单列录像或帧证据。独立版需要宿主创建伪控制台、桥接输入输出并负责缩放和生命周期。现有 Shell 不能替父终端换 DLL。沿用独立测试宿主，另评估启动器或独立终端的维护、安装、授权和恢复成本，默认单文件不附带 DLL 或 OpenConsole.exe。
 
 **回退要求**　保留 `FSH_MODERN=off`、`FSH_COMPLETIONS=off` 和原有补全配置。验收同时覆盖关闭和默认两条路径。菜单残影、光标跳动、误执行、选错参数、撤销丢字均须修复。宿主性能未过预算时单列实测差距和决定，不能用其他宿主的平均数抵消。
@@ -221,7 +223,7 @@ Git Bash 日期套件每入口保留 5 个结果差异。与第三批相比，�
 <a id="reuse"></a>
 ## 第六批 · 先找已有 Rust 实现，逐个决定是否复用
 
-**先看代码，再跑同一组脚本。自研更好或两者相当时，保留自研。** 已有 [14 个 GitHub 项目的初筛与固定源码链接](compat/rust-candidates-v2.7.md)。初筛只决定值得验证的对象，不代表已经跑过候选。后续新增工具或准备大改实现时，先查有无可用库、现成程序和独立测试集。
+**先看代码，再跑同一组脚本。自研更好或两者相当时，保留自研。** 已有 [14 个 GitHub 项目的初筛与固定源码链接](../compat/rust-candidates-v2.7.md)。初筛只决定值得验证的对象，不代表已经跑过候选。后续新增工具或准备大改实现时，先查有无可用库、现成程序和独立测试集。
 
 | 先做什么 | 要回答的问题 | 如果结果不理想 |
 |---|---|---|
@@ -247,17 +249,17 @@ Git Bash 日期套件每入口保留 5 个结果差异。与第三批相比，�
 - [x] **S205　目录与元数据能解释。** 对 A034、A086、A087、A095 及 S175–S177，优先验证 `ls -i`、颜色、所有者与组、`du --time`。终端与重定向分开，涵盖硬链接去重、稀疏文件、长路径、不可访问目录和网络目录。ls、stat、test 分清可观察属性、Unix 权限和实际可执行性。没有可靠字段时标明不可用。
 - [x] **S206　路径转换和链接不破坏源文件。** 针对 A014、A066 验证 `dos2unix/unix2dos -n 输入 输出`、`--stdout`、同一文件和目标冲突。basename、dirname、readlink、realpath、cygpath、unixpath、winpath 核对盘符、UNC、缺失组件、列表往返、链接环与 NUL。`ln -s` 遇权限拒绝时提示开发者模式或相应权限，说明可选方案的语义差异。禁止暗中复制、改建硬链接或目录联接。补有权限时的断链与 `touch -h`。**[已验证](https://github.com/matrixheaven/fsh-tools/blob/b7ae6020b797fd06e3606a4adef3242643c50eb5/docs/WORKFLOWS-v2.7.md#s206-复测)**　普通权限下确认 WinError 1314 时旧文件保留。临时提权后验证真实符号链接、断链和自指环。`touch -h` 只修改链接时间，源文件内容和修改时间不变，目标缺失时不会重建。
 - [x] **S207　系统与环境值能在另一台机器重现。** date、sleep 测时区、夏令时和中断。env、printenv、envsubst 测清空、临时赋值、变量名大小写与原生 PATH。保留 Shell 变量大小写，复测 Windows `SystemRoot/SYSTEMROOT` 的现有读取别名、重名冲突及导出规则。hostname、uname、whoami、nproc、mktemp 用系统读数、资源配额与实际创建结果核对。
-- [x] **S208　timeout 与 nohup 不留下失控子进程。** 用[作业哨兵](../tests/windows/job_control.py)核实 `--foreground`、信号、超时升级、挂断、重定向和进程树。分别测协作作业、原生后台作业、已退出未读取状态，核对 PID、键盘归属、状态和清理。无法重新接管输入时明确说明，只能等待的 `fg` 保持部分支持。
+- [x] **S208　timeout 与 nohup 不留下失控子进程。** 用[作业哨兵](../../tests/windows/job_control.py)核实 `--foreground`、信号、超时升级、挂断、重定向和进程树。分别测协作作业、原生后台作业、已退出未读取状态，核对 PID、键盘归属、状态和清理。无法重新接管输入时明确说明，只能等待的 `fg` 保持部分支持。
 
 <a id="product"></a>
 ## 第八批 · 让安装、帮助和补全说同一件事
 
 用户应该能在一分钟内回答三个问题。**我现在运行的是哪份 fsh？这个参数会做什么？如何换回之前的实现？** 先给简短结论，路径、证据、平台差异和完整参数按需展开。
 
-- [x] **S209　给 Windows 可执行文件补全版本信息。** 在 [build.rs](../build.rs) 的 Windows 目标生成 PE 版本资源，填写 ProductName、FileDescription、ProductVersion、FileVersion 和原始文件名。数值版本与预发布文本分别校验。对照 Cargo、`--version`、文件属性、安装后的 `Get-Command` 和[候选清单](../tests/release/candidate.py)。在计算摘要和签发前嵌入，验证 Linux 构建与单文件交付不增加运行依赖。
+- [x] **S209　给 Windows 可执行文件补全版本信息。** 在 [build.rs](../../build.rs) 的 Windows 目标生成 PE 版本资源，填写 ProductName、FileDescription、ProductVersion、FileVersion 和原始文件名。数值版本与预发布文本分别校验。对照 Cargo、`--version`、文件属性、安装后的 `Get-Command` 和[候选清单](../../tests/release/candidate.py)。在计算摘要和签发前嵌入，验证 Linux 构建与单文件交付不增加运行依赖。
 - [x] **S210　把命令显示与查找分开。** `--doctor`、`type -a`、来源查询和补全优先显示磁盘实际拼写，避免直接拼出 `fsh.EXE`、`npm.CMD`。保留真实大写文件名。PATHEXT 的顺序、查找、大小写敏感目录、重名消歧和传给进程的路径不因排版改变。无法读回实际拼写时保留可用路径，不能每次按键遍历整个目录。
-- [x] **S211　重写版本和迁移入口。** [中文 README](../README.md)与[英文 README](../README.en.md)分列正式下载、源码开发状态、路线图、补全引擎与目录快照。旧体积和跑分移至有日期、提交、平台、宿主与方法的历史表。提供下方检查步骤，说明 PATH 安装版可能仍有 chmod、候选已移除，列明 gzip 头、覆盖、链接权限、换行、解释器、原生环境和旧配置的变化、替代与回退。同步检查发布包中的文档清单和离线链接。
-- [x] **S212　帮助覆盖真实行为。** 用能力索引校验[中文帮助](https://github.com/matrixheaven/fsh-tools/blob/main/src/applets/help.txt)、[英文帮助](https://github.com/matrixheaven/fsh-tools/blob/main/src/applets/help.en.txt)和[内置规则](../completions/applets.json)。覆盖 fsh、子命令和所有入口。用 `type -a gzip` 核对来源，用 `gzip --help` 查询实际实现。无冲突时支持 `-h/--help`，保留 `ls -h`、`grep -h` 等原含义。给出输入、默认值、常见组合、示例、退出码和破坏性操作提示。中文环境用中文，其余默认英文。外部程序保持自己的语言，JSON 字段和枚举稳定。
+- [x] **S211　重写版本和迁移入口。** [中文 README](../../README.md)与[英文 README](../../README.en.md)分列正式下载、源码开发状态、路线图、补全引擎与目录快照。旧体积和跑分移至有日期、提交、平台、宿主与方法的历史表。提供下方检查步骤，说明 PATH 安装版可能仍有 chmod、候选已移除，列明 gzip 头、覆盖、链接权限、换行、解释器、原生环境和旧配置的变化、替代与回退。同步检查发布包中的文档清单和离线链接。
+- [x] **S212　帮助覆盖真实行为。** 用能力索引校验[中文帮助](../../tools/src/applets/help.txt)、[英文帮助](../../tools/src/applets/help.en.txt)和[内置规则](../../completions/applets.json)。覆盖 fsh、子命令和所有入口。用 `type -a gzip` 核对来源，用 `gzip --help` 查询实际实现。无冲突时支持 `-h/--help`，保留 `ls -h`、`grep -h` 等原含义。给出输入、默认值、常见组合、示例、退出码和破坏性操作提示。中文环境用中文，其余默认英文。外部程序保持自己的语言，JSON 字段和枚举稳定。
 - [x] **S213　让 Tab 和推荐列表跟随来源。** 内置只推荐已生效的参数，受限项带简短说明。外部匹配已核实的实现与版本，未知版本保守回退，保留用户显式规则。切换后下一次 Tab 即更新，禁止按 Tab 启动版本探测。复测 `gzip -S`、`stat -c`、`grep -h`、空格路径和真实 argv。普通推荐列表以名字、用途和状态为主，选择模式只绘一个可滚动菜单。将跳过目录的原因翻译为可读说明，长版本、限制和路径移到详情。
 
 **现在就能用的检查**　在 PowerShell 对比当前命中的应用、版本、摘要和工具清单。在仓库内有 release 构建时再比较本地候选。版本号相同也可能对应不同二进制。
@@ -293,10 +295,10 @@ if (Test-Path -LiteralPath ./target/release/flash-sh.exe) {
 | ps、df、free | 评估小型 Windows 实现或系统命令示例，暂不承诺新增入口 | 说明进程可见范围、卷与内存指标、权限、单位及离线收益 |
 | column | 先记录实际排版脚本和外部替代 | 验证中文宽度、制表符、空字段和管道输出，再决定是否内置 |
 
-- [x] **S214　显式发现，默认离线。** 复用 [doctor](../src/doctor.rs) 与补全已有的本机发现能力。只在用户请求时查有效 PATH、指定的受信目录和已知本地安装位置。区分Shell 内建、PATH 首选、其他已发现、运行时不全、版本未知和缺失。默认不遍历网络位置、不执行未知程序、不扫描整盘。需要运行探针时列明程序和参数，由用户选择可信目标。
+- [x] **S214　显式发现，默认离线。** 复用 [doctor](../../src/doctor.rs) 与补全已有的本机发现能力。只在用户请求时查有效 PATH、指定的受信目录和已知本地安装位置。区分Shell 内建、PATH 首选、其他已发现、运行时不全、版本未知和缺失。默认不遍历网络位置、不执行未知程序、不扫描整盘。需要运行探针时列明程序和参数，由用户选择可信目标。
 - [x] **S215　把推荐变成可执行的下一步。** 对缺失项给一个最短用法、PATH 顺序或平台安装说明，并明确依赖和可能变化。只显示用户关心的缺口。说明如何用绝对路径临时试跑，再按需调整 PATH。普通启动、命令失败、帮助和补全不联网，不自动安装，不改 rc 或全局 PATH。
 - [x] **S216　跑通三种本地来源。** 在已有 PortableGit、独立原生 exe、只有 fsh 的干净环境各走一遍。对比工具仓 gzip 与外部 gzip、普通 awk 与 gawk、工具仓 jq 与带模块的外部 jq。分别核对工作目录、参数、运行时、CRLF、诊断、退出码和结果文件。额外验证用户目录含中文、安装移位、原程序升级及未安装时的恢复。
-- [ ] **S217　复现安装选择。** 保存工具名清单，在另一台机器上用安装器复选。PATH 留给用户管理。**待验**　已在同机新目录重放仅核心、两项及全选，已准备[离线复验](compat/upgrade-v2.7.md#第二台-windows-的离线复验)，尚无第二台 Windows 实机结果。
+- [ ] **S217　复现安装选择。** 保存工具名清单，在另一台机器上用安装器复选。PATH 留给用户管理。**待验**　已在同机新目录重放仅核心、两项及全选，已准备[离线复验](../compat/upgrade-v2.7.md#第二台-windows-的离线复验)，尚无第二台 Windows 实机结果。
 
 <a id="distribution"></a>
 ## 第十批 · 工具仓独立分发与维护
@@ -312,10 +314,10 @@ if (Test-Path -LiteralPath ./target/release/flash-sh.exe) {
 
 **先冻结候选，再出报告。** Windows x64 与 Linux x86_64 分别记录提交、编译器、依赖锁、目标、实际文件名、字节、SHA-256、测试环境和参照。更换二进制后旧结果只作对照。各批可单独交付修复，不能用局部成功代替最终验收。
 
-- [x] **S221　复跑分平台固定集。** 沿用 [2.0 验证集](ROADMAP-v2.0.md#verify)、[2.1 候选要求](ROADMAP-v2.1.md#verify)和 [2.6 专项](compat/applets-v2.6.md)。保留 A/B/C、707 逐参数、164 复核、awk 61 例与新增 CSV 用例的独立口径。工具仓 jq 固定 181、聚焦 24、种子 761 的扩展 2,537 分开报告。2.6 扩展差异已从 44 降至 0，只比较状态、stdout 与 stderr 是否为空，继续保留这组防退化。补充诊断和模块用例另计。Linux 缺少等价运行器时移植夹具或标注未跑，禁止套用 Windows 结果。
-- [x] **S222　核对真实项目产物。** 扩展 [S29 离线工作流](../tests/workflow_v15.rs)与[三入口回归](../tests/applets_v26.rs)。文件、`-c`、单帧 standby 各跑隔离 bin 和用户优先 PATH。核心单独用空 PATH 和隔离 HOME。外部用绝对路径锁定。覆盖带空格的构建失败后备选工具、中文 NUL 清单、CRLF 配置原地编辑、跨实现压缩解压、创建缺失父目录、CSV 汇总、失效 pwsh 别名、嵌套原生子进程与单命令切换。逐例比较输出字节、状态、argv、目录快照、写入次数和残留进程。
+- [x] **S221　复跑分平台固定集。** 沿用 [2.0 验证集](ROADMAP-v2.0.md#verify)、[2.1 候选要求](ROADMAP-v2.1.md#verify)和 [2.6 专项](../compat/applets-v2.6.md)。保留 A/B/C、707 逐参数、164 复核、awk 61 例与新增 CSV 用例的独立口径。工具仓 jq 固定 181、聚焦 24、种子 761 的扩展 2,537 分开报告。2.6 扩展差异已从 44 降至 0，只比较状态、stdout 与 stderr 是否为空，继续保留这组防退化。补充诊断和模块用例另计。Linux 缺少等价运行器时移植夹具或标注未跑，禁止套用 Windows 结果。
+- [x] **S222　核对真实项目产物。** 扩展 [S29 离线工作流](../../tests/workflow_v15.rs)与[三入口回归](../../tests/applets_v26.rs)。文件、`-c`、单帧 standby 各跑隔离 bin 和用户优先 PATH。核心单独用空 PATH 和隔离 HOME。外部用绝对路径锁定。覆盖带空格的构建失败后备选工具、中文 NUL 清单、CRLF 配置原地编辑、跨实现压缩解压、创建缺失父目录、CSV 汇总、失效 pwsh 别名、嵌套原生子进程与单命令切换。逐例比较输出字节、状态、argv、目录快照、写入次数和残留进程。
 - [x] **S223　按预算实测同机增量。** 对照与候选交错 3 轮，按 S194 的包规模和宿主分组。每轮首屏 21 次、按键和静态查询各 1,000 次、动态 100 次、空闲 60 秒。另比空 PATH、单目录、多目录与失效目录，以及 gzip 吞吐、压缩率、大目录和长管道。分开记录命令选择、外部进程创建和工具耗时。保留原样本、P50/P95/P99、异常值和复跑命令。
-- [x] **S224　完成升级、降级与发布判定。** 在[安装器隔离环境](../tests/windows/install_v20.py)从旧版升级，验证旧 rc、空 HOME、补全锁、用户自定义、权限不足、文件占用、断网、取消与卸载。按下表演练恢复。候选报告列清已通过、未通过、未测、主动保留的差异及受影响用户。主程序、补全目录和工具镜像独立判定和回退。未完成的可选能力保持关闭。
+- [x] **S224　完成升级、降级与发布判定。** 在[安装器隔离环境](../../tests/windows/install_v20.py)从旧版升级，验证旧 rc、空 HOME、补全锁、用户自定义、权限不足、文件占用、断网、取消与卸载。按下表演练恢复。候选报告列清已通过、未通过、未测、主动保留的差异及受影响用户。主程序、补全目录和工具镜像独立判定和回退。未完成的可选能力保持关闭。
 
 ### 发布预算
 
@@ -338,7 +340,7 @@ if (Test-Path -LiteralPath ./target/release/flash-sh.exe) {
 
 ### 本地复跑入口
 
-下列命令用于后续候选验收。Windows 专项需要 [2.6 参照与环境](compat/applets-v2.6.md)。Linux 使用无 `.exe` 后缀的产物。历史固定集、新增差分和新候选实验分别归档。具体执行结果、旧版对照和剩余限制见[本轮验收](VERIFICATION-v2.7.md)。
+下列命令用于后续候选验收。Windows 专项需要 [2.6 参照与环境](../compat/applets-v2.6.md)。Linux 使用无 `.exe` 后缀的产物。历史固定集、新增差分和新候选实验分别归档。具体执行结果、旧版对照和剩余限制见[本轮验收](VERIFICATION-v2.7.md)。
 
 ```powershell
 cargo build --release --locked -j 2

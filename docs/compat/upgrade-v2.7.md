@@ -1,6 +1,6 @@
 # Windows 安装、更新与回退实测
 
-[2.7 路线图](../ROADMAP-v2.7.md#distribution) · [复跑脚本](../../tests/windows/upgrade_v27.py) · [导出选择](../../packaging/Get-Selection.ps1) · [安装器代码](../../packaging/Install.cs)
+[2.7 路线图](../history/ROADMAP-v2.7.md#distribution) · [复跑脚本](../../tests/windows/upgrade_v27.py) · [导出选择](../../packaging/Get-Selection.ps1) · [安装器代码](../../packaging/Install.cs)
 
 **保留一个可选的工具镜像。** 仅安装核心占 2,989,895 字节。选两个工具和选全部 71 个工具的去重差额只有 7,639 字节，全部来自安装清单。单独选择工具控制的是 PATH 中出现哪些命令。要省下整个镜像的空间，应选择「仅 Shell」。
 
@@ -44,7 +44,7 @@
 - 在独立且不切换到前台的 Windows 桌面启动候选安装器，只对该进程组件页的「取消」按钮发出点击。退出码为 1，旧安装未变。未模拟写入中强杀或突然断电。
 - 卸载通过安装目录中的 uninstall.exe 进行。旧包卸载保留用户创建的文件、额外命令和手改的 NOTICE。新包的干净目录卸载后消失。两种卸载均保留用户 HOME。
 
-**适用范围**　安装与补全恢复仅使用本地文件，子进程 HTTP 与 HTTPS 代理指向本机不可用端口。未断开宿主网络或使用网络抓包。未覆盖非 NTFS、跨机器迁移、与更早 install.ps1 版原地互换，或不同语义版本的升级。此报告只判定两份安装包的恢复演练，整体发布仍取决于[共同验收](../ROADMAP-v2.7.md#release)。
+**适用范围**　安装与补全恢复仅使用本地文件，子进程 HTTP 与 HTTPS 代理指向本机不可用端口。未断开宿主网络或使用网络抓包。未覆盖非 NTFS、跨机器迁移、与更早 install.ps1 版原地互换，或不同语义版本的升级。此报告只判定两份安装包的恢复演练，整体发布仍取决于[共同验收](../history/ROADMAP-v2.7.md#release)。
 
 ## 复跑
 
@@ -63,4 +63,4 @@ python -B -X utf8 tests/windows/upgrade_v27.py setup.exe --tools tools/tools.txt
 if ($LASTEXITCODE -ne 0) { throw 'Verification failed' }
 ~~~
 
-本地测试包 `fsh-2.3.0-verify-S206-S217.zip` 的 SHA-256 为 `6a5b2da180368187a5015d7dde7e570119e3b3c96944c7ea01cfb00a2310eba4`。清单插入额外安装参数的负例在启动前被拒绝。同机解包复验通过 0、2、71 项，含摘要、硬链接、实际管道、注册信息和卸载。该旧包当时的 `links` 显示 WinError 1314 和跳过。后续 [S206](../ROADMAP-v2.7.md#tools) 使用 2.7.0 安装版单独验证了真实符号链接。脚本不读取机器身份，S217 需另行确认在第二台机器执行。
+本地测试包 `fsh-2.3.0-verify-S206-S217.zip` 的 SHA-256 为 `6a5b2da180368187a5015d7dde7e570119e3b3c96944c7ea01cfb00a2310eba4`。清单插入额外安装参数的负例在启动前被拒绝。同机解包复验通过 0、2、71 项，含摘要、硬链接、实际管道、注册信息和卸载。该旧包当时的 `links` 显示 WinError 1314 和跳过。后续 [S206](../history/ROADMAP-v2.7.md#tools) 使用 2.7.0 安装版单独验证了真实符号链接。脚本不读取机器身份，S217 需另行确认在第二台机器执行。

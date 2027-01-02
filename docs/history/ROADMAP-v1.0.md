@@ -1,5 +1,7 @@
 # fsh 路线图 v1.0 · Windows 原生交互式 Shell（归档）
 
+> 历史记录 · 命令、仓库布局和数据按当时版本保留。当前入口见[文档索引](../README.md)。
+
 > 这份文档归档自 `306918b`，记录从 `flash-sh 1.2.3` 到 `2.0.0-rc.1` 的建设过程。文中的版本、测试数据和勾选状态对应当时的构建。后续工作见 [fsh 路线图 v2.0](ROADMAP-v2.0.md)。
 >
 > 未关闭的 I09 中文输入与宽字符、R02 真实宿主、R05 发布审查已转入 [v2.0 的候选验收](ROADMAP-v2.0.md#release)。R03 已有八小时通过记录，见[原始验收说明](#v20)。
@@ -35,7 +37,7 @@
 | `%LOCALAPPDATA%\Programs\fl-bash\fsh.exe` | 本机独立安装名，面向用户的首选命令 | 文件改名后 `--version` 仍显示 `flash-sh`。不要用名称或大小推断构建来源 |
 | `bash.exe` | 本机留给 Git Bash，作为 Windows 参照 | `fsh` 内裸写 `bash` 或 `sh` 当前默认回到自身。对照测试必须指定真实 GNU Bash 的绝对路径 |
 
-当前可用 `FLASH_SH_SELF_SH=0` 关闭自转发，`1` 则强制启用。只在需要的子进程环境中设置。关闭它也会改变 `sh` 的解析，精简 PATH 中可能没有外部 `sh`。详见 [self_shell 与命令解析](../src/shell.rs) 和 [env 的查找逻辑](../src/applets/sys_ops.rs)。
+当前可用 `FLASH_SH_SELF_SH=0` 关闭自转发，`1` 则强制启用。只在需要的子进程环境中设置。关闭它也会改变 `sh` 的解析，精简 PATH 中可能没有外部 `sh`。详见 [self_shell 与命令解析](../../src/shell.rs) 和 [env 的查找逻辑](../../tools/src/applets/sys_ops.rs)。
 
 ### 1.2 已有证据
 
@@ -44,7 +46,7 @@
 | 项目 | 观察值 | 后续使用方式 |
 |---|---:|---|
 | Rust 单元与集成回归 | 65 + 99 项通过 | 新增测试后按失败及跳过原因判断，保留新增的覆盖 |
-| Windows 进程树与作业 | 35/35 | [job_control.py](../tests/windows/job_control.py) 是前台中断改造的回归集 |
+| Windows 进程树与作业 | 35/35 | [job_control.py](../../tests/windows/job_control.py) 是前台中断改造的回归集 |
 | 预热协议与内置 jq | 5/5、181/181 | 验证命令隔离、输入输出和预期结果 |
 | Git Bash 5.3.20 文件模式对照 | 479/490 | 仅比较该套件中的退出码与标准输出。不能外推为 Bash 全部功能的兼容率 |
 | 安装版体积 | 3,854,336 B，约 3.68 MiB | 区分 MSVC stable 和 GNU 精简发行构建 |
@@ -81,15 +83,15 @@
 
 | 现有实现 | 可以复用的能力 | 建议修改的位置 |
 |---|---|---|
-| [main.rs](../src/main.rs) | 参数解析、`run_bash_env`、`execute_stdin`、`finish_execute` | 在执行前一次性决定交互和登录模式 |
-| [parser.rs](../src/parser.rs) 与 [shell.rs](../src/shell.rs) | `parse_next_line`、`ParseError.incomplete`、`run_stdin_stream`、`run_top_line` | 提取可共享的完整性判断。交互层处理重试，脚本入口保留退出策略 |
-| [expand.rs](../src/expand.rs) | `prompt_expand` 的部分提示符转义、`process_subst` | 拆分提示符内容和显示宽度，分离流式传输与文件回退 |
-| [builtins.rs](../src/builtins.rs) 与 [jobs.rs](../src/jobs.rs) | `read`、`mapfile`、`jobs`、`wait`、`disown`、作业表及取消标记 | 统一标准输入交接，区分前台、后台和进程替换任务 |
-| [proc.rs](../src/proc.rs) 与 [win_spawn.rs](../src/proc/win_spawn.rs) | 控制台事件、Job Object、句柄继承、进程等待 | 将会话退出和前台取消拆开，保留非交互进程树回收 |
-| [path.rs](../src/path.rs)、[fast.rs](../src/fast.rs)、[applets](../src/applets/mod.rs) | 路径转换、进程内执行、工具注册 | 补全与实际执行共享查找规则，新增工具同时验证多种执行路径 |
-| [check.rs](../src/check.rs) 与 [安全边界](../SECURITY.md) | 静态检查与 AST 摘要 | 新语法同步更新检查器，分析过程不运行配置、补全或提示符命令 |
+| [main.rs](../../src/main.rs) | 参数解析、`run_bash_env`、`execute_stdin`、`finish_execute` | 在执行前一次性决定交互和登录模式 |
+| [parser.rs](../../src/parser.rs) 与 [shell.rs](../../src/shell.rs) | `parse_next_line`、`ParseError.incomplete`、`run_stdin_stream`、`run_top_line` | 提取可共享的完整性判断。交互层处理重试，脚本入口保留退出策略 |
+| [expand.rs](../../src/expand.rs) | `prompt_expand` 的部分提示符转义、`process_subst` | 拆分提示符内容和显示宽度，分离流式传输与文件回退 |
+| [builtins.rs](../../src/builtins.rs) 与 [jobs.rs](../../src/jobs.rs) | `read`、`mapfile`、`jobs`、`wait`、`disown`、作业表及取消标记 | 统一标准输入交接，区分前台、后台和进程替换任务 |
+| [proc.rs](../../src/proc.rs) 与 [win_spawn.rs](../../src/proc/win_spawn.rs) | 控制台事件、Job Object、句柄继承、进程等待 | 将会话退出和前台取消拆开，保留非交互进程树回收 |
+| [path.rs](../../src/path.rs)、[fast.rs](https://github.com/matrixheaven/fsh/blob/ee2f4ae900d5b0c95159acf011cd30072536a01c/src/fast.rs)、[applets](../../tools/src/applets/mod.rs) | 路径转换、进程内执行、工具注册 | 补全与实际执行共享查找规则，新增工具同时验证多种执行路径 |
+| [check.rs](../../src/check.rs) 与 [安全边界](../../SECURITY.md) | 静态检查与 AST 摘要 | 新语法同步更新检查器，分析过程不运行配置、补全或提示符命令 |
 
-[`src/interactive/`](../src/interactive/) 将会话循环、终端适配、编辑、提示符、历史和补全按职责拆开。会话持有一个长期存在的 `Shell`。编辑缓冲区、终端句柄和历史缓存只归会话所有，避免在管道或子 Shell 克隆时复制。Windows 编辑器复用 `windows-sys`，并用 `unicode-segmentation` 和 `unicode-width` 计算字符簇与列宽。[依赖许可](../THIRD_PARTY_LICENSES.md)
+[`src/interactive/`](../../src/interactive/) 将会话循环、终端适配、编辑、提示符、历史和补全按职责拆开。会话持有一个长期存在的 `Shell`。编辑缓冲区、终端句柄和历史缓存只归会话所有，避免在管道或子 Shell 克隆时复制。Windows 编辑器复用 `windows-sys`，并用 `unicode-segmentation` 和 `unicode-width` 计算字符簇与列宽。[依赖许可](../../THIRD_PARTY_LICENSES.md)
 
 ### 2.2 启动行为矩阵
 
@@ -127,12 +129,12 @@
 
 ### 准备阶段验收记录
 
-实现提交 `d013331`。本地参照为 Git Bash 5.3.20，目标为 `x86_64-pc-windows-msvc`，Rust 1.100.1，PowerShell 7.7.1。候选与已安装的 `fsh.exe` 分别核对了 `$BASH` 和 `$BASH_VERSION`。仅保留 Windows 系统目录的 PATH 下，内置管道和嵌套 Shell 在开启及关闭进程内优化时均通过。[环境和性能记录工具](../bench/verify_baseline.py)
+实现提交 `d013331`。本地参照为 Git Bash 5.3.20，目标为 `x86_64-pc-windows-msvc`，Rust 1.100.1，PowerShell 7.7.1。候选与已安装的 `fsh.exe` 分别核对了 `$BASH` 和 `$BASH_VERSION`。仅保留 Windows 系统目录的 PATH 下，内置管道和嵌套 Shell 在开启及关闭进程内优化时均通过。[环境和性能记录工具](../../bench/verify_baseline.py)
 
-- **差分。** Git Bash 对照原始一致 479/490，规范化后 483/490。剩余 7 项包含 3 项 Windows 行为差异、3 项候选缺少工具和 1 项参照缺少 jq。故意改变退出码与两端同时超时，均由严格模式判为失败。[运行器验证](../tests/conformance/verify_runner.py)
+- **差分。** Git Bash 对照原始一致 479/490，规范化后 483/490。剩余 7 项包含 3 项 Windows 行为差异、3 项候选缺少工具和 1 项参照缺少 jq。故意改变退出码与两端同时超时，均由严格模式判为失败。[运行器验证](../../tests/conformance/verify_runner.py)
 - **CI 差分基线。** Windows CI 的 PATH 包含本机测试缺少的工具，规范化后为 485/490。两项 `umask` 差异与上次 CI 的退出码和输出相同，分别由 C05 和 W04 跟踪。Linux 固定参照 GNU Bash 5.3.0 后为 489/490，剩余 `p4-defer-test-t-and-p` 检查了错误的标准输入描述符，由 C01 跟踪。三项只有在平台、退出码及两个输出流都符合记录时才归类为 `known-difference`，仍保留在报告中。
-- **终端。** 准备阶段的回显、100 → 72 列缩放、Ctrl+C 和两种启动形式均通过。当时 `fsh` 和 `fsh -i` 的 `$-` 都没有 `i`。v1.3 的 CI 已切换为 `--expect-interactive`。[终端冒烟测试](../tests/windows/terminal_smoke.py)
-- **清理。** 用旧二进制复现超时及 Ctrl+C 均可留下 `.ps` 文件。新二进制在同样测试中只保留预先放入的哨兵文件。调用外部 Python 按路径打开临时文件仍能成功，超时时待执行的输出消费者不会被启动。[清理测试](../tests/compat-edge/procsub_cleanup.py)
+- **终端。** 准备阶段的回显、100 → 72 列缩放、Ctrl+C 和两种启动形式均通过。当时 `fsh` 和 `fsh -i` 的 `$-` 都没有 `i`。v1.3 的 CI 已切换为 `--expect-interactive`。[终端冒烟测试](../../tests/windows/terminal_smoke.py)
+- **清理。** 用旧二进制复现超时及 Ctrl+C 均可留下 `.ps` 文件。新二进制在同样测试中只保留预先放入的哨兵文件。调用外部 Python 按路径打开临时文件仍能成功，超时时待执行的输出消费者不会被启动。[清理测试](../../tests/compat-edge/procsub_cleanup.py)
 - **基础回归。** Windows Rust 164 项、内置 jq 181 项、Windows 进程树 35 项及预热 5 项通过。
 
 B05 将临时文件登记和退出清理放在同一把锁内，避免超时与文件创建同时发生时漏删。Windows 在结束 Job Object 前清理，Unix 在首次创建进程替换文件时启动信号处理线程。保留旧程序通过普通路径打开临时文件的能力。若进程被直接强制结束，或 Windows 外部程序打开文件时禁止共享删除，仍可能残留临时文件。每个用例应使用独立临时目录，后续流式进程替换会进一步减少这类文件。
@@ -266,7 +268,7 @@ exit 7
 | C11 键位兼容 | Windows 支持 `INPUTRC` 或 `~/.inputrc`、`bind -f/-m/-r/-l/-p/-P/-q`、Emacs 编辑和 Vi 插入/命令模式。`read -e/-E` 可编辑 `-i` 初始文本，管道输入继续用普通 `read`。 | 键位支持见下文。系统行输入可用 `--nolineediting`。Unix 目前使用系统输入。`read -e/-E` 的超时、静默、指定字节数与自定义分隔符组合使用普通读取。 |
 | C12 语言差分 | 单独验证关联数组、nameref、函数和子 Shell 的 ERR trap、`set -euo pipefail`、别名解析时机，以及 `select` 的菜单、`PS3`、`REPLY`、无效选择和 EOF。`select` 与 `coproc` 通过 `-n` 和 `--inspect`，只读检查会拒绝执行。 | Bash 5.3 的当前 Shell 命令替换 `${ command; }` 与 `${\| …; }` 尚未支持。执行和三个静态入口均报语法错误。多列 `select` 菜单及更广的语法覆盖留待后续。 |
 
-**流式验收方法**　生产者输出首行后等待文件标记。消费者在收到首行时创建标记，生产者随后输出剩余数据。两个进程出现死锁时由独立超时判失败。详见[实时管道和可寻址回退测试](../tests/compat-edge/procsub_streaming.py)。
+**流式验收方法**　生产者输出首行后等待文件标记。消费者在收到首行时创建标记，生产者随后输出剩余数据。两个进程出现死锁时由独立超时判失败。详见[实时管道和可寻址回退测试](../../tests/compat-edge/procsub_streaming.py)。
 
 ### 5.2 选项与键位边界
 
@@ -274,11 +276,11 @@ exit 7
 - `SHOPT_MISC` 中有实际调用路径的选项包括 `extglob`、`extquote`、`progcomp`、`promptvars`、`sourcepath`、`patsub_replacement`、`assoc_expand_once`、`localvar_inherit`、`extdebug`、`checkhash`、`globskipdots`、`login_shell`、`strict_line_endings`。带调用路径表示至少有局部实现。完整选项差分仍以实测为准。
 - 其余 `SHOPT_MISC` 项可查询或保存设置，尚未接入运行逻辑。包括 `checkwinsize`、`histappend`、`globasciiranges`、`cmdhist`、`complete_fullquote`、`force_fignore`、`hostcomplete`、`interactive_comments`、`shift_verbose`、`gnu_errfmt`、`dirspell`、`cdspell`、`autocd`、`cdable_vars`、`checkjobs`、`direxpand`、`execfail`、`huponexit`、`lithist`、`mailwarn`、`no_empty_cmd_completion`、`noexpand_translation`、`progcomp_alias`、`restricted_shell`。
 - `bind -l` 可查看支持的编辑函数。`INPUTRC` 支持 `set editing-mode emacs|vi`、`set keymap …` 和受支持的按键到函数映射。无效行会提示并继续加载。Readline 宏、`bind -x`、条件块内部的指令和任意多键序列尚未支持。Vi 常用键包含 `h/l`、`0/$`、`w/b`、`x/X`、`D`、`u`、`j/k`、`i/a/I/A`。
-- [Windows 伪终端回归](../tests/windows/interactive_v14.py)验证中文字段与字节位置、默认与自定义补全、禁用补全、无效配置恢复、Vi 删除表情后继续插入、初始文本和管道回退。真实输入法结果见 I09。
+- [Windows 伪终端回归](../../tests/windows/interactive_v14.py)验证中文字段与字节位置、默认与自定义补全、禁用补全、无效配置恢复、Vi 删除表情后继续插入、初始文本和管道回退。真实输入法结果见 I09。
 
 ### 5.3 验收与复跑
 
-- Windows 和 Linux 分别运行严格 Bash 差分。结果分类为一致、平台差异、未支持和参照缺失。新的命令语义检查见 [semantics_v14.py](../tests/conformance/semantics_v14.py)，原有差分仍覆盖 490 个场景。
+- Windows 和 Linux 分别运行严格 Bash 差分。结果分类为一致、平台差异、未支持和参照缺失。新的命令语义检查见 [semantics_v14.py](../../tests/conformance/semantics_v14.py)，原有差分仍覆盖 490 个场景。
 - 支持范围以自动化测试为准。对原生后台 stdin、文件回退、NTFS ACL 和 Readline 的限制按上表处理。用户的现有 `fsh.exe` 安装、PATH 和默认 Bash 保持独立。
 
 **本机验收**　功能提交为 `0ee4cdf`。Windows 11 上通过 170 项 Rust 测试、181 项 jq 测试、35 项作业及进程树测试、同会话 100 次中断、Unicode 缩放和 v1.4 伪终端回归。自动化注入的中文文本覆盖编辑和渲染。真实微软拼音候选提交仍由 I09 验收。
@@ -314,7 +316,7 @@ exit 7
 
 ### 6.3 发布回归
 
-- [x] **W10 纯 Windows 验收。** [native_v15.py](../tests/windows/native_v15.py) 由父进程以绝对路径启动隔离目录里的候选 `fsh.exe`。候选在空 PATH 下完成建目录、文本生成与搜索、排序、JSON 过滤、元数据读取和清理。进程内优化开关各跑一轮，并记录 13 项工具来源。CMD 和 PowerShell 的隔离环境验证 `fsh` 和 `bash` 可分别查找。CI 上传 `native-v15.json`。
+- [x] **W10 纯 Windows 验收。** [native_v15.py](../../tests/windows/native_v15.py) 由父进程以绝对路径启动隔离目录里的候选 `fsh.exe`。候选在空 PATH 下完成建目录、文本生成与搜索、排序、JSON 过滤、元数据读取和清理。进程内优化开关各跑一轮，并记录 13 项工具来源。CMD 和 PowerShell 的隔离环境验证 `fsh` 和 `bash` 可分别查找。CI 上传 `native-v15.json`。
 - **验证环境。** 本机通过 171 项 Rust 测试、181 项 jq 测试、35 项 Windows 作业测试和双模式原生工作流。Windows CI 的两种模式均通过真实符号链接用例。真实 UNC 读写没有可写共享，提供现成共享时可传 `--unc-root`。I09 的真实微软拼音候选提交仍按第 4 节跟踪。
 
 **差分。** [v1.5 功能提交的 CI](https://github.com/matrixheaven/fl-bash/actions/runs/52291272120) 中，Linux 与 GNU Bash 5.3 匹配 490/490，Windows 与 Git Bash 匹配 486/490。Windows 的四项已知差异为 `read` 的 CRLF 行为和三项 Unix 文件权限差异。权限差异只有在平台、两个退出码和两个输出流均符合记录时才归类为已知。
@@ -325,7 +327,7 @@ exit 7
 
 ## 7. v1.6 · 可选的现代终端体验
 
-增强功能默认关闭，使用 `FSH_MODERN` 单独开启。开关、宿主限制和终端配置见[使用指南](MODERN_TERMINAL.md)。
+增强功能默认关闭，使用 `FSH_MODERN` 单独开启。开关、宿主限制和终端配置见[使用指南](../MODERN_TERMINAL.md)。
 
 | 任务 | 实现与验证 |
 |---|---|
@@ -337,7 +339,7 @@ exit 7
 | E06 主题与终端集成 | 浅色、深色、无色配色遵守 `NO_COLOR`。验证两种 OSC 协议及路径转义，关闭后无新增终端标记。提供独立的 Windows Terminal 和 VS Code 配置。 |
 | E07 异步输出与重绘 | 协调通过 Shell I/O 写入原控制台的 UTF-8 输出。验证连续输出、窄窗、组合字符和缩放后在原位置插入。原生进程输出继续直连宿主。 |
 
-[Windows 回归](../tests/windows/interactive_v16.py)以相同事件驱动默认和全开启两种配置，核对解释器收到的参数、状态与输出文件。终端矩阵的手工验收继续由 R02 跟踪。
+[Windows 回归](../../tests/windows/interactive_v16.py)以相同事件驱动默认和全开启两种配置，核对解释器收到的参数、状态与输出文件。终端矩阵的手工验收继续由 R02 跟踪。
 
 **同机性能。** 使用 MSVC x64，ConPTY 启动 21 次、逐键注入 1,000 次，稳定后采样 60 秒。全开启组用于测量空闲交互开销，测试 PATH 仅含 Windows 系统目录。Git 查询与后台输出的行为由单独的回归用例验证。
 
@@ -354,22 +356,22 @@ exit 7
 
 ## 8. v2.0 · 发布候选与长期使用
 
-- [x] **R01 建立发布测试矩阵。** [CI](../.github/workflows/ci.yml) 的 Windows MSVC 和 Linux 作业对实际候选文件跑回归，分别覆盖原生 Windows、ConPTY、Git Bash 差分及固定 GNU Bash 5.3 差分。候选与报告分别归档，清单记录提交、目标、版本和哈希。
+- [x] **R01 建立发布测试矩阵。** [CI](../../.github/workflows/ci.yml) 的 Windows MSVC 和 Linux 作业对实际候选文件跑回归，分别覆盖原生 Windows、ConPTY、Git Bash 差分及固定 GNU Bash 5.3 差分。候选与报告分别归档，清单记录提交、目标、版本和哈希。
 - [ ] **R02 验证真实程序。** 在 Windows Terminal、传统控制台、VS Code 终端中分别执行下表。记录 OS、宿主、程序版本、终端模式和失败步骤。缺少某个外部程序时标记未测，不能计作通过。
 - [x] **R03 长时与压力测试。** 在同一会话连续执行至少 10,000 次混合命令，另做 8 小时空闲与周期负载测试。每 100 次采样私有内存、工作集、句柄数、线程数、子进程和临时文件数。让历史达到容量上限后继续运行，检查是否持续增长。并行启动多个预热进程，验证每个只接收一帧。
-- [x] **R04 安装与回退。** 默认安装到 `%LOCALAPPDATA%\Programs\fl-bash\fsh.exe`。[安装器](../install.ps1)只管理自己添加的 PATH 项和终端配置。[隔离测试](../tests/windows/install_v20.py)覆盖重复安装、文件占用、两处升级中断、实际 v1.6.0 回退和卸载后保留用户配置。兼容入口位于 `compat\bash.exe`，先检查已有 Bash 冲突。
-- [ ] **R05 发布审查。** 核对版本号、校验和、动态库依赖、许可证、变更日志、中英文 README、配置迁移指南、已知差异和 [SECURITY.md](../SECURITY.md)。复核 `--check`、`--inspect`、`--standby` 的行为与文档。候选产物通过验收后直接发布同一份文件，避免重编译导致哈希变化。
+- [x] **R04 安装与回退。** 默认安装到 `%LOCALAPPDATA%\Programs\fl-bash\fsh.exe`。[安装器](../../install.ps1)只管理自己添加的 PATH 项和终端配置。[隔离测试](../../tests/windows/install_v20.py)覆盖重复安装、文件占用、两处升级中断、实际 v1.6.0 回退和卸载后保留用户配置。兼容入口位于 `compat\bash.exe`，先检查已有 Bash 冲突。
+- [ ] **R05 发布审查。** 核对版本号、校验和、动态库依赖、许可证、变更日志、中英文 README、配置迁移指南、已知差异和 [SECURITY.md](../../SECURITY.md)。复核 `--check`、`--inspect`、`--standby` 的行为与文档。候选产物通过验收后直接发布同一份文件，避免重编译导致哈希变化。
 
 ### 2.0.0-rc.1 验收记录
 
-- [候选安装与迁移指南](RELEASE_CANDIDATE.md)记录校验、升级和推广步骤。CI 将 MSVC x64 和 Linux x64 最终候选文件直接用于回归，并记录构建身份、二进制依赖和每个文件的校验和。Windows GNU 精简构建不在本次候选范围内。
+- [候选安装与迁移指南](https://github.com/matrixheaven/fsh/blob/a2b3e89e7ebddd89cac1a2270b2068196a9b964b/docs/RELEASE_CANDIDATE.md)记录校验、升级和推广步骤。CI 将 MSVC x64 和 Linux x64 最终候选文件直接用于回归，并记录构建身份、二进制依赖和每个文件的校验和。Windows GNU 精简构建不在本次候选范围内。
 - 提交 `5e45d82` 的 [CI](https://github.com/matrixheaven/fl-bash/actions/runs/52315364623) 两个平台均通过。Linux 的 GNU Bash 5.3 差分为 490/490，Windows 的 Git Bash 差分为 486/490，余下 3 项已知差异和 1 项 Windows 平台差异。Windows CI 候选的 SHA-256 为 `08ee99576ad1a74d87d2be6fea1978fd94271c83270c11fa246a25fbc7eefc43`，通过夹具回退及 10,000 条混合命令。下方本机验收针对单独构建的文件。
 - Windows 差分运行器曾在终止 Git Bash 启动进程后留下引用用例的子进程。现于启动前将每个用例分配给独立的 Windows Job Object。超时、启动进程正常退出及运行器终止时均清理所属进程树。回归在 Git Bash 中启动真实子进程并核对其退出。
 - 修复前本机运行的 Git Bash 差分留下 9 个持续占用 CPU 的孤儿 Bash 进程。已结束这批遗留测试进程，定向回归覆盖超时和父 Shell 正常退出后的后代回收。提交 `ac0689f` 的 Windows 与 Linux CI 已通过。
 - 在 Windows 11 的初版压力测试中，每次输入进程替换都会滞留一个已结束线程的句柄。10,000 条混合命令后，句柄数达到 1,070。候选在交互提示符处回收已结束的进程替换，并释放未报告的已完成原生作业句柄。最近的作业状态仍可查询。
 - 本机静态链接 MSVC x64 候选为 4,328,448 字节。SHA-256 为 `f16e185f92235800a2218e96a4852d1f2ffd69c7376178b710b807de24858542`。第 2,000 至 10,000 条命令各采样点均为 70 个句柄，工作集最高 6.88 MiB，没有遗留子进程或测试临时文件。
 - 同一候选的长时测试于 2026 年 12 月 28 日 21:57:29 启动，12 月 29 日 06:00:13 完成。报告通过 10,000 条混合命令、28,800 秒周期测试、历史满容量检查、历史文件上限和资源增长核验。周期负载另执行 960 条命令，最终共处理 10,960 条。压力后采样均为 70 个句柄、1 个 Shell 线程、无子进程或临时文件。历史保留 2,000 条，私有提交量增长 24 KiB，空闲 CPU 的 60 秒采样增量为 0 ms。八小时报告保存在本地 `target/v2.0.0-rc.1/soak.json`，未随源码发布。
-- [长时测试工具](../tests/windows/soak_v20.py)分别记录命令压力和八小时周期负载。安装器在隔离路径上使用实际的 v1.6.0 本机对照文件演练，未更改已安装的 `fsh.exe`、真实 PATH 或默认 Bash。
+- [长时测试工具](../../tests/windows/soak_v20.py)分别记录命令压力和八小时周期负载。安装器在隔离路径上使用实际的 v1.6.0 本机对照文件演练，未更改已安装的 `fsh.exe`、真实 PATH 或默认 Bash。
 - 从本机候选 ZIP 解压后复核了版本、14 个文件的校验值和依赖清单。解压文件独立完成 10,000 条混合命令，退出后的历史保留 2,000 条。静态检查和 AST 检查未触发启动文件，12 个并行预热进程各处理一个请求帧。
 - Windows 11 上，传统控制台、Windows Terminal 1.25 和隔离的 VS Code 1.151 通过读入、全屏切换、嵌套 Shell 和 Ctrl+C 交接。ConPTY 通过 Python 3.12、Node.js 22、Git 与 less、Vim 9.2、PowerShell 7.7 和 CMD 场景。精简 PATH 下的常用工具回归通过。真实程序和宿主的交叉组合仍须单独记录。
 - 本机 ConPTY 首屏中位数两轮分别为 27.80 和 37.95 ms，第二轮的 v1.6.0 对照为 38.44 ms。候选空闲工作集中位数分别为 5.47 和 5.50 MiB，两轮 60 秒内 CPU 增量均为 0 ms。候选按键 P95 分别为 8.47 和 15.68 ms，对应的 Win32 回显对照为 8.42 和 15.62 ms。首屏 30 ms 和按键 5 ms 目标仍需复核。非交互三轮对照没有触发相对 v1.6.0 的回退阈值。原始记录位于 `target/v2.0.0-rc.1/`。
@@ -411,7 +413,7 @@ exit 7
 3. 对每个工作负载计算 `(候选中位数 / 基线中位数 - 1) × 100%`。若三轮中至少两轮超标，复跑并定位。若同一版本自测的波动也超过阈值，先排除测量噪声。
 4. 分别测量关闭增强、默认配置和全部增强。冷启动时的配置读取、按键时的解析、按 Tab 时的文件枚举要能独立计时。新增依赖或可选 Cargo feature 要记录对体积、首屏和非交互调用的影响。
 
-[基线工具](../bench/verify_baseline.py)覆盖三轮非交互测量。[Windows 交互测量](../bench/interactive_windows.py)覆盖首屏、至少 1,000 次按键，以及 60 秒的工作集、私有提交量和空闲 CPU 时间。长时资源采样留到 R03。
+[基线工具](../../bench/verify_baseline.py)覆盖三轮非交互测量。[Windows 交互测量](../../bench/interactive_windows.py)覆盖首屏、至少 1,000 次按键，以及 60 秒的工作集、私有提交量和空闲 CPU 时间。长时资源采样留到 R03。
 
 <a id="verify"></a>
 
@@ -462,7 +464,7 @@ python tests/windows/native_v15.py $exe --json target/native-v15.json
 if ($LASTEXITCODE -ne 0) { throw 'v1.5 原生工作流回归失败' }
 ```
 
-[Windows 旧专项测试](../tests/windows/wintest.py)目前会按映像名结束 `ping.exe`，可能影响其他任务。只在隔离的 CI 或测试虚拟机运行 `python tests/windows/wintest.py $exe --json target/wintest.json`。后续改用本次创建的进程句柄，参考 `job_control.py`。
+[Windows 旧专项测试](../../tests/windows/wintest.py)目前会按映像名结束 `ping.exe`，可能影响其他任务。只在隔离的 CI 或测试虚拟机运行 `python tests/windows/wintest.py $exe --json target/wintest.json`。后续改用本次创建的进程句柄，参考 `job_control.py`。
 
 桌面可加跑 `python tests/windows/classic_console.py $exe --windows-terminal` 或 `python tests/windows/classic_console.py $exe --vscode 'C:path	oCode.exe'`。命令会打开一个单独的测试窗口。VS Code 测试使用临时配置和本地测试扩展，不读取日常配置。
 
@@ -497,7 +499,7 @@ if ($conformanceExit -ne 0) { throw '差分验证失败，参见上方分类和 
 python tests/compat-edge/run.py $exe --ref $ref --suite all --only io/read-raw-crlf --json target/crlf.json
 ```
 
-全量比较使用同一参照版本、套件和参数。修改前运行第一行，修改后重新构建并运行后两行。历史归档的版本和用例范围见[兼容性说明](compat/README.md)。不要直接用旧归档替代本次基线。
+全量比较使用同一参照版本、套件和参数。修改前运行第一行，修改后重新构建并运行后两行。历史归档的版本和用例范围见[兼容性说明](../compat/README.md)。不要直接用旧归档替代本次基线。
 
 ```powershell
 python tests/compat-edge/run.py $exe --ref $ref --suite all --json target/edge-before.json
@@ -505,7 +507,7 @@ python tests/compat-edge/run.py $exe --ref $ref --suite all --json target/edge-a
 python tests/compat-edge/diff_baseline.py target/edge-before.json target/edge-after.json
 ```
 
-涉及管道与命令分发时，两版都追加 `--no-inproc`，另存报告。其他专项套件如 `stream-io`、`incremental` 和 `applet-data` 要单独运行，详见[边界测试说明](../tests/compat-edge/README.md)。
+涉及管道与命令分发时，两版都追加 `--no-inproc`，另存报告。其他专项套件如 `stream-io`、`incremental` 和 `applet-data` 要单独运行，详见[边界测试说明](../../tests/compat-edge/README.md)。
 
 以下命令复跑 B04。第一行用同一候选做对照，检查测量波动。第二行需要事先将同一构建目标、编译器和优化参数编出的修改前二进制保存到 `target/flash-sh-prep-before.exe`。两条命令都会自动测三轮。后续运行可更换报告文件名以保留历次测量。
 
@@ -520,7 +522,7 @@ if ($LASTEXITCODE -ne 0) { throw '交互性能测量失败' }
 
 ### 10.4 Linux 参照
 
-在独立 Linux CI 中运行，无需在 Windows 安装 WSL。[CI 工作流](../.github/workflows/ci.yml)校验 GNU Bash 5.3 源码归档后构建参照，并设置 `REFERENCE_BASH`。本地 Linux 可按工作流的同样步骤设置该变量。复测时也应核对参照 PATH 中的工具版本，尤其是 gawk 和 coreutils。
+在独立 Linux CI 中运行，无需在 Windows 安装 WSL。[CI 工作流](../../.github/workflows/ci.yml)校验 GNU Bash 5.3 源码归档后构建参照，并设置 `REFERENCE_BASH`。本地 Linux 可按工作流的同样步骤设置该变量。复测时也应核对参照 PATH 中的工具版本，尤其是 gawk 和 coreutils。
 
 ```bash
 ref="${REFERENCE_BASH:?请先按 CI 工作流构建 GNU Bash 5.3}"
@@ -547,7 +549,7 @@ python3 tests/compat-edge/run.py target/release/flash-sh --ref "$ref" --suite st
 | 部分完成 | 保持复选框未选中，写明已通过的场景和剩余步骤 |
 | 遇到平台限制 | 附参照输出和 Windows 实测，记录退化行为、用户可见提示及下一次评估条件 |
 | 完成一项 | 勾选对应编号，补提交、测试和性能证据，更新页首「下一项」 |
-| 发布一个阶段 | 更新 [CHANGELOG](../CHANGELOG.md)、README、支持矩阵和基线。把延期项迁移到新编号并保留引用 |
+| 发布一个阶段 | 更新 [CHANGELOG](../../CHANGELOG.md)、README、支持矩阵和基线。把延期项迁移到新编号并保留引用 |
 
 ### 可复制的验收记录
 
@@ -568,4 +570,4 @@ python3 tests/compat-edge/run.py target/release/flash-sh --ref "$ref" --suite st
 
 - 语言与交互行为查 [GNU Bash 参考手册](https://www.gnu.org/software/bash/manual/bash.html) 中的 Bash Startup Files、Interactive Shells、Job Control 和 Command Line Editing。
 - Windows 输入与信号查 [Console Modes](https://learn.microsoft.com/en-us/windows/console/console-modes)、[GenerateConsoleCtrlEvent](https://learn.microsoft.com/en-us/windows/console/generateconsolectrlevent) 和 [Creating a Pseudoconsole Session](https://learn.microsoft.com/en-us/windows/console/creating-a-pseudoconsole-session)。
-- 仓库实现与历史取舍查[引擎说明](./原理说明-阶段1-引擎.md)、[性能与体积说明](./原理说明-阶段2-性能与体积.md)及[兼容性基线](./compat/README.md)。
+- 仓库实现与历史取舍查[引擎说明](https://github.com/matrixheaven/fsh/blob/a2b3e89e7ebddd89cac1a2270b2068196a9b964b/docs/原理说明-阶段1-引擎.md)、[性能与体积说明](https://github.com/matrixheaven/fsh/blob/a2b3e89e7ebddd89cac1a2270b2068196a9b964b/docs/原理说明-阶段2-性能与体积.md)及[兼容性基线](../compat/README.md)。

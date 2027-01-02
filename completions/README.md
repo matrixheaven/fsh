@@ -1,10 +1,12 @@
-# fsh 补全规则 v1
+# 内置补全与本地规则
+
+修改随 Shell 一起编译的规则时编辑本目录的 JSON。个人工具可使用下方的本地规则。需要通过目录分发时请转到[可选补全包](../catalog/README.md)。三种来源共用 v1 数据格式。
 
 [补全包、社区来源与离线迁移](PACKAGES.md) · [applet 清单](applets.json) · [Shell 入口](shell.json) · [外部命令](external.json) · [构建校验器](build.rs)
 
-交互 Tab 会检查 PATH 命中的程序。对可选工具，只有匹配配套镜像的入口才使用随附参数规则。未知实现回退到文件名，用户显式配置优先。`query` 与 `explain` 默认预览离线规则。要按本机来源筛选，请使用 `fsh --completions query --live --line 'gzip -S ' --json` 或 `fsh --completions explain gzip --live`。`recommend --details` 查看版本和限制。详见[迁移指南](../docs/PRODUCT-v2.7.md)。
+交互 Tab 会检查 PATH 命中的程序。对可选工具，只有匹配配套镜像的入口才使用随附参数规则。未知实现回退到文件名，用户显式配置优先。`query` 与 `explain` 默认预览离线规则。要按本机来源筛选，请使用 `fsh --completions query --live --line 'gzip -S ' --json` 或 `fsh --completions explain gzip --live`。`recommend --details` 查看版本和限制。详见[迁移指南](../docs/history/PRODUCT-v2.7.md)。
 
-三个 JSON 数组是唯一的内置规则源。每个对象可以单独保存为 UTF-8 JSON 文件进行离线预览。开发版用以下命令从仓库根目录核对结果。
+三个 JSON 数组是唯一的内置规则源。每个对象可以单独保存为 UTF-8 JSON 文件进行离线预览。用以下命令从仓库根目录核对结果。
 
 ```bash
 fsh --completions query --line 'git ch' --json
@@ -12,7 +14,7 @@ fsh --completions query --line 'git ch' --file completions/external.json --json
 fsh --completions query --line 'nproc --ignore=' --json
 ```
 
-`--file` 只读取显式指定的文件，限 64 KiB，必须包含匹配的规则。预览沿用内置来源标签以便逐字段对照。单条规则的预览只读文件。托管包另含 manifest，使用 [install](PACKAGES.md) 导入。作者工具和用户目录加载见 [S85–S86](../docs/ROADMAP-v2.4.md#local)。
+`--file` 只读取显式指定的文件，限 64 KiB，必须包含匹配的规则。预览沿用内置来源标签以便逐字段对照。单条规则的预览只读文件。托管包另含 manifest，使用 [install](PACKAGES.md) 导入。作者工具和用户目录加载见 [S85–S86](../docs/history/ROADMAP-v2.4.md#local)。
 
 ## 给自己的工具写补全
 
@@ -96,7 +98,7 @@ fsh --completions validate ~/.fsh/completions-generated/ship.json
 
 - **110 个外部工具共 96 条规则**。共享规则包括 zstd/unzstd/zstdcat、xz/unxz/lzma/unlzma、xzcat/lzcat、bzip2/bunzip2、 awk/gawk、cygpath/unixpath/winpath、dos2unix/unix2dos、grep/egrep/fgrep、md5sum/sha256sum/sha1sum/sha512sum。每个入口都对照工具仓的 components.json 和 tools.txt，检查选项集合、无效前缀 `--invalid-24` 和 `--` 后的回退。expr、yes 无建议开关。gzip 和 gunzip 分开维护。外部 jq 或其他外部工具实际被选中时，交互跳过同名 applet 规则。
 - **35 个 Shell 入口共 32 条规则**。fsh/flash-sh、declare/typeset 和 mapfile/readarray 各自共享。cd 保留目录过滤，help、set、shopt、complete 提供部分选项或名称。仅针对常用位置，未模拟完整的 Shell 语法或所有组合。
-- **18 个其他外部命令（tar 与 7z 规则已归入选装工具）**。原有十项参考环境如下，新增十项、版本证据和语法边界见[2.5 记录](../docs/COMPLETION-v2.5.md)。测试使用空 PATH，不启动这些工具。
+- **18 个其他外部命令（tar 与 7z 规则已归入选装工具）**。原有十项参考环境如下，新增十项、版本证据和语法边界见[2.5 记录](../docs/history/COMPLETION-v2.5.md)。测试使用空 PATH，不启动这些工具。
 
 | 工具 | 参考版本 | 已覆盖的代表位置 | 未覆盖示例 |
 |---|---|---|---|

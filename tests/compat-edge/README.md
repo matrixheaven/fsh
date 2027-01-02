@@ -1,11 +1,12 @@
-# flash-sh 边界差分测试
+# Bash 边界差分测试
+
+先按[开发指南](../../CONTRIBUTING.md)暂存工具并设置测试 PATH。验证 Shell 语法时区分解析差异和外部命令差异。报告中记录实际使用的 Shell、参照 Bash 与工具版本。
 
 独立于原 conformance，使用 Python 3.10+ 标准库。需要真正的 GNU Bash、参照端的常用 GNU 工具，以及已编译的 flash-sh。不要把会自转发的 `bash` 或 `sh` 当参照。Windows 默认使用 Git for Windows 的 Bash，Linux 默认使用 `/bin/bash`。在仓库根目录执行：
 
 ```powershell
-# Windows：用 GNU 工具链构建时的示例；也可以替换成部署的 exe 路径
-cargo +stable-x86_64-pc-windows-gnu build --release --locked --target-dir target/gnu
-$exe = 'target/gnu/release/flash-sh.exe'
+# Windows 默认安装布局
+$exe = 'tools/target/test-install/fsh.exe'
 python -X utf8 tests/compat-edge/run.py $exe --json target/edge-win.json
 python -X utf8 tests/compat-edge/standby.py $exe
 # 只测扩展集，或合并运行基线和扩展集

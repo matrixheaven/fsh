@@ -1,11 +1,10 @@
-# flash-sh 题目集（winsuite）
+# Windows 脚本与性能用例
 
-这是一套用来检查 **flash-sh**（Rust 写的 Bash 兼容 shell，给 DSH Windows 桌面端用）的题目。
-每道题是一小段 bash 脚本，标准答案由 Linux 上的 GNU bash 5.2 跑出来。
-在你的 Windows 电脑上让 flash-sh 把每道题再跑一遍，逐字节对答案，就知道它和真 bash 差多少；
-顺带还会跑一组性能题，跟 Git Bash（以及装了的话 Niubash、WSL bash）比快慢。
+每个用例包含一段 Bash 脚本及预期输出。基础答案由 Linux 上的 GNU Bash 5.2 生成。运行器按字节比较输出，也可与本机 Git Bash 等参照比较耗时。固定答案和本机参照分别记录。
 
-## 最快的用法
+源码检出时先按[开发指南](../CONTRIBUTING.md)准备程序和测试 PATH。以下说明适用于已经放入测试程序的独立套件。比较前确认命中的外部工具来自预期目录。
+
+## 运行套件
 
 1. 解压整个文件夹（`flash-sh.exe` 和 `run.cmd` 在同一层）。
 2. **双击 `run.cmd`**。

@@ -1,6 +1,10 @@
-# rsync · Windows 本地同步补丁
+# rsync · Windows 本地同步
 
-2027-01-02 · [S255](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) · Windows x64 独立选装，默认关闭。安装 `rsync.exe` 时同时安装 `rsync-source.tar.xz`，取消选择或卸载时一起移除未修改的文件。
+安装时勾选 `rsync`。Windows 程序为 `rsync.exe`。安装器同时维护配套源码 `rsync-source.tar.xz`。先用 `rsync -rtni src/ dst/` 预演。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S255](../../../docs/ROADMAP-v2.8.md#batch-8)
+
+## 使用与限制
 
 [oc-rsync 0.6.4](https://github.com/oferchen/rsync/tree/94226093b02650dde1e6f264dbfdf9f00716a078) 来自 Ofer Chen 和上游贡献者。fsh 维护者于 2027-01-02 修改本地复制、写入选择与提交逻辑。[补丁](windows-local.patch)及其中的上游代码遵循 [GPL-3.0-or-later](COPYING)，独立构建，不链接进 fsh。
 
@@ -10,7 +14,7 @@
 
 ## 构建与复测
 
-在 fsh-tools 根目录运行 `python -B tools/rsync/build.py`。需要 Python 3.11+、Git、Windows SDK、MSVC 和 stable Rust。脚本锁定上游提交，核对源码包与许可，应用 Windows 补丁，禁用 compress 与 protocol 默认的 zlib-ng，使用 flate2 的 miniz_oxide 后端。上游原始源码归档 [rsync-064.zip](rsync-064.zip) 与补丁、许可和构建脚本由 fsh-tools 统一维护。构建按 SHA-256 校验归档，解压后从 crates/branding 的相对位置定位工作区，无需另建或克隆仓库。离线模式还需要 Cargo 缓存。构建结果位于 `target/release/rsync.exe`，包版本由 fsh-tools 的 sources.json 决定。
+在仓库根目录运行 `python -B tools/commands/rsync/build.py`。需要 Python 3.11+、Git、Windows SDK、MSVC 和 stable Rust。脚本锁定上游提交，核对源码包与许可，应用 Windows 补丁，禁用 compress 与 protocol 默认的 zlib-ng，使用 flate2 的 miniz_oxide 后端。上游原始源码归档 [rsync-064.zip](rsync-064.zip) 与补丁、许可和构建脚本由 fsh-tools 统一维护。构建按 SHA-256 校验归档，解压后从 crates/branding 的相对位置定位工作区，无需另建或克隆仓库。离线模式还需要 Cargo 缓存。构建结果位于 `tools/target/release/rsync.exe`，包版本由 fsh-tools 的 sources.json 决定。
 
 ## Rebuild from installed source
 
@@ -26,4 +30,4 @@ cargo +stable rustc --locked --release --bin oc-rsync -- -C "link-arg=$PWD/rsync
 Copy-Item target/release/oc-rsync.exe target/release/rsync.exe
 ```
 
-在 fsh 主仓运行 `python -B -X utf8 tests/windows/sync28.py ../fsh-tools/target/release/rsync.exe`。仅使用隔离临时目录。远端同步、守护模式及 ACL 尚未验收。
+在 fsh 主仓运行 `python -B -X utf8 tests/windows/sync28.py tools/target/release/rsync.exe`。仅使用隔离临时目录。远端同步、守护模式及 ACL 尚未验收。

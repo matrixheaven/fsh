@@ -1,6 +1,6 @@
 # `unlzma`
 
-[S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) · [命令索引](../) · 可单选，默认关闭。
+[S242](../../../docs/ROADMAP-v2.8.md#batch-5) · [命令索引](../) · 可单选，默认关闭。
 
 `unlzma -k data.lzma`
 
@@ -8,4 +8,4 @@
 
 文件模式成功后删除输入。`-k` 保留，`-t` 检查，`-c` 输出到管道，`-f` 允许覆盖普通文件。管道出错时返回非零，已输出的字节无法撤回。
 
-fsh-tools 维护 [Rust 入口](../../src/applets/packed.rs)，未修改上游 crate。见[锁定版本与原仓库](../../sources.json)、[署名](../../NOTICE)和[许可全文](../../THIRD_PARTY_LICENSE_TEXTS.txt)。在全选暂存后运行 `python -B tests/optional28.py`，参见[回归样本](../../tests/compress28.py)与[Windows 实测](https://github.com/matrixheaven/fsh/blob/main/docs/compat/compression-v2.8.md)。
+fsh-tools 维护 [Rust 入口](../../src/applets/packed.rs)，未修改上游 crate。见[锁定版本与原仓库](../../sources.json)、[署名](../../NOTICE)和[许可全文](../../THIRD_PARTY_LICENSE_TEXTS.txt)。在全选暂存后运行 `python -B tools/tests/optional28.py`，参见[回归样本](../../tests/compress28.py)与[Windows 实测](../../../docs/compat/compression-v2.8.md)。

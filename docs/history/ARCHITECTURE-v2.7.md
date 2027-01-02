@@ -1,20 +1,22 @@
 # 2.7 第四批 · 两仓边界与 Windows 成本
 
-2027-01-01 · [进度](ROADMAP-v2.7.md#architecture) · [逐次样本与摘要](architecture-v2.7.json) · [安装与卸载](SETUP.md)
+> 历史记录 · 命令、仓库布局和数据按当时版本保留。当前入口见[文档索引](../README.md)。
+
+2027-01-01 · [进度](ROADMAP-v2.7.md#architecture) · [逐次样本与摘要](../architecture-v2.7.json) · [安装与卸载](../SETUP.md)
 
 **影响体积最大的选择是是否安装工具。** 在这台 Windows x64 机器上，只装核心占 2.83 MiB。精选 10 项和全选 71 项只差 8 KiB。保留默认全选，用户可以减少 PATH 中的同名命令，或把自己的工具目录放在 bin 前面。若目标是尽量节约空间，选择只装核心。
 
 ## S186–S187 · 独立构建和独立升级
 
-两仓以本地路径锁定 `fsh-runtime = "=0.1.0"`。各自提交 [runtime/](../runtime/) 与 Cargo.lock。共享范围为文件身份、日历与时区、区域排序、数字格式以及环境字符串拆分。更新时同步源码、核对版本与锁文件。[构建测量](../bench/architecture_build.py)对比两个归档的共享源码，发现漂移时中止测量。发布一个仓库无需在另一仓库上切分支。
+两仓以本地路径锁定 `fsh-runtime = "=0.1.0"`。各自提交 [runtime/](../../runtime/) 与 Cargo.lock。共享范围为文件身份、日历与时区、区域排序、数字格式以及环境字符串拆分。更新时同步源码、核对版本与锁文件。[构建测量](../../bench/architecture_build.py)对比两个归档的共享源码，发现漂移时中止测量。发布一个仓库无需在另一仓库上切分支。
 
 工具构建已移除对旧主库提交、交互编辑器、补全包和 Shell 求值器的依赖。普通工具直接按可执行文件名运行。需要解释脚本的操作仍会启动配套的 fsh。核心通过 PATH 选中命令后才核对配套镜像的文件身份，不提供隐藏的工具查找路径。
 
-[跨版本回归](../tests/windows/runtime_v27.py)通过新核心配新工具、新核心配第三批工具、第三批核心配新工具三组验证。比较了纽约夏令时切换前后 Shell printf 与 date 的输出、逗号小数与 C 区域、稳定数值排序、env、timeout、xargs 和管道。日志轮换测试先建立硬链接，再将打开的日志改名并放入等长、同修改时间的新文件。tail -F 需要读到旧行、新行和追加行，Shell 的 -ef 也要从同一文件变为不同文件。命令哈希失效、切换区域后的匹配缓存和项目缓存另由主仓回归覆盖。
+[跨版本回归](../../tests/windows/runtime_v27.py)通过新核心配新工具、新核心配第三批工具、第三批核心配新工具三组验证。比较了纽约夏令时切换前后 Shell printf 与 date 的输出、逗号小数与 C 区域、稳定数值排序、env、timeout、xargs 和管道。日志轮换测试先建立硬链接，再将打开的日志改名并放入等长、同修改时间的新文件。tail -F 需要读到旧行、新行和追加行，Shell 的 -ef 也要从同一文件变为不同文件。命令哈希失效、切换区域后的匹配缓存和项目缓存另由主仓回归覆盖。
 
 ## S188 · 补全只读取数据
 
-[JSON 模块](../src/runtime/json.rs)用 J 表示数据，输入先验证 UTF-8。规则和包元数据使用 parse_rule，拒绝重复键（含转义后重名）、NaN、Infinity、溢出指数、孤立代理项和尾随数据。规则深度预算 32，项目夹具 16，数组占一层，对象与待填的键合占两层。项目与内嵌目录使用 parse_fixture，保留原有数字范围处理。普通 jq 命令的解析与求值留在工具仓。
+[JSON 模块](../../src/runtime/json.rs)用 J 表示数据，输入先验证 UTF-8。规则和包元数据使用 parse_rule，拒绝重复键（含转义后重名）、NaN、Infinity、溢出指数、孤立代理项和尾随数据。规则深度预算 32，项目夹具 16，数组占一层，对象与待填的键合占两层。项目与内嵌目录使用 parse_fixture，保留原有数字范围处理。普通 jq 命令的解析与求值留在工具仓。
 
 本地规则读取上限 64 KiB，安装包内容上限 512 KiB，分别由入口检查。测试包含恰好达到上限、超出一字节和损坏的 UTF-8。核心未链接 jq 求值器，空 PATH 下 author、catalog、project、packages、query、depth、packed 通过。第三批曾给显式路径 ./jq 套用打包规则，现根据压缩目录的工具分组边界恢复保护，无需复制命令表。
 
@@ -26,8 +28,8 @@
 | [jq](https://github.com/matrixheaven/fsh-tools/tree/8f2ed1d/src/applets/jq) | 97 | data、parser、filter、eval、builtins、update、output、cli。原始数据快速解析仍有 6,436 行 |
 | [awk](https://github.com/matrixheaven/fsh-tools/tree/8f2ed1d/src/applets/awk) | 1,949 | syntax、values、arrays、records、fields、format、eval、execute、cli 等，CSV 随记录读取 |
 | [sed](https://github.com/matrixheaven/fsh-tools/tree/8f2ed1d/src/applets/sed) | 30 | compile、regex_engine、execute、stream、substitute、fast、in_place、cli |
-| [shell](../src/shell/) | 4,571 | state、source、cache、redirect、process、pipeline、commands、loops |
-| [builtins](../src/builtins/) | 637 | options、help、directories、environment、printing、conditions、input、commands、jobs |
+| [shell](../../src/shell/) | 4,571 | state、source、cache、redirect、process、pipeline、commands、loops |
+| [builtins](../../src/builtins/) | 637 | options、help、directories、environment、printing、conditions、input、commands、jobs |
 
 保留原调用入口。工具命令接收 argv、工作目录、继承环境和标准流，沿用各自解析器，返回退出码。快速路径只选择能处理的输入，Shell 不再解析工具参数。断管、信号与子进程收尾仍通过工具进程和系统句柄完成。拆分不承诺逐个函数最小化或所有文件都低于某个行数。
 
@@ -75,7 +77,7 @@ Windows x64 MSVC，rustc 1.100.1 (20ddd0171)，x86_64-pc-windows-msvc，静态 C
 
 ## 复跑
 
-需已缓存依赖，使用空的输出目录。将第三批两份发布程序放在 target/old 下，分别命名为 flash-sh.exe 和 fsh-tools.exe。旧版仅用于历史对照，构建当前版本无需取旧源码。先按 [安装说明](SETUP.md)准备 NSIS。
+需已缓存依赖，使用空的输出目录。将第三批两份发布程序放在 target/old 下，分别命名为 flash-sh.exe 和 fsh-tools.exe。旧版仅用于历史对照，构建当前版本无需取旧源码。先按 [安装说明](../SETUP.md)准备 NSIS。
 
 ~~~powershell
 python bench/architecture_build.py target/cost --core-ref 21b3fcf --tools-ref 8f2ed1d

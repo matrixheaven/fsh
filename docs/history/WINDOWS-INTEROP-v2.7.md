@@ -1,5 +1,7 @@
 # Windows 互操作 · Roadmap 2.7 第一批
 
+> 历史记录 · 命令、仓库布局和数据按当时版本保留。当前入口见[文档索引](../README.md)。
+
 适用于[第一批 S168–S173](ROADMAP-v2.7.md#windows) 的源码构建。路线图编号不代表已安装版本。修改前，Windows 上的 `grep | cut` 输出会留下 CR，原生 Python 读到 POSIX 格式的 PWD，只有 Windows PowerShell 5.1 时直接执行普通脚本返回 126。
 
 ## 直接执行 PowerShell 脚本

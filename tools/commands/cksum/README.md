@@ -1,6 +1,10 @@
-# `cksum`
+# cksum · 计算 CRC 和字节数
 
-[S229](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) · [命令索引](../) · 可选安装，默认关闭。
+安装时勾选 `cksum`。Windows 程序为 `fsh-checks.exe`。共享此程序的入口还有 [base32](../base32/)、[sha1sum](../sha1sum/)、[sha512sum](../sha512sum/)。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S229](../../../docs/ROADMAP-v2.8.md#batch-2)
+
+## 使用与限制
 
 对照空文件、二进制流和多文件的 CRC、长度、文件名与退出码，区别于普通 CRC32 输出。
 

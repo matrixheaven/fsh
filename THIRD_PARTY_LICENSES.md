@@ -3,7 +3,7 @@
 按各仓库 Cargo.lock 汇总，包括平台专用、构建时和可选依赖。实际链接范围用 cargo tree --locked -e normal --target 目标三元组 核对。
 constant_time_eq 采用 MIT-0，lzma-rust2 和 sevenz-rust2 采用 Apache-2.0，libbz2-rs-sys 采用 bzip2-1.0.6，Zstandard 和 Brotli 相关组件采用随包 BSD 条款，brotli 另附 MIT。其余选用 MIT 许可。encoding_rs 另附 WHATWG BSD-3-Clause。unicode-ident 另附 Unicode-3.0。见[完整声明](THIRD_PARTY_LICENSE_TEXTS.txt)。
 
-独立程序 less 710 使用 Less License，附带 regexp.c 声明。见[随包来源和许可](https://github.com/matrixheaven/fsh-tools/blob/main/tools/less/NOTICE)及安装目录 SOURCES.txt。
+独立程序 less 710 使用 Less License，附带 regexp.c 声明。见[随包来源和许可](https://github.com/matrixheaven/fsh/blob/main/tools/commands/less/NOTICE)及安装目录 SOURCES.txt。
 
 | crate | 版本 | 所属仓库 | 许可表达式 | 上游 |
 |---|---|---|---|---|

@@ -25,12 +25,6 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: matrixheaven/fsh-tools
-          ref: 93f90bae0053397eeb485b35ed07cb83c4b7d73d
-          path: target/fsh-tools
-          persist-credentials: false
 
       - name: Toolchain info
         run: |
@@ -163,12 +157,6 @@ jobs:
       GIT_BASH: C:\Program Files\Git\bin\bash.exe
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: matrixheaven/fsh-tools
-          ref: 93f90bae0053397eeb485b35ed07cb83c4b7d73d
-          path: target/fsh-tools
-          persist-credentials: false
 
       - name: Toolchain info
         run: |

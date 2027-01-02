@@ -1,6 +1,10 @@
-# `xxd`
+# xxd · 十六进制查看与还原
 
-[S238](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) · [命令索引](../) · 可选安装，默认关闭。
+安装时勾选 `xxd`。Windows 程序为 `xxd.exe`。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S238](../../../docs/ROADMAP-v2.8.md#batch-4)
+
+## 使用与限制
 
 `xxd -r -p data.hex data.bin`
 
@@ -8,4 +12,4 @@
 
 由 fsh-tools 维护的 [Rust 实现](../../src/extra/xxd.rs)，项目 MIT。Windows x64 独立程序 289,280 字节，可在安装器取消或将其他实现放到 PATH 前面。上游库均未修改，详见[锁定来源](../../sources.json)和[许可正文](../../THIRD_PARTY_LICENSE_TEXTS.txt)。
 
-全选暂存后运行 `python -B tests/optional28.py`，可追加 Git for Windows 的 usr/bin 目录。见[具体样本](../../tests/text28.py)和[实测、差异及版本](https://github.com/matrixheaven/fsh/blob/main/docs/compat/text-v2.8.md)。
+全选暂存后运行 `python -B tools/tests/optional28.py`，可追加 Git for Windows 的 usr/bin 目录。见[具体样本](../../tests/text28.py)和[实测、差异及版本](../../../docs/compat/text-v2.8.md)。

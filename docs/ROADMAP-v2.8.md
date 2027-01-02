@@ -1,8 +1,8 @@
 # Roadmap 2.8 · 可选工具、压缩归档与开源复用
 
-[路线图索引](ROADMAP.md) · [上版进度](ROADMAP-v2.7.md) · [工具目录](https://github.com/matrixheaven/fsh-tools/tree/main/tools) · [库与上游](https://github.com/matrixheaven/fsh-tools/tree/main/integrations) · [Windows 性能基线](compat/tools-windows-v2.7.md)
+[路线图索引](ROADMAP.md) · [上版进度](history/ROADMAP-v2.7.md) · [工具目录](../tools/commands/) · [库与上游](../tools/integrations) · [Windows 性能基线](compat/tools-windows-v2.7.md)
 
-**十批已推进，38/40 通过任务验收。** S256 未指定测试端点，S263 尚缺第二台 Windows 实机。系统 ConPTY 延迟超预算，暂缓发布。Windows 可装 111 个入口，默认 71 个，另有 40 个按需勾选。详见[第八至十批实测](compat/final-v2.8.md)和[逐入口清单](compat/delivery-v2.8.csv)。见[组件与小工具](compat/components-v2.8.md)、[系统工具与分页](compat/system-v2.8.md)、[文本工具](compat/text-v2.8.md)、[流式压缩](compat/compression-v2.8.md)、[归档](compat/archive-v2.8.md)及[更多压缩格式与组合工作流](compat/modern-compression-v2.8.md)。新增 41 个命令目录，其中 32 个主入口、9 个便捷别名。另有 6 个库评估目录。即使全部通过，112 也只表示可选择的入口总数，实际安装数量由用户决定。
+**十批已推进，38/40 通过任务验收。** S256 未指定测试端点，S263 尚缺第二台 Windows 实机。系统 ConPTY 延迟超预算，暂缓发布。Windows 可装 111 个入口，默认 71 个，另有 40 个按需勾选。详见[第八至十批实测](compat/final-v2.8.md)和[逐入口清单](compat/delivery-v2.8.csv)。见[组件与小工具](compat/components-v2.8.md)、[系统工具与分页](compat/system-v2.8.md)、[文本工具](compat/text-v2.8.md)、[流式压缩](compat/compression-v2.8.md)、[归档](compat/archive-v2.8.md)及[更多压缩格式与组合工作流](compat/modern-compression-v2.8.md)。新增 41 个命令目录，其中 32 个主入口、9 个便捷别名。另有 6 个库评估目录。Microsoft Edit 仅作外部程序评估，不计入安装项。
 
 目标是让用户只装需要的工具，能看见每项增加多少空间、代码来自哪里、当前会运行哪一个程序。例如只选 `tar` 就能解开 `.tar.xz`，不必同时安装编辑器、搜索工具或整个归档套件。始终通过 PATH 启动工具。保留仅 Shell 安装，不在 fsh 中加入工具包管理器。
 
@@ -36,7 +36,7 @@
 <a id="batch-1"></a>
 ## 第一批 · 让选装真正影响安装体积
 
-- [x] **S225　确定组件边界。** 现有 [71 个命令](https://github.com/matrixheaven/fsh-tools/blob/main/tools.txt)共用一个硬链接镜像。记录每个入口的提供者、载荷、依赖、平台与授权状态。先用测试夹具验证“共享镜像、独立程序、外部已装”三种来源。目录存在不等于开放安装。让新版测试从已交付清单读取入口，保留 [2.7 的 71 项基线](../tests/windows/product_v27.py)及[编码回归](../tests/windows/tool_encoding.py)。
+- [x] **S225　确定组件边界。** 现有 [71 个命令](../tools/tools.txt)共用一个硬链接镜像。记录每个入口的提供者、载荷、依赖、平台与授权状态。先用测试夹具验证“共享镜像、独立程序、外部已装”三种来源。目录存在不等于开放安装。让新版测试从已交付清单读取入口，保留 [2.7 的 71 项基线](../tests/windows/product_v27.py)及[编码回归](../tests/windows/tool_encoding.py)。
 - [x] **S226　更新安装选择页。** [setup.exe](../packaging/setup.nsi) 提供仅 Shell、现有工具、按组选装和全选。首次默认保留现有 71 项，新增组件由用户勾选，升级沿用原选择。展示提供者、版本、冲突、下载量及实际新增占用。安装包下载体积、解压后磁盘占用和共享硬链接分别计算。先做离线载荷，未包含的组件不自动联网。
 - [x] **S227　验证改选、卸载与降级。** 扩展[事务清单](../packaging/Install.cs)和[选择导出](../packaging/Get-Selection.ps1)。覆盖当前 950 字符选择串边界、旧版 `/TOOLS=`、未知名称、单选别名、共享依赖及最后一个入口移除。旧安装器不识别新清单时先提供安全回退。模拟文件占用、磁盘不足、安装中断及用户修改。`uninstall.exe` 只删除自管且未修改的文件，保留预装工具和原 PATH。
 - [x] **S228　让用户查到具体来源。** [许可生成器](../packaging/licenses.py)之外增加移植文件、资源数据库、外部程序和原生依赖记录。核实锁定版本和实际随包内容，安装后能从命令反查上游、使用的许可、修改和对应源码。用缺声明、摘要不符、源码提供方式缺失的反例验证打包检查。独立程序按原许可单独核对。
@@ -76,7 +76,7 @@ Windows x64 已开放选装。见[参数、来源、实测及回退](compat/syst
 
 Windows 已验证 10 个选装入口和 7 种只装别名的组合。见[兼容边界、三方测量与复跑](compat/compression-v2.8.md)。旧 LZMA 只支持单流，zcat 只读 gzip。gzip 保留 miniz_oxide。Linux 仅交叉检查。
 
-- [x] **S241　共用安全写入与流式测试。** 沿用 [gzip 文件保护](https://github.com/matrixheaven/fsh-tools/blob/main/src/applets/gzip.rs)的经验。逐格式核对 stdin、stdout、测试模式、保留源文件、强制覆盖和损坏退出码。文件写入先验证再提交，处理同文件、硬链接、断链、磁盘满与中断。管道已发字节无法撤回，失败必须返回非零并写 stderr。**待验**　磁盘满通过注入验证。断开的目录联接已测，文件符号链接受 WinError 1314 限制，有权限时复跑工具仓 tests/optional28.py。
+- [x] **S241　共用安全写入与流式测试。** 沿用 [gzip 文件保护](../tools/src/applets/gzip.rs)的经验。逐格式核对 stdin、stdout、测试模式、保留源文件、强制覆盖和损坏退出码。文件写入先验证再提交，处理同文件、硬链接、断链、磁盘满与中断。管道已发字节无法撤回，失败必须返回非零并写 stderr。**待验**　磁盘满通过注入验证。断开的目录联接已测，文件符号链接受 WinError 1314 限制，有权限时复跑工具仓 tests/optional28.py。
 - [x] **S242　xz、lzma。** 评估 lzma-rust2。分别验证 XZ 和旧 LZMA 格式的头、拼接支持、字典和内存上限、尾部损坏与上下游互读。同步验收 `unxz xzcat unlzma lzcat`，单选别名也可运行。
 - [x] **S243　bzip2。** 核对 bzip2-rs 的实际后端、特性与原生依赖。覆盖块大小、CRC、拼接、空输入、扩展名和错误恢复。`bunzip2 bzcat` 与主程序对应模式逐字节对照。
 - [x] **S244　zcat 与 gzip 后端。** 复用现有 gzip 解压能力，核对多成员、文件串接和断管。沿用 [zlib-rs 三方样本](compat/tools-windows-v2.7.md)，追加等压缩率比较、峰值内存、文件元数据和 `--rsyncable`。保留原实现作为基线，后端去留与 zcat 是否通过分别记录。
@@ -104,7 +104,7 @@ Windows 已验证 10 个选装入口和 7 种只装别名的组合。见[兼容�
 
 - [x] **S253　patch 预演。** 以既有 diff 输出、diffy 测试和 GNU patch 参考构造统一差异。验 `--dry-run -p0 -p1 -R`、缺末尾换行、CRLF、中文路径、新增与删除文件。拒绝越界路径，预演前后快照相同。 GNU patch 与 diffy 互证，UTF-8 统一差异。
 - [x] **S254　patch 写入。** 验证冲突、偏移、重复应用、反向应用、备份、拒绝文件及多文件中途失败。明确哪些更改已提交、可否恢复。对不兼容的补丁格式给出上游替代方案。 逐文件提交。第二个文件锁定时核对已提交路径并反向恢复。
-- [x] **S255　rsync 本地同步。** 先把 oc-rsync 作为独立程序评估，记录 GPL 许可、对应源码和实际程序名。验证尾斜杠、过滤规则、增量、只读目标、重解析点、时间精度和中断恢复。`--delete` 在隔离树先预演再执行，逐路径比对计划与结果。 oc-rsync 0.6.4 原版中断会暴露部分文件。[Windows 本地补丁](https://github.com/matrixheaven/fsh-tools/tree/93f90bae0053397eeb485b35ed07cb83c4b7d73d/tools/rsync)已通过新建、替换、并发创建和中断重跑。已选装交付，内含 GPL 许可及对应源码。
+- [x] **S255　rsync 本地同步。** 先把 oc-rsync 作为独立程序评估，记录 GPL 许可、对应源码和实际程序名。验证尾斜杠、过滤规则、增量、只读目标、重解析点、时间精度和中断恢复。`--delete` 在隔离树先预演再执行，逐路径比对计划与结果。 oc-rsync 0.6.4 原版中断会暴露部分文件。[Windows 本地补丁](../tools/commands/rsync)已通过新建、替换、并发创建和中断重跑。已选装交付，内含 GPL 许可及对应源码。
 - [ ] **S256　rsync 远端边界。** 仅使用明确指定的测试端点。核对 SSH 参数、空格路径、连接失败、断线重试、退出状态与凭据保护。远程传输、守护模式、Windows ACL 和链接语义逐项记录。缺环境的分支保留待验。不得在本地失败时擅自切换远程目标。 **待验**　未指定端点。未发起远端测试。独立程序保留上游网络功能，尚未验证。
 
 <a id="batch-9"></a>
@@ -119,8 +119,8 @@ Windows 已验证 10 个选装入口和 7 种只装别名的组合。见[兼容�
 ## 第十批 · 按同一版本验收
 
 - [x] **S261　兼容性和来源。** 从已开放清单生成命令、别名、帮助、补全和代码页矩阵。按入口记录自有、复用、独立、系统提供或暂缓。复跑 2.7 历史固定集，新增差分单独统计。抽查每个独立组件的版本、来源、许可和默认命令解析。 [111 个安装入口和 1 项系统程序](compat/delivery-v2.8.csv)，历史固定集未退化。
-- [x] **S262　性能与空间。** 同机交替顺序，每边预热后至少九轮，先核对输出，再报告中位、P95、峰值内存与样本。保留 8 KiB 和 16 MiB 对照，增加大目录、流式大文件和交互恢复。压缩同时记录耗时和结果大小。复用 [2.7 预算](ROADMAP-v2.7.md#release)，超过 5% 的非交互回退同机复测。 [原始样本及预算结论](compat/final-v2.8.md#performance)。测量完成，系统 ConPTY 仍超预算。
-- [ ] **S263　离线复装。** 用同一安装包在干净 Windows 环境验证仅核心、原 71 项、仅别名、部分组件、全选、升级、降级与卸载。核对用户文件、PATH、已有系统程序、共享 DLL 和失效缓存。第二台实机结果与同机沙盒分开记录，保留 [S217](ROADMAP-v2.7.md) 的独立证据。 **待验**　同机隔离复装通过。缺第二台干净 Windows，S217 证据保持独立。
+- [x] **S262　性能与空间。** 同机交替顺序，每边预热后至少九轮，先核对输出，再报告中位、P95、峰值内存与样本。保留 8 KiB 和 16 MiB 对照，增加大目录、流式大文件和交互恢复。压缩同时记录耗时和结果大小。复用 [2.7 预算](history/ROADMAP-v2.7.md#release)，超过 5% 的非交互回退同机复测。 [原始样本及预算结论](compat/final-v2.8.md#performance)。测量完成，系统 ConPTY 仍超预算。
+- [ ] **S263　离线复装。** 用同一安装包在干净 Windows 环境验证仅核心、原 71 项、仅别名、部分组件、全选、升级、降级与卸载。核对用户文件、PATH、已有系统程序、共享 DLL 和失效缓存。第二台实机结果与同机沙盒分开记录，保留 [S217](history/ROADMAP-v2.7.md) 的独立证据。 **待验**　同机隔离复装通过。缺第二台干净 Windows，S217 证据保持独立。
 - [x] **S264　交付清单。** 对照每个入口的 README、上游证据和二进制摘要，公布已验证范围、已知差异、待验项、选装方式与回退路径。列出实际安装数量、安装包大小及来源。未完成的能力不进入可选清单。版本升级、签名和公开发布另行决定。 [交付记录](compat/final-v2.8.md)。源码保持 2.7.0，未签名或发布。
 
 ## 每批收尾记录
@@ -129,13 +129,13 @@ Windows 已验证 10 个选装入口和 7 种只装别名的组合。见[兼容�
 |---|---|---|---|---|
 | 准备阶段 | 41 个命令目录、6 个库目录 | 各目录指向调研快照或说明待选 | 核对目录与任务映射，保留原 71 个安装入口 | 仅文档与占位，未引入可执行程序 |
 | 一 · S225–S228 | 71 默认、79 全选、单选、仅 Shell | [来源检查](../packaging/components.py)与安装目录 SOURCES.txt | [隔离安装](../tests/windows/setup.ps1)、旧版便携升级、16 个反例 | 升级保留选择，降级先导出再卸载。未测强制断电 |
-| 二 · S229–S232 | 编码、CRC、两项摘要、数值、制表、切分、文件长度 | [工具仓选型](https://github.com/matrixheaven/fsh-tools/tree/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/integrations) | 100 组 GNU 对照、362 个编码用例、六种脚本执行组合。三份新增程序共 1,690,112 字节 | 新增均默认关闭，重跑安装器即可取消 |
-| 三 · S233–S236 | Windows ps、df、free、上游 less 710 | [工具仓清单](https://github.com/matrixheaven/fsh-tools/blob/46e7f62d80abc755066dbe288d7d206163b536e2/sources.json)与安装目录 SOURCES.txt | [读数和终端回归](../tests/windows/system28.py)、378 个编码用例、83 项安装与卸载。新增程序共 820,736 字节 | 默认关闭，可按命令取消。真实 NTFS 配额待验 |
+| 二 · S229–S232 | 编码、CRC、两项摘要、数值、制表、切分、文件长度 | [当时的选型](https://github.com/matrixheaven/fsh-tools/tree/b49e49e25e0e247cce8b64b2c9c38e7a3037ce20/integrations) | 100 组 GNU 对照、362 个编码用例、六种脚本执行组合。三份新增程序共 1,690,112 字节 | 新增均默认关闭，重跑安装器即可取消 |
+| 三 · S233–S236 | Windows ps、df、free、上游 less 710 | [当时的清单](https://github.com/matrixheaven/fsh-tools/blob/46e7f62d80abc755066dbe288d7d206163b536e2/sources.json)与安装目录 SOURCES.txt | [读数和终端回归](../tests/windows/system28.py)、378 个编码用例、83 项安装与卸载。新增程序共 820,736 字节 | 默认关闭，可按命令取消。真实 NTFS 配额待验 |
 | 四 · S237–S240 | column、xxd、iconv、file | [锁定来源](https://github.com/matrixheaven/fsh-tools/blob/306722313d948a34704bf7f1d3c9e1dd208d310d/sources.json)与随包许可 | [Windows 验收](compat/text-v2.8.md)，394 个编码用例，87 项安装与卸载。四项共 1,297,920 字节 | 默认关闭。xxd 严格还原，iconv 四种编码，file 不带 magic 数据库 |
 | 五 · S241–S244 | XZ、LZMA、bzip2、zcat 共十项 | [工具来源](https://github.com/matrixheaven/fsh-tools/blob/b5e17d17bedaf67137c7e48cfcf136c37ecf5302/sources.json)与随包许可 | [165 次压缩检查及 Windows 验收](compat/compression-v2.8.md)，434 个编码用例，97 项安装与卸载。三份程序共 1,092,096 字节 | 默认关闭。两个共享组和一个独立程序，取消组内最后一项移除对应程序 |
 | 六 · S245–S248 | tar、zip、unzip、7z | [库版本与来源](https://github.com/matrixheaven/fsh-tools/blob/d8c1c1a0aa3757b590a69a4a8e5981688835bba9/sources.json)及随包许可 | [63 次归档检查与 Windows 互读](compat/archive-v2.8.md)，450 个编码用例，101 项安装与卸载 | 共享 965,120 字节，四项默认关闭。已装系统 tar 优先级由 PATH 决定 |
 | 七 · S249–S252 | zstd、unzstd、zstdcat、lz4、brotli、tar --zstd | [库版本与来源](https://github.com/matrixheaven/fsh-tools/blob/f77b7ab83f6f31c1cfcde0593281aa42257da0d2/sources.json)与随包许可 | [双向互读与安装成本](compat/modern-compression-v2.8.md)，470 个编码用例，106 项安装与卸载 | 五项默认关闭。tar 独立读写 .tar.zst，LZ4 与 Brotli 通过管道组合 |
-| 八 · S253–S256 | patch、oc-rsync 本地预演与同步 | [工具仓](https://github.com/matrixheaven/fsh-tools/tree/93f90bae0053397eeb485b35ed07cb83c4b7d73d/tools) | [补丁](../tests/windows/patch28.py)、[本地同步](../tests/windows/sync28.py) | patch 315,904 字节。rsync 可选装，远端待验 |
+| 八 · S253–S256 | patch、oc-rsync 本地预演与同步 | [工具仓](../tools/commands/) | [补丁](../tests/windows/patch28.py)、[本地同步](../tests/windows/sync28.py) | patch 315,904 字节。rsync 可选装，远端待验 |
 | 九 · S257–S260 | 系统 Edit，选装 rg、fd、bat | [锁定的上游和摘要](https://github.com/matrixheaven/fsh-tools/blob/1d5e49a2b2718630819f84f116a61b532b0197c5/upstream.json) | [独立程序回归](../tests/windows/independent28.py) | 保留系统和用户 PATH，三项默认关闭 |
 | 十 · S261–S264 | 111 个入口、22 份工具程序 | [交付清单](compat/delivery-v2.8.csv) | [490 个编码用例及历史性能和空间](compat/final-v2.8.md) | 本机隔离安装通过，第二台实机待验，暂缓发布 |
 

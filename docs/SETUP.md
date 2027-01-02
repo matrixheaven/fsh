@@ -22,7 +22,7 @@ fsh/
 
 | 选择 | 入口 | 文件 |
 |---|---|---|
-| 原有工具 | [71 项](https://github.com/matrixheaven/fsh-tools/blob/93f90bae0053397eeb485b35ed07cb83c4b7d73d/tools.txt) | fsh-tools.exe |
+| 原有工具 | [71 项](../tools/tools.txt) | fsh-tools.exe |
 | 编码与校验 | base32、cksum、sha1sum、sha512sum | fsh-checks.exe |
 | 数值、制表与切分 | numfmt、unexpand、csplit | fsh-text.exe |
 | 调整文件长度 | truncate | 独立 truncate.exe |
@@ -122,34 +122,32 @@ if ($setup.ExitCode) { throw "Setup failed ($($setup.ExitCode))" }
 
 ## 开发与复跑
 
-Windows x64 完整打包首次从上游 GitHub 下载 rg、fd 和 bat 的固定 ZIP。离线构建可预先按 [upstream.json](https://github.com/matrixheaven/fsh-tools/blob/93f90bae0053397eeb485b35ed07cb83c4b7d73d/upstream.json) 中的原名放入 `../fsh-tools/target/upstream/` 并设置 `$env:FSH_BUILD_OFFLINE=1`。缺包、归档或程序摘要不匹配、许可不匹配均会停止打包。完整构建另需 Python 3.11+、Git、stable Rust、MSVC 和 Windows SDK。[fsh-tools 中的 rsync](https://github.com/matrixheaven/fsh-tools/tree/93f90bae0053397eeb485b35ed07cb83c4b7d73d/tools/rsync)使用随工具仓提交的 `tools/rsync/rsync-064.zip` 和同目录补丁，构建时不再克隆上游或初始化仓库。离线构建仍需预热 Cargo 缓存。安装时无需网络。上游三份 EXE 保留原始字节，不用本地证书重签。
+Windows x64 完整打包首次从上游 GitHub 下载 rg、fd 和 bat 的固定 ZIP。离线构建可预先按 [upstream.json](../tools/upstream.json) 中的原名放入 `tools/target/upstream/` 并设置 `$env:FSH_BUILD_OFFLINE=1`。缺包、归档或程序摘要不匹配、许可不匹配均会停止打包。完整构建另需 Python 3.11+、Git、stable Rust、MSVC 和 Windows SDK。[fsh-tools 中的 rsync](../tools/commands/rsync)使用随仓库提交的 `tools/commands/rsync/rsync-064.zip` 和同目录补丁，构建时不再克隆上游或初始化仓库。离线构建仍需预热 Cargo 缓存。安装时无需网络。上游三份 EXE 保留原始字节，不用本地证书重签。
 
-需要 PowerShell 7、Rust、Windows SDK 的 rc.exe、Git、Python 3.12+、Visual Studio x64 C++ 工具（含 nmake 和 vswhere）、NSIS 3 和 .NET Framework 4.x 编译器。两仓各自携带 runtime/ 和 Cargo.lock。分别运行 cargo fetch --locked 缓存依赖后，可在任意独立目录运行 cargo build --release --locked --offline，无需 Git 历史。
+需要 PowerShell 7、Rust、Windows SDK 的 rc.exe、Git、Python 3.12+、Visual Studio x64 C++ 工具（含 nmake 和 vswhere）、NSIS 3 和 .NET Framework 4.x 编译器。根目录和 tools/ 共享 runtime/，独立锁定依赖。请在完整的 Git 检出中从根目录执行下列命令。仅构建 Shell 时见[开发指南](../CONTRIBUTING.md)。
 
 ~~~powershell
-git clone https://github.com/matrixheaven/fsh-tools.git ../fsh-tools
-git -C ../fsh-tools checkout 93f90bae0053397eeb485b35ed07cb83c4b7d73d
 python -B -X utf8 packaging/licenses.py --check
 pwsh -File packaging/build-setup.ps1
 pwsh -File tests/windows/setup.ps1
-python ../fsh-tools/build.py --stage-shell target/release/flash-sh.exe
-$env:FSH_TEST_BIN = (Resolve-Path ../fsh-tools/target/test-install/bin).Path
+python tools/build.py --stage-shell target/release/flash-sh.exe
+$env:FSH_TEST_BIN = (Resolve-Path tools/target/test-install/bin).Path
 $env:PATH = "$env:FSH_TEST_BIN;$env:PATH"
 cargo test --locked -j 2 --bin flash-sh --test compat_regressions --test applets_v26 --test workflow_v15 -- --test-threads=1
-python ../fsh-tools/build.py --test
+python tools/build.py --test
 python tests/jq/run.py target/release/flash-sh.exe --expected-only
 python tests/windows/interop_v23.py target/release/flash-sh.exe
 # 含可选工具的独立测试目录，不影响上面的 71 项基线
-python ../fsh-tools/build.py --all-tools --stage-shell target/release/flash-sh.exe
-python ../fsh-tools/tests/optional28.py "C:/Program Files/Git/usr/bin"
+python tools/build.py --all-tools --stage-shell target/release/flash-sh.exe
+python tools/tests/optional28.py "C:/Program Files/Git/usr/bin"
 python -B tests/windows/components28.py
 python -B -X utf8 tests/windows/system28.py
-python -B tests/windows/tool_encoding.py ../fsh-tools/target/test-all/fsh.exe --bin ../fsh-tools/target/test-all/bin --all-tools
+python -B tests/windows/tool_encoding.py tools/target/test-all/fsh.exe --bin tools/target/test-all/bin --all-tools
 # 独立 ConPTY 中分别使用 CP936 和 CP65001，核对中英文帮助、交互输出、错误及重定向
-python -B -X utf8 tests/windows/tool_encoding.py ../fsh-tools/target/test-install/fsh.exe --all-tools
+python -B -X utf8 tests/windows/tool_encoding.py tools/target/test-install/fsh.exe --all-tools
 ~~~
 
-若 makensis.exe 不在 PATH，向两个 PowerShell 脚本传入 `-MakeNSIS` 和完整路径。测试版安装器将注册表操作重定向到随机测试子键。默认构建不签名。NSIS 3.13 对 setup.exe 文件名报告 Windows 兼容性加载警告。发布前需复核签名和加载行为。见 [2.7 验收记录](ROADMAP-v2.7.md#resolver)。
+若 makensis.exe 不在 PATH，向两个 PowerShell 脚本传入 `-MakeNSIS` 和完整路径。测试版安装器将注册表操作重定向到随机测试子键。默认构建不签名。NSIS 3.13 对 setup.exe 文件名报告 Windows 兼容性加载警告。发布前需复核签名和加载行为。见 [2.7 验收记录](history/ROADMAP-v2.7.md#resolver)。
 
 ## 本地 Authenticode 签名
 

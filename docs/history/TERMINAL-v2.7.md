@@ -1,5 +1,7 @@
 # Windows 终端验收与延迟实测 · Roadmap 2.7
 
+> 历史记录 · 命令、仓库布局和数据按当时版本保留。当前入口见[文档索引](../README.md)。
+
 2027-01-01，Windows 11 26300 x64，Ryzen 7 9850X3D。此页对应 [S192–S195](ROADMAP-v2.7.md#terminal) 与 S223 的交互部分。版本号仍取自工程，以下使用 SHA-256 锁定测试文件。未跑 CI。
 
 **结论**　保留逐键尺寸与漂移检查、异常后完整重绘、补全索引按内容复用。两种 ConPTY 的缩放和编辑结果均通过。Windows Terminal 热菜单筛选 P95 为 13.595 ms。VS Code 为 42.102 ms，超过 30 ms 目标。系统 ConPTY 的按键和多档补全也超出 5 ms。现阶段保留默认的单文件核心和可关闭的现代交互，暂不宣布延迟达标，不随包分发独立宿主。
@@ -18,9 +20,9 @@
 |---|---|---|---|
 | 系统 ConPTY | 控制台缓冲、VT 管道，无 GUI 字体 | 480 次缩放、Unicode 三轮、菜单与逐帧光标、原生 argv | 只注入提交后的 UTF-16，管道无法证明真实可见延迟 |
 | 微软独立版 ConPTY | 同上，使用 OxideTerm 配套文件，两份 Microsoft Corporation 签名均有效 | 同样 480 次和三轮。12 列家庭 Emoji 在此占 2 列，在系统版占 11 列 | 部分组合字符在屏幕字符接口中会变成替代字符，另查 VT 原文。未测 OxideTerm GUI |
-| [经典控制台](compat/logs/terminal-v27/classic.json) | 直接分配经典控制台，conhost.exe 10.0.26100.10248，新宋体 8 × 16 | 八项交接与模式恢复，另用真实中文输入法两次上屏 | 未量候选窗位置、物理键盘或像素时延 |
-| [Windows Terminal 1.25.3551.0](compat/logs/terminal-v27/wt.json) | 本机现用配置，前端字体未读取。测试窗口像素采样 | 八项交接、菜单选择、过滤、取消和截图 | 未测此 GUI 的输入法预编辑或所有字体 |
-| [VS Code 1.151.1](compat/logs/terminal-v27/vscode.json) | 临时配置，Consolas 15。测试窗口像素采样 | 同上，测试后独立进程退出 | 首次显示和过滤尾部较慢，未测此 GUI 的输入法预编辑 |
+| [经典控制台](../compat/logs/terminal-v27/classic.json) | 直接分配经典控制台，conhost.exe 10.0.26100.10248，新宋体 8 × 16 | 八项交接与模式恢复，另用真实中文输入法两次上屏 | 未量候选窗位置、物理键盘或像素时延 |
+| [Windows Terminal 1.25.3551.0](../compat/logs/terminal-v27/wt.json) | 本机现用配置，前端字体未读取。测试窗口像素采样 | 八项交接、菜单选择、过滤、取消和截图 | 未测此 GUI 的输入法预编辑或所有字体 |
+| [VS Code 1.151.1](../compat/logs/terminal-v27/vscode.json) | 临时配置，Consolas 15。测试窗口像素采样 | 同上，测试后独立进程退出 | 首次显示和过滤尾部较慢，未测此 GUI 的输入法预编辑 |
 
 经典控制台、WT、VS Code 分别复核 `read`、原生输入、备用屏幕、嵌套 fsh、编辑器恢复、前台 Ctrl+C、Python REPL 中断后原 PID 和变量保留、Python 单次执行中断返回 130。输入模式均从 `0x1f7` 恢复到 `0x1f7`。GUI 报告中的 `console_font` 是伪控制台 API 返回的逻辑字体，实际渲染由前端决定。
 
@@ -28,12 +30,12 @@
 
 ### 操作结果与恢复
 
-- [2.4](../tests/windows/completion_v24.py) 用真实 argv 检查 `git -C '项目 A\' che│out '尾 部\'` 的前后文与尾部反斜杠，竖线表示光标。[2.5](../tests/windows/completion_v25.py) 在两宿主中用 19 项 `cargo` 菜单连续按 20 次 Tab、Shift+Tab、Esc、确认和撤销，核对 `update` 或空参数。固定 `whoami` 历史逐帧检查 `who` 后的建议、连续退格和左移。
-- [缩放](../tests/windows/resize_stress.py) 每宿主各三轮，每轮默认与关闭各 80 次。含底行菜单、跨页、迅速缩放还原、无事件漂移、上下哨兵、空白、光标、中文与组合字符实际输出。[Unicode](../tests/windows/unicode_console.py) 检查 18→12→22 列、彩色 PS2、换行、组合字符和 Emoji。另有异步菜单、后台输出和作业通知用例。
+- [2.4](../../tests/windows/completion_v24.py) 用真实 argv 检查 `git -C '项目 A\' che│out '尾 部\'` 的前后文与尾部反斜杠，竖线表示光标。[2.5](../../tests/windows/completion_v25.py) 在两宿主中用 19 项 `cargo` 菜单连续按 20 次 Tab、Shift+Tab、Esc、确认和撤销，核对 `update` 或空参数。固定 `whoami` 历史逐帧检查 `who` 后的建议、连续退格和左移。
+- [缩放](../../tests/windows/resize_stress.py) 每宿主各三轮，每轮默认与关闭各 80 次。含底行菜单、跨页、迅速缩放还原、无事件漂移、上下哨兵、空白、光标、中文与组合字符实际输出。[Unicode](../../tests/windows/unicode_console.py) 检查 18→12→22 列、彩色 PS2、换行、组合字符和 Emoji。另有异步菜单、后台输出和作业通知用例。
 - 首次读取几何信息失败即丢弃布局，即便重试回到相同宽度也要重排。连续失败时保留输入，恢复后整区绘制。写入后测量失败或尺寸改变时禁用旧坐标，结束行前复核。无法探测外部应用改字后又把光标放回原位的情形。
 - 真实输入法另在专用可见经典控制台中测试。确认测试窗处于前台，使用系统 zh-Hans-CN 输入法，在 `printf '%s' '…' > sample` 引号内输入 `nihao` 加空格。两次结果均为 `你好`（UTF-8 `e4 bd a0 e5 a5 bd`），恢复原转换模式。只记录实际提交结果，不保留全桌面图片。复跑时使用独立控制台和临时目录，手动选词核对字节。
-- [项目补全](../tests/windows/project_v24.py) 对编辑、移动、Esc、Ctrl+C 分别持有提供程序与其子进程的句柄，取消后两者均在 18.636 ms 内退出，独立哨兵仍存活。默认外部查询超时 300 ms。失败、过量输出、慢程序、空项目与损坏清单另测。没有将不显示结果的等待时间当成首帧。
-- 工具拆分后，`sleep.exe` 是外部进程。协作作业改用阻塞的 `read`，显式 STOP/TSTP 分别返回 147/148，检查恢复后真实输入、Ctrl+C、HUP 和退出。原生后台程序无法交出键盘时仍给出诊断。Windows 行输入可能将 Ctrl+Z 读成字面字符，旧内置 sleep 专属快捷暂停未覆盖，不能据此承诺支持。详见[回归记录](compat/logs/terminal-v27/regressions.json)。
+- [项目补全](../../tests/windows/project_v24.py) 对编辑、移动、Esc、Ctrl+C 分别持有提供程序与其子进程的句柄，取消后两者均在 18.636 ms 内退出，独立哨兵仍存活。默认外部查询超时 300 ms。失败、过量输出、慢程序、空项目与损坏清单另测。没有将不显示结果的等待时间当成首帧。
+- 工具拆分后，`sleep.exe` 是外部进程。协作作业改用阻塞的 `read`，显式 STOP/TSTP 分别返回 147/148，检查恢复后真实输入、Ctrl+C、HUP 和退出。原生后台程序无法交出键盘时仍给出诊断。Windows 行输入可能将 Ctrl+Z 读成字面字符，旧内置 sleep 专属快捷暂停未覆盖，不能据此承诺支持。详见[回归记录](../compat/logs/terminal-v27/regressions.json)。
 
 ### 菜单可见时间
 
@@ -44,11 +46,11 @@
 | Windows Terminal | 10.34/10.94/11.22/11.22 | 13.85/20.00/20.29/20.29 | 7.16/13.60/13.96/13.96 | 13.71/14.29/14.89/14.89 |
 | VS Code | 30.93/38.48/40.62/40.62 | 28.13/42.29/47.84/47.84 | 27.92/42.10/42.55/42.55 | 27.74/41.65/54.81/54.81 |
 
-[WT 三次 Tab](compat/logs/terminal-v27/wt-menu.png) · [WT 取消](compat/logs/terminal-v27/wt-cancel.png) · [VS Code 三次 Tab](compat/logs/terminal-v27/vscode-menu.png) · [VS Code 取消](compat/logs/terminal-v27/vscode-cancel.png)。两边均只有一个菜单，第三项 build 选中，取消后原输入保留。帧证据与计时分开采集。
+[WT 三次 Tab](../compat/logs/terminal-v27/wt-menu.png) · [WT 取消](../compat/logs/terminal-v27/wt-cancel.png) · [VS Code 三次 Tab](../compat/logs/terminal-v27/vscode-menu.png) · [VS Code 取消](../compat/logs/terminal-v27/vscode-cancel.png)。两边均只有一个菜单，第三项 build 选中，取消后原输入保留。帧证据与计时分开采集。
 
 ## 交错对照
 
-[原始微秒样本](compat/logs/terminal-v27/matrix.json.gz)与[各档汇总](compat/logs/terminal-v27/summary.json)按宿主和包数独立保存。每组对照与候选交替三轮，顺序 AB、BA、AB。每轮每一侧首屏预热 3 次再测 21 次，普通按键 1,000 次，首次 Tab 另列，其后静态 1,000 次。每次改写小型 package.json 并换独有键，再立即重复同一键，冷、热各 100 次。另测菜单筛选 100 次和隔离空闲会话 60 秒。关闭档只测文件名回退。10、40、200 档取本地 catalog-2 的实际规则，按文件名排序装入临时 file 来源索引，500 档全为合成规则。静态查询先核对实际命中来源。
+[原始微秒样本](../compat/logs/terminal-v27/matrix.json.gz)与[各档汇总](../compat/logs/terminal-v27/summary.json)按宿主和包数独立保存。每组对照与候选交替三轮，顺序 AB、BA、AB。每轮每一侧首屏预热 3 次再测 21 次，普通按键 1,000 次，首次 Tab 另列，其后静态 1,000 次。每次改写小型 package.json 并换独有键，再立即重复同一键，冷、热各 100 次。另测菜单筛选 100 次和隔离空闲会话 60 秒。关闭档只测文件名回退。10、40、200 档取本地 catalog-2 的实际规则，按文件名排序装入临时 file 来源索引，500 档全为合成规则。静态查询先核对实际命中来源。
 
 各组并发运行，系统 6 个、独立 3 个工作进程，期间也在本机执行回归，存在资源竞争。空闲会话与采样会话独立，CPU 只计空闲 fsh 进程。时间止于管道出现目标文字。P50 用中位数，P95/P99 取最近秩，合并同档同侧三轮原样本，不平均各轮百分位。下表展示对照→候选，时间单位 ms，首屏与工作集取 P50，CPU 取候选三轮最大增量，其余取 P95。
 
@@ -71,7 +73,7 @@
 
 ### 首屏复核
 
-并发下系统版六档首屏中位为 34.96–36.95 ms，全部超过 30 ms。独立版关闭档和 200 包档相对对照超过 1 ms 增量预算。[串行复测](compat/logs/terminal-v27/startup.json.gz)改用一次一个启动任务，仍然每档三轮、每侧每轮 3 次预热与 21 次采样。表内为首屏 P50，单位 ms。串行复测的候选首屏中位均未超过 30 ms，较对照最多增加约 0.49 ms。这项复测保留了并发测试中的高延迟记录。无法保证繁忙主机也能达标。
+并发下系统版六档首屏中位为 34.96–36.95 ms，全部超过 30 ms。独立版关闭档和 200 包档相对对照超过 1 ms 增量预算。[串行复测](../compat/logs/terminal-v27/startup.json.gz)改用一次一个启动任务，仍然每档三轮、每侧每轮 3 次预热与 21 次采样。表内为首屏 P50，单位 ms。串行复测的候选首屏中位均未超过 30 ms，较对照最多增加约 0.49 ms。这项复测保留了并发测试中的高延迟记录。无法保证繁忙主机也能达标。
 
 | 宿主 | 关闭 | 内置 | 10 | 40 | 200 | 500 |
 |---|---|---|---|---|---|---|
@@ -101,7 +103,7 @@
 
 ### 单次基准与最小回显
 
-[系统样本](compat/logs/terminal-v27/single-system.json.gz)和[独立样本](compat/logs/terminal-v27/single-standalone.json.gz)来自另一轮默认设置的单会话基准，期间本机仍有其他回归。两侧各测 21 次首屏、1,000 次普通按键、1,000 次 Win32 最小回显和 60 秒空闲。
+[系统样本](../compat/logs/terminal-v27/single-system.json.gz)和[独立样本](../compat/logs/terminal-v27/single-standalone.json.gz)来自另一轮默认设置的单会话基准，期间本机仍有其他回归。两侧各测 21 次首屏、1,000 次普通按键、1,000 次 Win32 最小回显和 60 秒空闲。
 
 | 宿主 | 首屏中位 ms | fsh 按键 P95 ms | 最小回显 P95 ms | 空闲工作集 MiB | CPU 增量 ms |
 |---|---:|---:|---:|---:|---:|
@@ -112,12 +114,12 @@
 
 | 宿主 | 首屏缓冲 P50 | 首屏管道 P50 | 按键缓冲 P95 | 按键管道 P95 |
 |---|---:|---:|---:|---:|
-| [系统](compat/logs/terminal-v27/delivery-system.json.gz) | 7.563 | 23.046 | 0.583 | 16.043 |
-| [独立](compat/logs/terminal-v27/delivery-standalone.json.gz) | 8.591 | 8.627 | 0.267 | 0.261 |
+| [系统](../compat/logs/terminal-v27/delivery-system.json.gz) | 7.563 | 23.046 | 0.583 | 16.043 |
+| [独立](../compat/logs/terminal-v27/delivery-standalone.json.gz) | 8.591 | 8.627 | 0.267 | 0.261 |
 
 系统宿主中，缓冲已变更但管道仍需等一轮输出。最小回显同样超过按键预算。独立版单会话对照明显更快，仍需结合各段计算时间和交错数据判断。普通按键与项目查询需要分开处理。缩短宿主刷新无法消除查找、解析和文件读取开销。
 
-[临时分析构建](../bench/editor_phases.py)在临时目录复制源码，按 release 参数离线编译。运行时只记录各段墙钟时间，不收集输入字符串，退出后统一写盘。每档每宿主 100 次 Tab，另测空 package.json 对象与无效 JSON。输入处理从已解码的按键分派开始，包含同步绘制或提交后台任务，几何和写出独立按调用计时，候选计算是 `completion::find`，不含工作线程排队时间。范围可能嵌套，不可相加。以下是 P95 毫秒，分析构建与正式样本分开，[原始纳秒样本与分析构建摘要](compat/logs/terminal-v27/phases.json.gz)。
+[临时分析构建](../../bench/editor_phases.py)在临时目录复制源码，按 release 参数离线编译。运行时只记录各段墙钟时间，不收集输入字符串，退出后统一写盘。每档每宿主 100 次 Tab，另测空 package.json 对象与无效 JSON。输入处理从已解码的按键分派开始，包含同步绘制或提交后台任务，几何和写出独立按调用计时，候选计算是 `completion::find`，不含工作线程排队时间。范围可能嵌套，不可相加。以下是 P95 毫秒，分析构建与正式样本分开，[原始纳秒样本与分析构建摘要](../compat/logs/terminal-v27/phases.json.gz)。
 
 | 宿主 | 档位 | 输入处理 | 几何查询 | 写出 | 候选计算 |
 |---|---|---|---|---|---|

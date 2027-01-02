@@ -1,6 +1,10 @@
-# `base32`
+# base32 · Base32 编解码
 
-[S229](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-2) · [命令索引](../) · 可选安装，默认关闭。
+安装时勾选 `base32`。Windows 程序为 `fsh-checks.exe`。共享此程序的入口还有 [cksum](../cksum/)、[sha1sum](../sha1sum/)、[sha512sum](../sha512sum/)。
+
+[命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S229](../../../docs/ROADMAP-v2.8.md#batch-2)
+
+## 使用与限制
 
 编码任意字节，解码后逐字节一致。覆盖填充、换行宽度、非法字符与断管。
 

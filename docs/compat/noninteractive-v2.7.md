@@ -1,6 +1,6 @@
 # S223 · Windows 非交互性能
 
-[验收预算](../ROADMAP-v2.7.md#release) · [逐轮原始样本、分位数与 SHA-256](noninteractive-v2.7.json) · [复跑程序](../../bench/noninteractive_v27.py)
+[验收预算](../history/ROADMAP-v2.7.md#release) · [逐轮原始样本、分位数与 SHA-256](noninteractive-v2.7.json) · [复跑程序](../../bench/noninteractive_v27.py)
 
 2027-01-01，Windows-11-10.0.26300-SP0，AMD Ryzen 7 9850X3D，Python 3.12.10。第四批核心和工具镜像 `49d80bab33d23aad` / `102b0e952a53b2d4` 对比候选 `6b0e4960f91b842e` / `1fa09e5999d9e420`。两边都使用拆分后的独立进程。测试使用匿名管道，不进入交互编辑器。补全包数量、终端宿主、首屏、按键和空闲另测。
 
