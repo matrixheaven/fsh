@@ -87,7 +87,30 @@ fsh 和配套工具向 Windows 控制台输出中文时使用 Unicode，无需�
 
 若某条命令仍显示乱码，在 fsh 里用 `type -a jq diff` 这类命令核对实际路径。PATH 中排在前面的其他程序按自身规则输出。更新后重新启动 fsh 即可加载新核心。
 
-## 卸载和改选
+<a id="maintenance"></a>
+
+## 修复、改选和卸载
+
+从 2.8.1 起，双击安装目录的 `uninstall.exe` 会先显示维护窗口。关闭正在使用的 fsh 和工具，再选择操作。
+
+| 操作 | 结果 |
+| --- | --- |
+| 修复 | 从安装包重装清单内的组件，补回缺失的 Shell、工具、链接和随附文件。保留原选择。遇到手动修改的受管文件会停止，请先备份并移开冲突文件 |
+| 修改工具 | 打开安装器的组件页，原有选择已勾选。取消勾选会移除对应工具，新增勾选会保留其他工具 |
+| 选择其他安装包 | 选择可信的同版或新版 setup.exe，默认进入修改工具。使用新版时会一并升级 Shell 和所选工具。仓库中新加入的工具须先打进安装包 |
+| 卸载 | 进入原有卸载确认页。取消维护不会改变安装 |
+
+普通安装在当前用户注册表中保存原安装包路径和 SHA-256，不额外复制整个安装包。原包被移动、替换或是便携安装时，请手动定位可信安装包。维护过程不自动联网。若卸载器本身丢失，用 setup.exe 在原目录重装，保持原安装模式。若 `.fsh-install` 丢失，先备份旧目录，在空目录重新安装，避免误认文件归属。
+
+~~~powershell
+$maint = "$env:LOCALAPPDATA\Programs\fsh\uninstall.exe"
+Start-Process $maint -Wait -ArgumentList '/REPAIR'
+Start-Process $maint -Wait -ArgumentList '/MODIFY'
+Start-Process $maint -Wait -ArgumentList '/S /REPAIR /ADD=tar,rg'
+Start-Process $maint -Wait -ArgumentList '/S /REPAIR /ADD=all /SETUP="D:\Downloads\fsh new\setup.exe"'
+~~~
+
+`/ADD=` 只增选。静默修复必须带 `/REPAIR` 或 `/ADD=`，单独的 `/S` 表示卸载。NSIS 会从临时目录重启卸载器，自动化调用需等待子进程并核对目标文件。
 
 关闭运行中的 Shell 和工具，从 Windows 设置 → 应用 → 已安装的应用 → fsh → 卸载，或直接运行安装目录中的 `uninstall.exe`。保留 `.fsh-install` 直到卸载完成。卸载会核对文件摘要，保留用户编辑或新增的文件及已有 PATH 项。历史、启动配置和补全包独立保留。文件占用时请关闭相关进程再重试。
 

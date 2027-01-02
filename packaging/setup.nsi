@@ -31,6 +31,7 @@ Var bundle
 !include Sections.nsh
 !define MUI_COMPONENTSPAGE_NODESC
 !define MUI_COMPONENTSPAGE_TEXT_TOP "$(pick)"
+!define MUI_PAGE_CUSTOMFUNCTION_PRE CheckMaintenance
 !insertmacro MUI_PAGE_DIRECTORY
 !define MUI_PAGE_CUSTOMFUNCTION_PRE RestoreSelection
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShowSize
@@ -98,6 +99,15 @@ InstType "$(standard)"
 InstType "$(shellOnly)"
 InstType "$(allTools)"
 
+Function CheckMaintenance
+  ${GetParameters} $params
+  ClearErrors
+  ${GetOptions} $params "/MAINTAIN" $0
+  ${IfNot} ${Errors}
+    Abort
+  ${EndIf}
+FunctionEnd
+
 Section "fsh.exe"
   SectionIn 1 2 3 RO
   InitPluginsDir
@@ -117,6 +127,16 @@ Section "fsh.exe"
   ${GetOptions} $params "/PORTABLE" $0
   ${IfNot} ${Errors}
     StrCpy $mode "portable"
+  ${EndIf}
+  ClearErrors
+  ${GetOptions} $params "/MAINTAIN" $0
+  ${IfNot} ${Errors}
+    StrCpy $mode "maintain"
+  ${EndIf}
+  ClearErrors
+  ${GetOptions} $params "/ADD=" $0
+  ${IfNot} ${Errors}
+    StrCpy $selected "+$0"
   ${EndIf}
   ClearErrors
   ${GetOptions} $params "/TOOLS=" $0
@@ -146,7 +166,7 @@ SectionEnd
   File Install.exe
   File tools.txt
   File payloads.txt
-  nsExec::ExecToStack '"$PLUGINSDIR\Install.exe" ${action} "$INSTDIR" "$selected" "$mode"'
+  nsExec::ExecToStack '"$PLUGINSDIR\Install.exe" ${action} "$INSTDIR" "$selected" "$mode" "$EXEPATH"'
   Pop $0
   Pop $1
   ${If} $0 != 0
@@ -217,6 +237,25 @@ Section -Install
   WriteUninstaller "$PLUGINSDIR\uninstall.exe"
   !insertmacro Run install
 SectionEnd
+
+Function un.onInit
+  ${GetParameters} $params
+  ; Preserve unattended removal. Never fall through to removal on a maintenance error.
+  StrCmpS $params "/S" done
+  InitPluginsDir
+  SetOutPath "$PLUGINSDIR"
+  File Install.exe
+  ClearErrors
+  ExecWait '"$PLUGINSDIR\Install.exe" maintain "$INSTDIR" $params' $0
+  IfErrors failed
+  StrCmp $0 10 done
+  SetErrorLevel $0
+  Quit
+  failed:
+  SetErrorLevel 1
+  Quit
+  done:
+FunctionEnd
 
 Section "Uninstall"
   InitPluginsDir

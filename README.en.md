@@ -4,7 +4,7 @@
 
 fsh is a Windows-native shell for interactive sessions, Bash-style scripts and single-request standby workers. The shell runs from a single executable. External commands follow PATH order, so an earlier installation of awk or jq takes precedence.
 
-**Source version 2.8.0** still awaits remote sync and second-machine Windows checks. System ConPTY latency exceeds the project targets. See the [test report](docs/compat/final-v2.8.md) before deploying a build.
+**Source version 2.8.1** still awaits remote sync and second-machine Windows checks. System ConPTY latency exceeds the project targets. See the [test report](docs/compat/final-v2.8.md) before deploying a build.
 
 ## Try it
 
@@ -25,7 +25,7 @@ Inside fsh, type `cargo ` and press Tab. Run `type -a awk` to check which execut
 * **Default** adds [71 command names](tools/tools.txt). Check individual help for supported options.
 * **Custom** offers [40 additional commands](tools/commands/README.md), including tar, rg and a locally patched rsync. A full installation exposes 111 names. Related names can share one program via hard links.
 
-Run setup again to change the selection. Use `uninstall.exe` in the installation directory to remove managed files. Keep the matching source archive with [rsync](tools/commands/rsync/README.md) when redistributing it.
+Open `uninstall.exe` to repair missing files, change the tool selection or uninstall. Choose a trusted newer `setup.exe` to add commands introduced in later versions. Keep the matching source archive with [rsync](tools/commands/rsync/README.md) when redistributing it.
 
 ## Build from one checkout
 

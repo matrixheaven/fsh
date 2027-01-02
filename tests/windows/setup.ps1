@@ -12,6 +12,12 @@ function Invoke-Setup([string]$flags = "", [int]$expected = 0) {
     $p = Start-Process "$stage\setup.exe" -ArgumentList "/S $flags /D=$dir" -WindowStyle Hidden -Wait -PassThru
     Assert-Result ($p.ExitCode -eq $expected) "setup $flags returned $($p.ExitCode)"
 }
+function Invoke-Maintenance([string]$options) {
+    # NSIS relaunches uninstall.exe from TEMP. Check the resulting files as
+    # well as the bootstrap process, whose status alone is not authoritative.
+    $p = Start-Process -FilePath "$dir\uninstall.exe" -ArgumentList "/S $options" -WindowStyle Hidden -Wait -PassThru
+    Assert-Result (Test-Path "$dir\.fsh-install") "maintenance removed the installation $options"
+}
 function Invoke-Uninstall {
     $p = Start-Process "$dir\uninstall.exe" -ArgumentList "/S" -WindowStyle Hidden -Wait -PassThru
     Assert-Result ($p.ExitCode -eq 0) "uninstaller failed"
@@ -99,6 +105,30 @@ timeout 3 awk 'BEGIN{print "timeout"}'
     Assert-Result ((Read-TestPath) -ceq "$initial;$dir;$dir\bin") 'duplicate PATH'
     $choice = & "$repo\packaging\Get-Selection.ps1" $dir
     Assert-Result ($choice -ceq 'awk,sed') 'export partial selection'
+    $settings = Get-ItemProperty "$key\Apps"
+    Assert-Result ($settings.ModifyPath -like '*/MODIFY' -and $settings.NoModify -eq 0 -and
+        $settings.SetupPath -eq "$stage\setup.exe") 'missing maintenance registration'
+    $expected = (Get-FileHash "$dir\fsh.exe").Hash
+    Remove-Item -LiteralPath "$dir\fsh.exe","$dir\bin\awk.exe","$dir\commands.txt"
+    Invoke-Maintenance '/REPAIR'
+    Assert-Result ((Get-FileHash "$dir\fsh.exe").Hash -eq $expected -and
+        (Test-Path "$dir\bin\awk.exe") -and (Get-Content "$dir\commands.txt").Count -eq 2 -and
+        (Get-Item "$dir\bin\awk.exe").LinkType -eq 'HardLink') 'repair incomplete'
+    Invoke-Maintenance '/REPAIR /ADD=tar,awk'
+    Assert-Result ((& "$repo\packaging\Get-Selection.ps1" $dir) -ceq 'awk,sed,tar') 'add lost prior commands'
+    Invoke-Maintenance '/REPAIR /ADD=unknowncommand'
+    Assert-Result ((& "$repo\packaging\Get-Selection.ps1" $dir) -ceq 'awk,sed,tar') 'invalid addition changed selection'
+    Set-Content -LiteralPath "$dir\NOTICE" 'keep this edit'
+    Invoke-Maintenance '/REPAIR'
+    Assert-Result ((Get-Content "$dir\NOTICE") -eq 'keep this edit') 'repair replaced user edits'
+    Remove-Item -LiteralPath "$dir\NOTICE"
+    Set-ItemProperty "$key\Apps" SetupHash 'mismatch'
+    Invoke-Maintenance '/REPAIR'
+    Assert-Result (!(Test-Path "$dir\NOTICE")) 'reused unverified setup'
+    Invoke-Maintenance ('/REPAIR /SETUP="' + $stage + '\setup.exe"')
+    Assert-Result ((Test-Path "$dir\NOTICE") -and (Read-TestPath) -ceq "$initial;$dir;$dir\bin") 'repair from alternate setup'
+    Write-Output 'Repair, additive selection, file protection and source validation passed'
+    Invoke-Setup '/TOOLS=awk,sed'
     $before = Get-FileHash "$dir\fsh.exe"
     $stream = [System.IO.File]::OpenRead("$dir\bin\sed.exe")
     try { Invoke-Setup '/TOOLS=none' 1 } finally { $stream.Dispose() }
@@ -243,6 +273,10 @@ timeout 3 awk 'BEGIN{print "timeout"}'
         Assert-Result ($p.ExitCode -eq 0) "previous setup failed"
         Invoke-Setup '/PORTABLE'
         Assert-Result ((& "$repo\packaging\Get-Selection.ps1" $dir) -eq 'gawk,sed') 'previous version selection lost'
+        Remove-Item -LiteralPath "$dir\bin\sed.exe"
+        Invoke-Maintenance ('/REPAIR /ADD=tar /SETUP="' + $stage + '\setup.exe"')
+        Assert-Result ((Test-Path "$dir\bin\sed.exe") -and (Test-Path "$dir\bin\tar.exe") -and
+            !(Test-Path "$key\Apps")) 'portable maintenance'
         Invoke-Setup '/PORTABLE /TOOLS=all'
         Invoke-Uninstall
         Assert-Result (!(Test-Path $dir)) 'portable leftovers'

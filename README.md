@@ -4,7 +4,7 @@
 
 fsh 是面向 Windows 的原生 Shell，支持交互输入、Bash 风格脚本和供自动化调用的单帧 standby。只复制一个可执行文件就能运行 Shell。需要 awk、jq 或压缩工具时，再通过安装器选择。
 
-**当前源码为 2.8.0。** [验收记录](docs/compat/final-v2.8.md)还缺远端同步与第二台 Windows 实机测试。系统 ConPTY 的交互延迟仍超预算。历史下载包的行为请以对应版本说明为准。
+**当前源码为 2.8.1。** [验收记录](docs/compat/final-v2.8.md)还缺远端同步与第二台 Windows 实机测试。系统 ConPTY 的交互延迟仍超预算。历史下载包的行为请以对应版本说明为准。
 
 ## 第一次使用
 
@@ -26,6 +26,10 @@ fsh
 | 增加归档、搜索、进程或同步工具 | 重跑安装器，按需增选 [40 个命令](tools/commands/README.md)。全选共 111 个入口 |
 | 扩充 Tab 提示 | `fsh --completions recommend` 查看建议。可写[本地规则](completions/README.md)，也可选装[签名目录里的规则](catalog/README.md) |
 | 排查脚本迁移差异 | 查阅 [Shell 选项](docs/SHELL-OPTIONS.md)、[Windows 互操作](docs/history/WINDOWS-INTEROP-v2.7.md)和[兼容记录](docs/compat/README.md) |
+
+## 修复和增选工具
+
+打开安装目录中的 `uninstall.exe`。选择“修复”可补回缺失文件，选择“修改工具”可增删命令。需要新版本提供的工具时，选择可信的新版 `setup.exe`。详见[维护说明](docs/SETUP.md#maintenance)。
 
 ## 从源码构建
 

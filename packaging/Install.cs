@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using Microsoft.Win32;
 
-class Install {
+partial class Install {
     const string State = ".fsh-install";
 #if SANDBOX
     const string Apps = @"Software\fsh-test-APPID\Apps";
@@ -33,8 +33,10 @@ class Install {
     static bool Same(string a, string b) {
         return Eq.Equals(a.Trim().Trim('"').TrimEnd('\\'), b.TrimEnd('\\'));
     }
+    [STAThread]
     static int Main(string[] args) {
         try {
+            if (args[0] == "maintain") return Maintain(args);
             using (var mutex = new System.Threading.Mutex(false, @"Local\fsh.setup")) {
                 if (!mutex.WaitOne(0)) throw new IOException("Another setup is running.");
                 try { Run(args); } finally { mutex.ReleaseMutex(); }
@@ -60,7 +62,7 @@ class Install {
         CheckDirectory(root);
         CheckDirectory(bin);
         bool managed = File.Exists(state);
-        if (remove && !managed) throw new IOException("Missing " + state);
+        if ((remove || args[3] == "maintain") && !managed) throw new IOException("Missing " + state);
         string flags = "";
         if (managed) {
             var lines = File.ReadAllLines(state);
@@ -83,17 +85,24 @@ class Install {
         else if (args[2] == "auto") selected = managed ? previous : File.ReadAllLines(Path.Combine(source,"tools.txt"));
         else if (args[2] == "page") selected = File.ReadAllLines(Path.Combine(source,"selected.txt"));
         else if (args[2] == "all") selected = known;
+        else if (args[2].StartsWith("+")) {
+            if (!managed) throw new IOException("Missing installation");
+            var extra = args[2].Substring(1);
+            selected = extra == "all" ? known : previous.Union(extra.Split(',')).ToArray();
+        }
         else {
             if (args[2].Length > 951 || !args[2].StartsWith("=")) throw new IOException("Invalid selection");
             selected = args[2].Substring(1).Split(',');
         }
         if (selected.Except(known).Any() || selected.Distinct().Count() != selected.Length) throw new IOException("Unknown command");
         var images = selected.Select(n => payload[n]).Distinct().ToArray();
-        bool portable = remove ? flags.Contains("portable") : args[3] == "portable";
+        bool portable = remove || args[3] == "maintain" ? flags.Contains("portable") : args[3] == "portable";
         if (managed && portable != flags.Contains("portable")) throw new IOException("Installation mode mismatch");
         string location = (string)Registry.GetValue(@"HKEY_CURRENT_USER\" + Apps, "InstallLocation", null);
         if (!portable && location != null && !Same(location, root))
             throw new IOException("Uninstall the previous copy first: " + location);
+        string installer = !remove && !portable && args.Length > 4 ? args[4] : null;
+        string installerHash = installer == null ? null : Hash(installer);
         var next = new List<string>();
         if (!remove) {
             next.AddRange(core);
@@ -200,8 +209,13 @@ class Install {
                             key.SetValue("DisplayIcon",Path.Combine(root,"fsh.exe"));
                             key.SetValue("UninstallString",command);
                             key.SetValue("QuietUninstallString",command+" /S");
-                            key.SetValue("NoModify",1);
-                            key.SetValue("NoRepair",1);
+                            key.SetValue("ModifyPath",command+" /MODIFY");
+                            key.SetValue("NoModify",0);
+                            key.SetValue("NoRepair",0);
+                            if (installer != null) {
+                                key.SetValue("SetupPath",installer);
+                                key.SetValue("SetupHash",installerHash);
+                            }
                         }
                     } catch {
                         if (original == null) env.DeleteValue("Path",false);

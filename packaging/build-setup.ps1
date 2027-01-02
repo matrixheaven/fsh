@@ -65,7 +65,7 @@ Copy-Item "$Tools\tools.txt","$PSScriptRoot\setup.nsi" $stage
 Copy-Item "$root\LICENSE","$root\NOTICE","$root\THIRD_PARTY_LICENSE_TEXTS.txt" $stage
 (Get-Content "$PSScriptRoot\Install.cs" -Raw).Replace('APPID',"$SandboxId") |
     Set-Content "$stage\Install.cs" -Encoding utf8BOM
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize @compiler "/out:$stage\Install.exe" "$stage\Install.cs"
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize /r:System.Windows.Forms.dll /r:System.Drawing.dll @compiler "/out:$stage\Install.exe" "$stage\Install.cs" "$PSScriptRoot\Maintenance.cs"
 if ($SigningThumbprint) {
     # Sign private staging copies only, before NSIS embeds them. Keep both
     # Cargo outputs and any existing installer intact if a signing step fails.
