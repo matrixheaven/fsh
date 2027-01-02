@@ -40,3 +40,11 @@ zip 9.10.1 (Mathijs van de Nes and zip-rs contributors, MIT), sevenz-rust2
 The Rust Project Developers and contributors, MIT). See SOURCES.txt and
 THIRD_PARTY_LICENSE_TEXTS.txt for sources and redistribution terms.
 Windows bsdtar and upstream 7-Zip were used for testing only.
+
+Optional stream codecs, unmodified. zstd-rs (Alexandre Bury) statically
+links Zstandard 1.6.0 (Meta Platforms, Inc. and affiliates). See the
+BSD terms for bindings, native source and legacy notices. lz4_flex
+(Pascal Seitz) and twox-hash (Jake Goulding) use MIT. Rust Brotli and its
+allocators (Dropbox, Inc., Daniel Reiter Horn and contributors) include
+BSD-3-Clause and MIT notices for the Brotli Authors. Retain the full
+terms in THIRD_PARTY_LICENSE_TEXTS.txt. No upstream CLI is bundled.

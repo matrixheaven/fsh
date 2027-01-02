@@ -12,6 +12,7 @@ use std::{
 };
 
 type Result<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
+pub mod modern;
 type Filter = fn(&Options, &mut dyn BufRead, &mut dyn Write) -> Result;
 
 #[derive(Clone)]
@@ -24,6 +25,9 @@ struct Options {
     force: bool,
     level: u32,
     limit: u32,
+    dictionary: std::sync::Arc<[u8]>,
+    checksum: bool,
+    window: Option<u32>,
 }
 impl Options {
     fn new(name: &str, suffix: &'static str) -> Self {
@@ -36,6 +40,9 @@ impl Options {
             force: false,
             level: if suffix == ".bz2" { 9 } else { 6 },
             limit: 128 * 1024,
+            dictionary: Default::default(),
+            checksum: true,
+            window: None,
         }
     }
 }
@@ -240,6 +247,17 @@ fn run(
             }
         }
     }
+    execute(name, paths, o, out, filter)
+}
+
+fn execute(
+    name: &str,
+    paths: Vec<String>,
+    o: Options,
+    out: &mut dyn Write,
+    filter: Filter,
+) -> Result<i32> {
+    let bz = o.suffix == ".bz2";
     let mut rc = 0;
     for p in files(paths) {
         if let Err(e) = process(&o, &p, out, filter) {
@@ -416,7 +434,7 @@ fn staged_failure_preserves_both_files() {
     }
     let dir = std::env::temp_dir().join(crate::shell::random_alnum(16));
     fs::create_dir(&dir).unwrap();
-    for suffix in [".xz", ".lzma", ".bz2"] {
+    for suffix in [".xz", ".lzma", ".bz2", ".zst", ".lz4", ".br"] {
         let mut o = Options::new("test", suffix);
         o.force = true;
         let src = dir.join("source");

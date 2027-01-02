@@ -1,13 +1,18 @@
 Third-party licenses for fsh-tools
-83 registry packages, including build and target-specific dependencies.
+97 registry packages, including build and target-specific dependencies.
 
 Upstream sources by crate, version and consuming project
 adler2 2.0.1 [fsh-tools] https://github.com/oyvindln/adler2
 aho-corasick 1.1.5 [fsh-tools] https://github.com/BurntSushi/aho-corasick
+alloc-no-stdlib 3.0.0 [fsh-tools] https://github.com/dropbox/rust-alloc-no-stdlib
+alloc-stdlib 0.3.0 [fsh-tools] https://github.com/dropbox/rust-alloc-no-stdlib
 bitflags 2.13.4 [fsh-tools] https://github.com/bitflags/bitflags
 block-buffer 0.12.1 [fsh-tools] https://github.com/RustCrypto/utils
+brotli 9.1.6 [fsh-tools] https://github.com/dropbox/rust-brotli
+brotli-decompressor 6.4.3 [fsh-tools] https://github.com/dropbox/rust-brotli-decompressor
 bumpalo 3.20.4 [fsh-tools] https://github.com/fitzgen/bumpalo
 bzip2 0.6.1 [fsh-tools] https://github.com/trifectatechfoundation/bzip2-rs
+cc 1.17.0 [fsh-tools] https://github.com/rust-lang/cc-rs
 cfg-if 1.0.5 [fsh-tools] https://github.com/rust-lang/cfg-if
 cfg_aliases 0.2.2 [fsh-tools] https://github.com/katharostech/cfg_aliases
 const-oid 0.10.3 [fsh-tools] https://github.com/RustCrypto/formats
@@ -24,6 +29,7 @@ equivalent 1.0.3 [fsh-tools] https://github.com/indexmap-rs/equivalent
 errno 0.3.15 [fsh-tools] https://github.com/lambda-fairy/rust-errno
 fastrand 2.5.0 [fsh-tools] https://github.com/smol-rs/fastrand
 filetime 0.2.30 [fsh-tools] https://github.com/alexcrichton/filetime
+find-msvc-tools 0.1.19 [fsh-tools] https://github.com/rust-lang/cc-rs
 flate2 1.1.11 [fsh-tools] https://github.com/rust-lang/flate2-rs
 futures-core 0.3.34 [fsh-tools] https://github.com/rust-lang/futures-rs
 futures-task 0.3.34 [fsh-tools] https://github.com/rust-lang/futures-rs
@@ -32,10 +38,12 @@ getrandom 0.4.4 [fsh-tools] https://github.com/rust-random/getrandom
 hashbrown 0.17.2 [fsh-tools] https://github.com/rust-lang/hashbrown
 hybrid-array 0.4.15 [fsh-tools] https://github.com/RustCrypto/hybrid-array
 indexmap 2.15.0 [fsh-tools] https://github.com/indexmap-rs/indexmap
+jobserver 0.1.36 [fsh-tools] https://github.com/rust-lang/jobserver-rs
 js-sys 0.3.109 [fsh-tools] https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys
 libbz2-rs-sys 0.2.8 [fsh-tools] https://github.com/trifectatechfoundation/libbzip2-rs
 libc 0.2.191 [fsh-tools] https://github.com/rust-lang/libc
 linux-raw-sys 0.12.1 [fsh-tools] https://github.com/sunfishcode/linux-raw-sys
+lz4_flex 1.0.1 [fsh-tools] https://github.com/pseitz/lz4_flex
 lzma-rust2 0.27.0 [fsh-tools] https://github.com/hasenbanck/lzma-rust2/
 md-5 0.11.0 [fsh-tools] https://github.com/RustCrypto/hashes
 memchr 2.8.3 [fsh-tools] https://github.com/BurntSushi/memchr
@@ -45,6 +53,7 @@ nix 0.32.0 [fsh-tools] https://github.com/nix-rust/nix
 num-conv 0.2.2 [fsh-tools] https://github.com/jhpratt/num-conv
 once_cell 1.21.4 [fsh-tools] https://github.com/matklad/once_cell
 pin-project-lite 0.2.19 [fsh-tools] https://github.com/taiki-e/pin-project-lite
+pkg-config 0.3.34 [fsh-tools] https://github.com/rust-lang/pkg-config-rs
 powerfmt 0.2.1 [fsh-tools] https://github.com/jhpratt/powerfmt
 proc-macro2 1.0.113 [fsh-tools] https://github.com/dtolnay/proc-macro2
 quote 1.0.47 [fsh-tools] https://github.com/dtolnay/quote
@@ -61,6 +70,7 @@ serde_derive 1.0.230 [fsh-tools] https://github.com/serde-rs/serde
 sevenz-rust2 0.30.0 [fsh-tools] https://github.com/hasenbanck/sevenz-rust
 sha1 0.11.0 [fsh-tools] https://github.com/RustCrypto/hashes
 sha2 0.11.1 [fsh-tools] https://github.com/RustCrypto/hashes
+shlex 2.0.1 [fsh-tools] https://github.com/comex/rust-shlex
 simd-adler32 0.3.10 [fsh-tools] https://github.com/mcountryman/simd-adler32
 simdutf8 0.1.5 [fsh-tools] https://github.com/rusticstuff/simdutf8
 slab 0.4.12 [fsh-tools] https://github.com/tokio-rs/slab
@@ -71,6 +81,7 @@ tempfile 3.27.0 [fsh-tools] https://github.com/Stebalien/tempfile
 time 0.3.55 [fsh-tools] https://github.com/time-rs/time
 time-core 0.1.9 [fsh-tools] https://github.com/time-rs/time
 tokio 1.55.1 [fsh-tools] https://github.com/tokio-rs/tokio
+twox-hash 2.1.5 [fsh-tools] https://github.com/shepmaster/twox-hash
 typed-path 0.13.0 [fsh-tools] https://github.com/chipsenkbeil/typed-path
 typenum 1.20.1 [fsh-tools] https://github.com/paholg/typenum
 unicode-ident 1.0.27 [fsh-tools] https://github.com/dtolnay/unicode-ident
@@ -85,6 +96,9 @@ windows-sys 0.61.2 [fsh-tools] https://github.com/microsoft/windows-rs
 zeroize 1.9.2 [fsh-tools] https://github.com/RustCrypto/utils
 zeroize_derive 1.5.0 [fsh-tools] https://github.com/RustCrypto/utils
 zip 9.10.1 [fsh-tools] https://github.com/zip-rs/zip2
+zstd 0.14.6 [fsh-tools] https://github.com/gyscos/zstd-rs
+zstd-safe 8.5.0 [fsh-tools] https://github.com/gyscos/zstd-rs
+zstd-sys 2.2.1+zstd.1.6.0 [fsh-tools] https://github.com/gyscos/zstd-rs
 
 ==============================================================================
 Used by: adler2 2.0.1, fastrand 2.5.0, linux-raw-sys 0.12.1, once_cell 1.21.4, pin-project-lite 0.2.19, proc-macro2 1.0.113, quote 1.0.47, rustc-hash 2.1.3, rustix 1.1.6, rustversion 1.0.23, serde_core 1.0.230, serde_derive 1.0.230, syn 2.0.119, syn 3.0.15, typed-path 0.13.0
@@ -137,6 +151,22 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+==============================================================================
+Used by: alloc-no-stdlib 3.0.0, alloc-stdlib 0.3.0, brotli-decompressor 6.4.3
+------------------------------------------------------------------------------
+Copyright (c) 2016 Dropbox, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
 Used by: bitflags 2.13.4, regex 1.13.2, regex-automata 0.4.19, regex-syntax 0.8.12
@@ -197,6 +227,42 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
+Used by: brotli 9.1.6
+------------------------------------------------------------------------------
+Copyright (c) 2016 Dropbox, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+==============================================================================
 Used by: bumpalo 3.20.4
 ------------------------------------------------------------------------------
 Copyright (c) 2019 Nick Fitzgerald
@@ -255,7 +321,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-Used by: cfg-if 1.0.5, filetime 0.2.30, js-sys 0.3.109, wasm-bindgen 0.2.132, wasm-bindgen-macro 0.2.132, wasm-bindgen-macro-support 0.2.132, wasm-bindgen-shared 0.2.132
+Used by: cc 1.17.0, cfg-if 1.0.5, filetime 0.2.30, find-msvc-tools 0.1.19, jobserver 0.1.36, js-sys 0.3.109, pkg-config 0.3.34, wasm-bindgen 0.2.132, wasm-bindgen-macro 0.2.132, wasm-bindgen-macro-support 0.2.132, wasm-bindgen-shared 0.2.132
 ------------------------------------------------------------------------------
 Copyright (c) 2014 Alex Crichton
 
@@ -876,6 +942,30 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
+Used by: lz4_flex 1.0.1
+------------------------------------------------------------------------------
+The MIT License (MIT)
+
+Copyright (c) 2020 Pascal Seitz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+==============================================================================
 Used by: lzma-rust2 0.27.0, sevenz-rust2 0.30.0
 ------------------------------------------------------------------------------
 Apache License
@@ -1352,6 +1442,31 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
+Used by: shlex 2.0.1
+------------------------------------------------------------------------------
+The MIT License (MIT)
+
+Copyright (c) 2015 Nicholas Allegra (comex).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+==============================================================================
 Used by: simd-adler32 0.3.10
 ------------------------------------------------------------------------------
 MIT License
@@ -1515,6 +1630,31 @@ Used by: tokio 1.55.1
 MIT License
 
 Copyright (c) Tokio Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==============================================================================
+Used by: twox-hash 2.1.5
+------------------------------------------------------------------------------
+The MIT License (MIT)
+
+Copyright (c) 2015 Jake Goulding
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1762,3 +1902,161 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+==============================================================================
+Used by: zstd 0.14.6, zstd-safe 8.5.0
+------------------------------------------------------------------------------
+BSD 3-Clause License
+
+Copyright (c) 2026, Alexandre Bury
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+==============================================================================
+Used by: zstd-sys 2.2.1+zstd.1.6.0
+------------------------------------------------------------------------------
+BSD 3-Clause License
+
+Copyright (c) 2026, Alexandre Bury
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+The auto-generated bindings are under the 3-clause BSD license:
+
+BSD License
+
+For Zstandard software
+
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+ * Neither the name Facebook, nor Meta, nor the names of its contributors may
+   be used to endorse or promote products derived from this software without
+   specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+The decoders for legacy formats, in zstd/lib/legacy/, include code under the
+2-clause BSD license:
+
+BSD 2-Clause License
+
+Copyright (C) 2013-2016, Yann Collet.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+BSD License
+
+For Zstandard software
+
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+ * Neither the name Facebook, nor Meta, nor the names of its contributors may
+   be used to endorse or promote products derived from this software without
+   specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

@@ -1,6 +1,6 @@
 # fsh-tools
 
-Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See [tools.txt](tools.txt) for the 71 default entry points and [components.json](components.json) for the 30 opt-in commands on Windows. The Windows installer preserves selection on upgrade. A shell-only installation has no tools image.
+Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See [tools.txt](tools.txt) for the 71 default entry points and [components.json](components.json) for the 35 opt-in commands on Windows. The Windows installer preserves selection on upgrade. A shell-only installation has no tools image.
 
 ## Optional commands
 

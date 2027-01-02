@@ -1,6 +1,6 @@
 use super::*;
-use bzip2::{read::MultiBzDecoder, write::BzEncoder};
-use flate2::{read::MultiGzDecoder, write::GzEncoder};
+use bzip2::{bufread::BzDecoder, write::BzEncoder};
+use flate2::{bufread::GzDecoder, write::GzEncoder};
 use lzma_rust2::{XzOptions, XzReader, XzWriter};
 use sevenz_rust2::{ArchiveEntry, ArchiveReader, ArchiveWriter, Password};
 use std::time::{Duration, UNIX_EPOCH};
@@ -67,6 +67,12 @@ fn tar_write(w: impl Write, sources: &[Source]) -> Result {
 pub(super) fn create(cmd: &str, o: &Options, sources: &[Source], dst: &mut File) -> Result {
     match cmd {
         "tar" => match o.codec {
+            's' => {
+                let mut w = zstd::stream::Encoder::new(dst, 3)?;
+                w.include_checksum(true)?;
+                tar_write(&mut w, sources)?;
+                w.finish()?;
+            }
             'z' => {
                 let mut w = GzEncoder::new(dst, flate2::Compression::default());
                 tar_write(&mut w, sources)?;
@@ -121,11 +127,48 @@ pub(super) fn create(cmd: &str, o: &Options, sources: &[Source], dst: &mut File)
     }
     Ok(())
 }
+// bsdtar pads compressed pipes to a record boundary. Only accept zeros
+// after a complete, verified member. Never strip zeros from a codec trailer.
+fn tar_members(codec: char, src: &mut File, raw: &mut File) -> Result<u64> {
+    use io::BufRead;
+    let mut r = io::BufReader::new(src);
+    let mut size = 0;
+    for _ in 0..tree::COUNT {
+        size += match codec {
+            'z' => transfer(&mut GzDecoder::new(&mut r), raw, INPUT - size)?,
+            'j' => transfer(&mut BzDecoder::new(&mut r), raw, INPUT - size)?,
+            's' => {
+                let mut decoder = zstd::stream::Decoder::with_buffer(&mut r)?.single_frame();
+                decoder.window_log_max(27)?;
+                transfer(&mut decoder, raw, INPUT - size)?
+            }
+            _ => return Err("unsupported tar codec".into()),
+        };
+        match r.fill_buf()?.first() {
+            None => return Ok(size),
+            Some(0) => loop {
+                check()?;
+                let data = r.fill_buf()?;
+                if data.is_empty() {
+                    return Ok(size);
+                }
+                if data.iter().any(|b| *b != 0) {
+                    return Err("non-zero data after tar padding".into());
+                }
+                let n = data.len();
+                r.consume(n);
+            },
+            _ => continue,
+        }
+    }
+    Err("too many compressed tar members".into())
+}
 fn tar_read(o: &Options, src: &mut File, tree: &mut Tree, out: &mut dyn Write) -> Result {
     let mut head = [0; 6];
     src.read_exact(&mut head)?;
     src.rewind()?;
     let codec = match head {
+        [0x28, 0xb5, 0x2f, 0xfd, ..] => 's',
         [31, 139, ..] => 'z',
         [66, 90, 104, ..] => 'j',
         [253, 55, 122, 88, 90, 0] => 'J',
@@ -134,16 +177,16 @@ fn tar_read(o: &Options, src: &mut File, tree: &mut Tree, out: &mut dyn Write) -
     if o.codec != '-' && o.codec != codec {
         return Err("wrong compression".into());
     }
-    let mut reader: Box<dyn Read + '_> = match codec {
-        'z' => Box::new(MultiGzDecoder::new(src)),
-        'J' => Box::new(XzReader::new_mem_limit(src, true, MEMORY_KB as u32)),
-        'j' => Box::new(MultiBzDecoder::new(src)),
-        _ => Box::new(src),
-    };
-    // Bound extended headers as well as payloads. Consume the trailer so CRC
-    // failures after the last tar entry cannot be mistaken for success.
     let mut raw = tempfile::tempfile()?;
-    let size = transfer(&mut reader, &mut raw, INPUT)?;
+    let size = match codec {
+        'J' => transfer(
+            &mut XzReader::new_mem_limit(src, true, MEMORY_KB as u32),
+            &mut raw,
+            INPUT,
+        )?,
+        '-' => transfer(src, &mut raw, INPUT)?,
+        _ => tar_members(codec, src, &mut raw)?,
+    };
     if size < 1024 || size % 512 != 0 {
         return Err("truncated tar".into());
     }

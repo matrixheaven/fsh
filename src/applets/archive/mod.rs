@@ -105,6 +105,7 @@ fn parse(cmd: &str, args: Vec<String>) -> Result<Options> {
                 ("tar", "-C") | ("unzip", "-d") => {
                     o.dir = it.next().ok_or("directory required")?.into()
                 }
+                ("tar", "--zstd") if o.codec == '-' => o.codec = 's',
                 ("tar", _) => {
                     for f in s[1..].chars() {
                         match f {
@@ -143,6 +144,7 @@ fn parse(cmd: &str, args: Vec<String>) -> Result<Options> {
     }
     if cmd == "tar" && o.op == 'c' && o.codec == '-' {
         o.codec = match Path::new(&o.file).extension().and_then(|v| v.to_str()) {
+            Some("zst" | "tzst") => 's',
             Some("gz" | "tgz") => 'z',
             Some("xz" | "txz") => 'J',
             Some("bz2" | "tbz2") => 'j',
@@ -209,10 +211,10 @@ fn collect(o: &Options, n: &mut tree::Names, v: &mut Vec<Source>, name: &str) ->
 pub fn run(cmd: &str, args: Vec<String>, out: &mut dyn Write) -> Result<i32> {
     let (usage, description, example) = match cmd {
         "tar" => (
-            "-[ctx][zJj]f ARCHIVE [-C DIR] [PATH ...]",
+            "[--zstd] -[ctx][zJj]f ARCHIVE [-C DIR] [PATH ...]",
             tr(
-                "创建、列出或解包。- 表示标准流，z/J/j 对应 gzip/xz/bzip2。仅恢复指向包内先前普通文件的硬链接，拒绝覆盖。",
-                "Create/list/extract. Use - for streams, z/J/j for gzip/xz/bzip2. Only hard links to earlier regular members. No overwrite.",
+                "创建、列出或解包。- 表示标准流，z/J/j 对应 gzip/xz/bzip2，--zstd 或 .tar.zst 使用 Zstandard。仅恢复指向包内先前普通文件的硬链接，拒绝覆盖。",
+                "Create/list/extract. Use - for streams, z/J/j for gzip/xz/bzip2, --zstd or .tar.zst for Zstandard. Only hard links to earlier regular members. No overwrite.",
             ),
             "-cf app.tar.gz -C src .",
         ),

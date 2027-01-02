@@ -2,7 +2,7 @@
 
 [开发顺序和验收条件](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) · [底层库](../integrations/) · [默认 71 个命令](../tools.txt)
 
-41 个规划入口中已有 30 个可选装，其余 11 个仍在规划。安装器按 [components.json](../components.json) 和 `tools.txt` 交付，不扫描这些目录。
+41 个规划入口中已有 35 个可选装，其余 6 个仍在规划。安装器按 [components.json](../components.json) 和 `tools.txt` 交付，不扫描这些目录。
 
 实现时补充用户场景、兼容范围、回归命令、来源版本、修改记录、许可和安装成本。核对完整分发物后再开放安装。保留原作者声明，未采用的候选只列作评估记录。
 
@@ -38,11 +38,11 @@
 | [zip](zip/) | [S247](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-6) | 可选安装 | 对照中文文件名、目录、时间、空文件、Zip64 及跨工具读取。中断不得破坏旧包。 |
 | [unzip](unzip/) | [S247](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-6) | 可选安装 | 对照列举、测试、指定目录和覆盖策略。拒绝越界、重名冲突与不支持的加密方式。 |
 | [7z](7z/) | [S248](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-6) | 可选安装 | 先验证 7z 列举、完整性检查和解包，另评估写入、固实包和加密。明确兼容范围及命令冲突。 |
-| [zstd](zstd/) | [S249](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 命令候选 | 核对标准帧、拼接帧、校验、窗口和线程限制。记录原生依赖、DLL 与静态链接成本。 |
-| [unzstd](unzstd/) | [S249](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 便捷别名 | 与 zstd -d 对照解压、目标冲突、损坏文件和输入保留。 |
-| [zstdcat](zstdcat/) | [S249](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 便捷别名 | 与 zstd -dc 对照多个输入的原始输出和错误传播。 |
-| [lz4](lz4/) | [S250](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 命令候选 | 确认帧格式与原始块的区别，覆盖流式解码、校验、截断和双向互读。 |
-| [brotli](brotli/) | [S251](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 命令候选 | 核对 .br 流、等级、标准输入、损坏样本与内存限制，记录组合许可。 |
+| [zstd](zstd/) | [S249](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 核对标准帧、拼接帧、校验、窗口和线程限制。记录原生依赖、DLL 与静态链接成本。 |
+| [unzstd](unzstd/) | [S249](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 与 zstd -d 对照解压、目标冲突、损坏文件和输入保留。 |
+| [zstdcat](zstdcat/) | [S249](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 与 zstd -dc 对照多个输入的原始输出和错误传播。 |
+| [lz4](lz4/) | [S250](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 确认帧格式与原始块的区别，覆盖流式解码、校验、截断和双向互读。 |
+| [brotli](brotli/) | [S251](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 核对 .br 流、等级、标准输入、损坏样本与内存限制，记录组合许可。 |
 | [patch](patch/) | [S253](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) | 命令候选 | 先验统一差异、路径剥离、预演与反向应用。多文件失败保留现场，禁止写出工作根目录。 |
 | [rsync](rsync/) | [S255](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) | 独立程序候选 | 先在隔离目录验证本地预演、增量复制、排除、删除预览和中断恢复。网络与守护模式另审。 |
 | [edit](edit/) | [S257](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) | 独立程序候选 | 探测已有 Microsoft Edit，保持原名和独立程序。验证空格路径、中文保存、退出和终端恢复。 |

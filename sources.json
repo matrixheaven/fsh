@@ -6,7 +6,8 @@
   "distribution": "Windows user, no elevation. MIT, retain LICENSE and NOTICE. Rust dependencies as locked in Cargo.lock, unmodified. PATH alternatives are external and unmanaged.",
   "native": [
     "Windows kernel32, ntdll, shell32 and user32 supplied by the OS. Setup uses .NET Framework 4.x.",
-    "ps, df, free | windows-sys 0.61.2 | Microsoft | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs | unmodified"
+    "ps, df, free | windows-sys 0.61.2 | Microsoft | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs | unmodified",
+    "zstd, unzstd, zstdcat, tar | Zstandard 1.6.0 | Meta Platforms, Inc. and affiliates | BSD-3-Clause | https://github.com/meta/zstd/tree/v1.6.0 | zstd-sys bundled C sources, unmodified, static, single-threaded"
   ],
   "assets": [
     {
@@ -93,6 +94,51 @@
       "9.10.1",
       "https://github.com/zip-rs/zip2/tree/2751e6df15df32d56d545951ce9a8333bbe2510c",
       "zip, unzip"
+    ],
+    "alloc-no-stdlib": [
+      "3.0.0",
+      "https://github.com/dropbox/rust-alloc-no-stdlib/tree/c87781251c135aa8d099da54b60287f4ff0ccf1c",
+      "brotli"
+    ],
+    "alloc-stdlib": [
+      "0.3.0",
+      "https://github.com/dropbox/rust-alloc-no-stdlib/tree/0a81fd6928ea3b33c8cd484aa4575d50ffb98012",
+      "brotli"
+    ],
+    "brotli": [
+      "9.1.6",
+      "https://github.com/dropbox/rust-brotli/tree/013d682bc5b8b80208e27e461c747018d1f59aa3",
+      "brotli"
+    ],
+    "brotli-decompressor": [
+      "6.4.3",
+      "https://github.com/dropbox/rust-brotli-decompressor/tree/afe9eec9f96640cb41f951b8b233af761b370b17",
+      "brotli"
+    ],
+    "lz4_flex": [
+      "1.0.1",
+      "https://github.com/pseitz/lz4_flex/tree/3985f3d17268feb6894f5c313b6012d428af1454",
+      "lz4"
+    ],
+    "twox-hash": [
+      "2.1.5",
+      "https://github.com/shepmaster/twox-hash/tree/0222275b9e2faaa0a09eead8057753609ff891d1",
+      "lz4"
+    ],
+    "zstd": [
+      "0.14.6",
+      "https://github.com/gyscos/zstd-rs/tree/6a8ecdfd1976fd433f789e263f257440f790d89f",
+      "zstd, unzstd, zstdcat, tar"
+    ],
+    "zstd-safe": [
+      "8.5.0",
+      "https://github.com/gyscos/zstd-rs/tree/6a8ecdfd1976fd433f789e263f257440f790d89f",
+      "zstd, unzstd, zstdcat, tar"
+    ],
+    "zstd-sys": [
+      "2.2.1+zstd.1.6.0",
+      "https://github.com/gyscos/zstd-rs/tree/6a8ecdfd1976fd433f789e263f257440f790d89f",
+      "zstd, unzstd, zstdcat, tar"
     ]
   }
 }

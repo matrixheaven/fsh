@@ -12,5 +12,8 @@
   {"payload":"fsh-xz","kind":"shared","default":false,"commands":["xz","unxz","xzcat","lzma","unlzma","lzcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["lzma-rust2"]},
   {"payload":"fsh-bz","kind":"shared","default":false,"commands":["bzip2","bunzip2","bzcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["bzip2","libbz2-rs-sys"]},
   {"payload":"zcat","kind":"standalone","default":false,"commands":["zcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["flate2"]},
-  {"payload":"fsh-archive","kind":"shared","default":false,"commands":["tar","zip","unzip","7z"],"source":"src/applets/archive/mod.rs + src/applets/archive/tree.rs + src/applets/archive/formats.rs","dependencies":["tar","zip","sevenz-rust2","tempfile","time","flate2","lzma-rust2","bzip2"]}
+  {"payload":"fsh-archive","kind":"shared","default":false,"commands":["tar","zip","unzip","7z"],"source":"src/applets/archive/mod.rs + src/applets/archive/tree.rs + src/applets/archive/formats.rs","dependencies":["tar","zip","sevenz-rust2","tempfile","time","zstd","flate2","lzma-rust2","bzip2"]},
+  {"payload":"fsh-zstd","kind":"shared","default":false,"commands":["zstd","unzstd","zstdcat"],"source":"src/applets/packed/modern.rs + src/applets/packed.rs + src/applets/gzip.rs","dependencies":["zstd","zstd-safe","zstd-sys"]},
+  {"payload":"lz4","kind":"standalone","default":false,"commands":["lz4"],"source":"src/applets/packed/modern.rs + src/applets/packed.rs + src/applets/gzip.rs","dependencies":["lz4_flex","twox-hash"]},
+  {"payload":"brotli","kind":"standalone","default":false,"commands":["brotli"],"source":"src/applets/packed/modern.rs + src/applets/packed.rs + src/applets/gzip.rs","dependencies":["brotli","brotli-decompressor","alloc-no-stdlib","alloc-stdlib"]}
 ]

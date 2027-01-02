@@ -59,7 +59,7 @@ pub fn launch(entry: Entry) {
             if matches!(
                 name.as_str(),
                 "xz" | "unxz" | "xzcat" | "lzma" | "unlzma" | "lzcat"
-                    | "bzip2" | "bunzip2" | "bzcat" | "zcat"
+                    | "bzip2" | "bunzip2" | "bzcat" | "zcat" | "zstd" | "unzstd" | "zstdcat" | "lz4" | "brotli"
             ) {
                 eprintln!("{name}: {e}");
             }

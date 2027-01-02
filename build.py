@@ -22,6 +22,8 @@ parser.add_argument(
     help="Include opt-in components in the test tree",
 )
 args = parser.parse_args()
+if "ZSTD_SYS_USE_PKG_CONFIG" in os.environ:
+    raise ValueError("unset ZSTD_SYS_USE_PKG_CONFIG to build the pinned static Zstandard library")
 names = (root / "tools.txt").read_text("utf8").split()
 if 'const BUILTIN_APPLETS: &str = "' + " ".join(names) + '";' not in (
     root / "src/applets/mod.rs"

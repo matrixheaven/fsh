@@ -1,4 +1,4 @@
-"""S229-S232 and S237-S244. Run with Python 3.10+, optionally passing a GNU bin directory."""
+"""S229-S232 and S237-S252. Run with Python 3.10+, optionally passing a GNU bin directory."""
 
 import base64
 import hashlib
@@ -206,6 +206,8 @@ def check():
     streams(run, GNU, CASES)
     from archive28 import exercise as archives
     archives(run, CASES)
+    from modern28 import exercise as modern
+    modern(run, CASES)
     for group in json.loads((ROOT / "components.json").read_text("utf8")):
         if group["default"] or group.get("platform") == "windows":
             continue
