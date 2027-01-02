@@ -135,7 +135,7 @@ $img = "$tree/bin/fsh-tools.exe"
 python -B ../fsh-tools/build.py --all-tools --stage-shell $exe
 python -B ../fsh-tools/build.py --stage-shell $exe
 python -B tests/windows/patch28.py "$gitBin/patch.exe" $patchBytes
-python -B -X utf8 tests/windows/sync28.py ../fsh-rsync/target/release/oc-rsync.exe
+python -B -X utf8 tests/windows/sync28.py "$tree/bin/rsync.exe"
 python -B tests/windows/independent28.py
 python -B tests/windows/components28.py
 python -B tests/windows/tool_encoding.py "$tree/fsh.exe" --bin "$tree/bin" --all-tools

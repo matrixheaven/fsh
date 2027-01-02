@@ -104,7 +104,7 @@ Windows 已验证 10 个选装入口和 7 种只装别名的组合。见[兼容�
 
 - [x] **S253　patch 预演。** 以既有 diff 输出、diffy 测试和 GNU patch 参考构造统一差异。验 `--dry-run -p0 -p1 -R`、缺末尾换行、CRLF、中文路径、新增与删除文件。拒绝越界路径，预演前后快照相同。 GNU patch 与 diffy 互证，UTF-8 统一差异。
 - [x] **S254　patch 写入。** 验证冲突、偏移、重复应用、反向应用、备份、拒绝文件及多文件中途失败。明确哪些更改已提交、可否恢复。对不兼容的补丁格式给出上游替代方案。 逐文件提交。第二个文件锁定时核对已提交路径并反向恢复。
-- [x] **S255　rsync 本地同步。** 先把 oc-rsync 作为独立程序评估，记录 GPL 许可、对应源码和实际程序名。验证尾斜杠、过滤规则、增量、只读目标、重解析点、时间精度和中断恢复。`--delete` 在隔离树先预演再执行，逐路径比对计划与结果。 oc-rsync 0.6.4 原版中断会暴露部分文件。[Windows 本地补丁](https://github.com/matrixheaven/fsh-tools/tree/fceb1f735e363b3bd5ce49f3a6e9dab592208686/tools/rsync)已通过新建、替换、并发创建和中断重跑。已选装交付，内含 GPL 许可及对应源码。
+- [x] **S255　rsync 本地同步。** 先把 oc-rsync 作为独立程序评估，记录 GPL 许可、对应源码和实际程序名。验证尾斜杠、过滤规则、增量、只读目标、重解析点、时间精度和中断恢复。`--delete` 在隔离树先预演再执行，逐路径比对计划与结果。 oc-rsync 0.6.4 原版中断会暴露部分文件。[Windows 本地补丁](https://github.com/matrixheaven/fsh-tools/tree/93f90bae0053397eeb485b35ed07cb83c4b7d73d/tools/rsync)已通过新建、替换、并发创建和中断重跑。已选装交付，内含 GPL 许可及对应源码。
 - [ ] **S256　rsync 远端边界。** 仅使用明确指定的测试端点。核对 SSH 参数、空格路径、连接失败、断线重试、退出状态与凭据保护。远程传输、守护模式、Windows ACL 和链接语义逐项记录。缺环境的分支保留待验。不得在本地失败时擅自切换远程目标。 **待验**　未指定端点。未发起远端测试。独立程序保留上游网络功能，尚未验证。
 
 <a id="batch-9"></a>
@@ -135,7 +135,7 @@ Windows 已验证 10 个选装入口和 7 种只装别名的组合。见[兼容�
 | 五 · S241–S244 | XZ、LZMA、bzip2、zcat 共十项 | [工具来源](https://github.com/matrixheaven/fsh-tools/blob/b5e17d17bedaf67137c7e48cfcf136c37ecf5302/sources.json)与随包许可 | [165 次压缩检查及 Windows 验收](compat/compression-v2.8.md)，434 个编码用例，97 项安装与卸载。三份程序共 1,092,096 字节 | 默认关闭。两个共享组和一个独立程序，取消组内最后一项移除对应程序 |
 | 六 · S245–S248 | tar、zip、unzip、7z | [库版本与来源](https://github.com/matrixheaven/fsh-tools/blob/d8c1c1a0aa3757b590a69a4a8e5981688835bba9/sources.json)及随包许可 | [63 次归档检查与 Windows 互读](compat/archive-v2.8.md)，450 个编码用例，101 项安装与卸载 | 共享 965,120 字节，四项默认关闭。已装系统 tar 优先级由 PATH 决定 |
 | 七 · S249–S252 | zstd、unzstd、zstdcat、lz4、brotli、tar --zstd | [库版本与来源](https://github.com/matrixheaven/fsh-tools/blob/f77b7ab83f6f31c1cfcde0593281aa42257da0d2/sources.json)与随包许可 | [双向互读与安装成本](compat/modern-compression-v2.8.md)，470 个编码用例，106 项安装与卸载 | 五项默认关闭。tar 独立读写 .tar.zst，LZ4 与 Brotli 通过管道组合 |
-| 八 · S253–S256 | patch、oc-rsync 本地预演与同步 | [工具仓](https://github.com/matrixheaven/fsh-tools/tree/fceb1f735e363b3bd5ce49f3a6e9dab592208686/tools) | [补丁](../tests/windows/patch28.py)、[本地同步](../tests/windows/sync28.py) | patch 315,904 字节。rsync 可选装，远端待验 |
+| 八 · S253–S256 | patch、oc-rsync 本地预演与同步 | [工具仓](https://github.com/matrixheaven/fsh-tools/tree/93f90bae0053397eeb485b35ed07cb83c4b7d73d/tools) | [补丁](../tests/windows/patch28.py)、[本地同步](../tests/windows/sync28.py) | patch 315,904 字节。rsync 可选装，远端待验 |
 | 九 · S257–S260 | 系统 Edit，选装 rg、fd、bat | [锁定的上游和摘要](https://github.com/matrixheaven/fsh-tools/blob/1d5e49a2b2718630819f84f116a61b532b0197c5/upstream.json) | [独立程序回归](../tests/windows/independent28.py) | 保留系统和用户 PATH，三项默认关闭 |
 | 十 · S261–S264 | 111 个入口、22 份工具程序 | [交付清单](compat/delivery-v2.8.csv) | [490 个编码用例及历史性能和空间](compat/final-v2.8.md) | 本机隔离安装通过，第二台实机待验，暂缓发布 |
 

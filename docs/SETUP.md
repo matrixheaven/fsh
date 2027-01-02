@@ -22,7 +22,7 @@ fsh/
 
 | 选择 | 入口 | 文件 |
 |---|---|---|
-| 原有工具 | [71 项](https://github.com/matrixheaven/fsh-tools/blob/fceb1f735e363b3bd5ce49f3a6e9dab592208686/tools.txt) | fsh-tools.exe |
+| 原有工具 | [71 项](https://github.com/matrixheaven/fsh-tools/blob/93f90bae0053397eeb485b35ed07cb83c4b7d73d/tools.txt) | fsh-tools.exe |
 | 编码与校验 | base32、cksum、sha1sum、sha512sum | fsh-checks.exe |
 | 数值、制表与切分 | numfmt、unexpand、csplit | fsh-text.exe |
 | 调整文件长度 | truncate | 独立 truncate.exe |
@@ -122,13 +122,13 @@ if ($setup.ExitCode) { throw "Setup failed ($($setup.ExitCode))" }
 
 ## 开发与复跑
 
-Windows x64 完整打包首次从上游 GitHub 下载 rg、fd 和 bat 的固定 ZIP。离线构建可预先按 [upstream.json](https://github.com/matrixheaven/fsh-tools/blob/fceb1f735e363b3bd5ce49f3a6e9dab592208686/upstream.json) 中的原名放入 `../fsh-tools/target/upstream/` 并设置 `$env:FSH_BUILD_OFFLINE=1`。缺包、归档或程序摘要不匹配、许可不匹配均会停止打包。完整构建另需 Python 3.11+、Git、stable Rust、MSVC 和 Windows SDK。[rsync 独立构建](https://github.com/matrixheaven/fsh-tools/tree/fceb1f735e363b3bd5ce49f3a6e9dab592208686/tools/rsync)首次下载固定提交源码，离线构建需预热 Cargo 缓存并保留 `target/upstream/rsync-064.zip`。安装时无需网络。上游三份 EXE 保留原始字节，不用本地证书重签。
+Windows x64 完整打包首次从上游 GitHub 下载 rg、fd 和 bat 的固定 ZIP。离线构建可预先按 [upstream.json](https://github.com/matrixheaven/fsh-tools/blob/93f90bae0053397eeb485b35ed07cb83c4b7d73d/upstream.json) 中的原名放入 `../fsh-tools/target/upstream/` 并设置 `$env:FSH_BUILD_OFFLINE=1`。缺包、归档或程序摘要不匹配、许可不匹配均会停止打包。完整构建另需 Python 3.11+、Git、stable Rust、MSVC 和 Windows SDK。[fsh-tools 中的 rsync](https://github.com/matrixheaven/fsh-tools/tree/93f90bae0053397eeb485b35ed07cb83c4b7d73d/tools/rsync)使用随工具仓提交的 `tools/rsync/rsync-064.zip` 和同目录补丁，构建时不再克隆上游或初始化仓库。离线构建仍需预热 Cargo 缓存。安装时无需网络。上游三份 EXE 保留原始字节，不用本地证书重签。
 
 需要 PowerShell 7、Rust、Windows SDK 的 rc.exe、Git、Python 3.12+、Visual Studio x64 C++ 工具（含 nmake 和 vswhere）、NSIS 3 和 .NET Framework 4.x 编译器。两仓各自携带 runtime/ 和 Cargo.lock。分别运行 cargo fetch --locked 缓存依赖后，可在任意独立目录运行 cargo build --release --locked --offline，无需 Git 历史。
 
 ~~~powershell
 git clone https://github.com/matrixheaven/fsh-tools.git ../fsh-tools
-git -C ../fsh-tools checkout fceb1f735e363b3bd5ce49f3a6e9dab592208686
+git -C ../fsh-tools checkout 93f90bae0053397eeb485b35ed07cb83c4b7d73d
 python -B -X utf8 packaging/licenses.py --check
 pwsh -File packaging/build-setup.ps1
 pwsh -File tests/windows/setup.ps1
