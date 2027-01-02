@@ -1,0 +1,619 @@
+awk,gawk [OPTIONS] 'PROGRAM' [FILE...]
+Read records and run a program. By default fields are separated by whitespace.
+  --csv, -k      Read quoted and multiline CSV records, ignoring FS and RS.
+  $0 is the record, $1 the first field, NF the field count and NR the record number.
+  -F SEP   Set the field separator. This does not handle CSV quoting.
+  -v K=V   Assign a variable before BEGIN. Repeat for more variables.
+  -f FILE  Read program text from FILE. -e CODE adds inline program text.
+  --posix, --traditional  Accepted without switching dialects. --version prints the version.
+  awk and gawk use the same interpreter with a subset of GNU extensions.
+Examples
+  printf 'A,2\nB,3\n' | awk -F, '{sum += $2} END {print sum}'  # prints 5
+  gawk -v min=10 '$2 > min {print $1}' scores.txt
+
+base64 [OPTIONS] [FILE]
+Encode bytes as Base64. Read standard input when FILE is omitted.
+  -d, --decode          Decode instead. Redirect binary output to a file.
+  -i, --ignore-garbage  Skip unrelated characters while decoding.
+  -w, --wrap N          Wrap encoded output at N columns. Use 0 for no wrapping.
+Examples
+  printf 'hello' | base64 -w 0
+  printf 'aGVsbG8=' | base64 -d  # prints hello
+
+basename [OPTIONS] PATH [SUFFIX]
+Print the last component of a path without accessing the file.
+  -a, --multiple    Treat all arguments as paths. Otherwise argument two is a suffix.
+  -s, --suffix STR  Remove a matching suffix and enable -a.
+  -z, --zero        End each result with NUL.
+Examples
+  basename 'src/main.rs' .rs  # prints main
+  basename -s .txt a.txt b.txt
+
+cat [OPTIONS] [FILE...]
+Copy files to standard output in order. Read stdin for - or when no files are given.
+  -n, --number          Number all lines. -b numbers nonempty lines only.
+  -s, --squeeze-blank   Collapse runs of blank lines.
+  -E, --show-ends       Mark line endings with $. -T shows tabs as ^I.
+  -v, --show-nonprinting  Show nonprinting characters. -e combines -vE, -t combines -vT.
+  -A, --show-all        Combine -vET to inspect invisible characters.
+Examples
+  cat -n README.md
+  cat a.txt b.txt > joined.txt  # use a separate output file
+
+cmp [OPTIONS] FILE1 FILE2 [SKIP1 [SKIP2]]
+Compare files byte by byte. Report the first difference by default. Use - for stdin.
+  -s, --silent            Return status only. -l lists all differing bytes.
+  -b, --print-bytes       Show differing characters as well.
+  -i, --ignore-initial N[:M]  Skip N and M initial bytes respectively.
+  -n, --bytes N           Compare at most N bytes.
+Examples
+  cmp -s a.bin b.bin && echo equal
+
+comm [OPTIONS] SORTED_FILE1 SORTED_FILE2
+Compare sorted files by line. Columns show left only, right only and common lines.
+  -1 -2 -3    Suppress the corresponding columns. Use -12 for common lines only.
+  --check-order / --nocheck-order  Enable or disable sort order checks.
+  --output-delimiter=STR  Separate columns with STR. --total adds counts.
+  -z          Use NUL between records.
+Examples
+  comm -12 <(sort a.txt) <(sort b.txt)
+
+cp [OPTIONS] SOURCE... TARGET
+Copy files or directories. Multiple sources require a directory. Existing files may be overwritten.
+  --reflink=never  Copy via reads and writes. auto permits ordinary copies. always is unavailable.
+  -r, -R, --recursive   Copy directories recursively. -a also preserves attributes and links where possible.
+  -i, --interactive     Prompt before overwriting. -n skips existing targets.
+  -f, --force           Retry by removing an inaccessible target. --remove-destination removes it first.
+  -u, --update          Copy only newer or missing files. -v reports each copy.
+  -p                    Preserve mode and timestamps. Select attributes with --preserve=mode,timestamps,links.
+  -L / -P / -H          Follow all links, none, or only command-line links. -d preserves links.
+  -b, --backup          Back up replaced files. -S SUFFIX sets the backup suffix.
+  -t, --target-directory DIR  Copy into DIR. -T treats the target as a regular path.
+  --parents             Recreate source path components under the target directory.
+Examples
+  cp -i 'my notes.txt' backup.txt
+  cp -rv src backup/  # backup exists, copy to backup/src
+
+cut SELECTION [OPTIONS] [FILE...]
+Select parts of each input line. Lists start at 1 and accept ranges such as 1,3-5,8-.
+  -b, --bytes LIST       Select bytes. -c LIST selects characters.
+  -f, --fields LIST      Select fields separated by tabs by default.
+  -d, --delimiter CHAR   Set the field separator. -s skips lines without it.
+  --complement           Invert selection. --output-delimiter=STR sets the output separator.
+  -z, --zero-terminated  Separate records with NUL.
+Examples
+  printf 'a:b:c\n' | cut -d: -f1,3  # prints a:c
+
+cygpath,unixpath,winpath [-u|-w|-m] [-a] [-p] PATH...
+Convert paths between Unix and Windows notation. Quote paths containing spaces.
+  -u, --unix       Use /c/dir (default for cygpath and unixpath).
+  -w, --windows    Use C:\dir (default for winpath).
+  -m, --mixed      Use C:/dir. -a makes paths absolute.
+  -p, --path       Convert a path list. -l is accepted for compatibility only.
+Examples
+  cygpath -w "$PWD"
+  unixpath 'C:\Users\demo'
+  winpath -a 'my folder'
+
+date [OPTIONS] [+FORMAT]
+Print the current time or a specified date. Start a format string with +.
+  -u, --utc        Use UTC. -d STRING parses a date such as @0.
+  -r, --reference FILE  Use modification time. -f FILE reads one date per line.
+  -I, --iso-8601   ISO date. -R uses email format. --rfc-3339=seconds includes the zone.
+  %Y year  %m month  %d day  %H hour  %M minute  %S second  %s Unix time  %z offset
+Examples
+  date '+%Y-%m-%d %H:%M:%S'
+  date -u -d @0 '+%Y-%m-%d'  # prints 1970-01-01
+
+diff [OPTIONS] PATH1 PATH2
+Compare files line by line or compare directories.
+  -u, --unified       Unified diff. -U N sets context lines. -L NAME sets a label.
+  -c, --context       Context diff. -C N sets context. --normal uses plain format. -e emits ed commands.
+  -y, --side-by-side  Show columns. -W N sets width. --suppress-common-lines hides equal lines.
+  -q, --brief         Report differences only. -s also reports identical files.
+  -i, --ignore-case   Ignore case. -w ignores all whitespace. -b ignores changes in spacing.
+  -B                  Ignore blank lines. -I REGEX ignores matching changes. --strip-trailing-cr removes CR.
+  -r, --recursive     Descend into directories. -N treats missing files as empty. -x GLOB excludes names.
+  -a                  Treat input as text. -p shows C functions. -F REGEX selects function lines.
+Examples
+  diff -u old.txt new.txt
+  diff -qr dir1 dir2
+
+dirname [-z] PATH...
+Print the parent directory of each path. Print . when there is no directory component.
+  -z, --zero   End each result with NUL to handle embedded newlines.
+Examples
+  dirname 'src/main.rs'  # prints src
+
+dos2unix,unix2dos [--stdout] [FILE...] | -n INPUT NEW_OUTPUT
+Convert UTF-8 line endings. dos2unix converts CRLF to LF and unix2dos converts LF to CRLF.
+  Read stdin by default. Use --stdout to stream files. Never redirect to the input file.
+  -n, --newfile INPUT NEW_OUTPUT  Convert one file without overwriting an existing name.
+  The output directory must support hard links. NUL and invalid UTF-8 are rejected.
+Examples
+  dos2unix -n windows.txt linux.txt
+  unix2dos < linux.txt > windows-copy.txt
+
+du [OPTIONS] [PATH...]
+Report disk usage starting at the current directory by default.
+  -s, --summarize   Show one total per argument. -c adds a grand total.
+  -h, --human-readable  Scale to K, M or G. --si uses powers of 1000.
+  -a, --all         Include files. -d N limits depth.
+  -b, --bytes       Report apparent bytes. -k uses KiB. -B SIZE sets the unit.
+  --apparent-size   Use logical sizes. --inodes counts entries. -l counts hard links repeatedly.
+  -L / -P / -H      Follow all links, none, or only command-line links.
+  -S                Exclude subdirectory totals. --threshold=SIZE filters by size.
+  --exclude=GLOB    Skip matching names. -X FILE reads exclusions.
+  --time[=mtime]    Show the latest modification time in each subtree, including the directory.
+  -0, --null        End output with NUL. --files0-from=FILE reads NUL-separated paths.
+Examples
+  du -sh .
+  du -h -d 1 --exclude='.git' .
+
+env [OPTIONS] [NAME=VALUE ...] [COMMAND [ARG...]]
+Run a command with a temporary environment or print the environment if no command is given.
+  -i, --ignore-environment  Start empty. -u NAME removes a variable.
+  -C, --chdir DIR           Change directory. -S TEXT splits a command string.
+  -0, --null                Separate printed entries with NUL.
+Examples
+  env MODE=test printenv MODE  # prints test
+  env -i MODE=dev
+
+envsubst [-v] [FORMAT]
+Expand $NAME and ${NAME} in standard input. Unset variables expand to empty strings.
+  Supply a single-quoted format to restrict substitution to the variables it names.
+  -v, --variables   List names referenced by the format without reading stdin.
+Examples
+  printf 'home=$HOME\n' | envsubst '$HOME'
+  envsubst -v '$HOME/$USER'
+
+expand [OPTIONS] [FILE...]
+Convert tabs to spaces every eight columns. UTF-8 uses display widths, C counts bytes.
+  -t, --tabs N or LIST  Set spacing or explicit stops. -i converts leading tabs only.
+Examples
+  printf 'a\tb\n' | expand -t 4
+
+expr EXPRESSION
+Evaluate integer or string expressions. Pass each operand and operator separately.
+  + - * / %   Arithmetic. Quote the multiplication sign and parentheses.
+  = != < <= > >=   Compare operands. Quote < and > to prevent redirection.
+  STRING : REGEX   Match from the start. length STRING returns its length.
+Examples
+  expr 6 '*' 7  # prints 42
+
+find [START...] [EXPRESSION...]
+Search directory trees. Start at . by default. Quote patterns to prevent shell expansion.
+  -name GLOB / -iname GLOB  Match names with or without case sensitivity.
+  -path / -ipath GLOB       Match paths. -regex and -iregex use regular expressions.
+  -type f|d|l               Select files, directories or links. -empty matches empty entries.
+  -size +10M / -size -5k    Larger than 10 MiB or smaller than 5 KiB. -newer FILE compares modification times.
+  -mtime N / -mmin N        Match age in days or minutes. -atime and -ctime use access or change time.
+  -mindepth N / -maxdepth N  Limit depth. -depth visits children first. -prune skips a subtree.
+  -L / -P / -H              Follow all links, none, or only starting links. Put before paths.
+  -a / -o / !               AND, OR, NOT. Adjacent tests imply AND. Group with \( and \).
+  -print / -print0          End paths with newline or NUL. -printf FORMAT customizes output.
+  -exec COMMAND {} \;       Run once per match. Use {} + for batches. -quit stops traversal.
+  -delete                   Delete matching paths. Preview with -print first.
+Examples
+  find src -type f -name '*.rs'
+  find . -name '*.txt' -print0 | xargs -0 -r wc -l
+
+fold [OPTIONS] [FILE...]
+Wrap long lines at 80 columns by default.
+  -w, --width N   Set width. -s prefers breaks at spaces.
+  -b, --bytes     Count bytes. Default UTF-8 mode keeps graphemes together. C counts single bytes.
+Examples
+  printf 'one two three\n' | fold -s -w 8
+
+grep,egrep,fgrep [OPTIONS] PATTERN [FILE...]
+Print lines matching a pattern. Read standard input when no file is given.
+  -G / -E / -F   Basic regex, extended regex (egrep), or fixed strings (fgrep).
+  -P             Perl-style regex subset. Repeat -e PATTERN or read patterns with -f FILE.
+  -i, --ignore-case  Ignore case. -v inverts matches. -w matches words. -x matches whole lines.
+  -n, --line-number  Show line numbers. -H shows filenames, -h hides them. -b prints byte offsets.
+  -o, --only-matching  Print matched text only. -c counts lines. -m N limits matches.
+  -l / -L        List files with or without matches. -q returns status only. -s hides file errors.
+  -A N / -B N / -C N  Show N lines after, before or around matches.
+  -r, -R, --recursive  Search recursively. Filter with --include=GLOB, --exclude=GLOB or --exclude-dir=GLOB.
+  -a / -I        Treat binary files as text or skip them. -U keeps raw bytes.
+  -z / -Z        Use NUL to separate records or terminate filenames.
+Examples
+  grep -in 'error' app.log
+  grep -rn --include='*.rs' 'TODO' src
+  printf 'a.b\naxb\n' | fgrep 'a.b'  # prints only a.b
+  egrep 'warn|error' app.log
+
+gzip,gunzip [OPTIONS] [FILE...]
+Compress to .gz with gzip or decompress with gunzip. With no files, read stdin and write stdout.
+  -c, --stdout       Write to stdout. -k keeps the source file.
+  -d, --decompress   Decompress. -t tests compressed data.
+  -1 through -9      Fastest to smallest. --fast means -1 and --best means -9.
+  -n, --no-name      Omit name and time. File compression stores both by default.
+  -N, --name         Restore stored name and time when decompressing.
+  -l, --list         Verify and list sizes and ratio across all members.
+  -f, --force        Replace existing output. -r, --recursive walks directories.
+  -S, --suffix SUF   Change .gz suffix. -v, --verbose adds details. -q, --quiet hides warnings.
+  --rsyncable        Flush compression at content boundaries for incremental sync.
+  --synchronous      Use synchronous file writes. No effect on stdout.
+  -V, --version      Show the fsh-tools version.
+Examples
+  gzip -k report.txt
+  gunzip -c report.txt.gz > copy.txt
+
+head [OPTIONS] [FILE...]
+Print the first 10 lines of each file by default. Read stdin if no files are given.
+  -n, --lines N   Print N lines. -n -N omits the last N lines.
+  -c, --bytes N   Count bytes, which can split multibyte characters.
+  -q / -v         Never or always show file headers. -z uses NUL between records.
+Examples
+  head -n 5 app.log
+  seq 10 | head -n -2
+
+hostname
+Print the local host name without changing system settings.
+Examples
+  hostname
+  host=$(hostname)
+
+install [-D] [-m OCTAL] SOURCE... DEST
+Copy a file, or use install -d DIR... to create directories.
+  -D                Create missing destination parents. Multiple sources require an existing directory.
+  -d, --directory   Create directories and missing parents.
+  -m, --mode MODE   Set Unix permissions such as 755. Windows uses ACLs and rejects explicit modes.
+Examples
+  install -d build/bin
+  install tool.sh build/bin/tool.sh
+
+join [OPTIONS] FILE1 FILE2
+Combine sorted files on a shared field. The default key is the first whitespace-delimited field.
+  -1 N / -2 N   Set key fields separately, counting from 1. -j N sets both.
+  -t CHAR       Set the separator. -i ignores case. --header handles headers separately.
+  -a 1|2        Include unmatched rows from that file. -v 1|2 prints only unmatched rows.
+  -o LIST       Select fields such as 0,1.2,2.2 where 0 is the key. -e TEXT fills empty fields.
+  -z            Separate records with NUL.
+Examples
+  join users.txt scores.txt
+  join -t, -a 1 -e NA -o 0,1.2,2.2 users.csv scores.csv
+
+jq [OPTIONS] 'FILTER' [FILE...]
+Query or transform JSON. A dot selects the current value, .name a field and .[] each element.
+  -r, --raw-output     Print unquoted strings. -j also omits newlines. --raw-output0 ends with NUL.
+  -c, --compact-output  Compact output. -S sorts keys. -a escapes non-ASCII. --indent N sets indentation.
+  -n, --null-input     Run once on null. -R reads raw lines. -s collects all input.
+  -e, --exit-status    Exit 1 for a final false or null, 4 for no result.
+  -f FILE              Read a filter. --arg NAME VALUE binds text, --argjson NAME VALUE binds JSON.
+  --rawfile NAME FILE  Bind file text. --slurpfile NAME FILE binds an array of JSON values.
+  The fsh-tools version of jq cannot import modules. Run type -a jq in fsh to see the search order.
+  For modules, run a compatible jq by absolute path or put its directory before fsh's bin on PATH.
+Examples
+  printf '{"name":"fsh"}\n' | jq -r '.name'
+  jq -n --arg name fsh '{tool:$name}'
+
+ln [OPTIONS] TARGET [LINK_NAME]
+Create a hard link. Symbolic links on Windows may require Developer Mode or privileges.
+  -s, --symbolic   Create a symbolic link. -r makes its target relative.
+  -f / -i          Replace existing destinations or prompt first. -n avoids following directory links.
+  -t DIR           Create links in DIR. -T treats the destination as a link name. -v reports actions.
+Examples
+  ln data.txt copy.link
+  ln -s ../shared shared
+
+ls [OPTIONS] [PATH...]
+List files or directory contents. With no paths, list the current directory.
+  -a, --all         Include hidden entries. -A omits . and .. . -d lists directories themselves. -R recurses.
+  -l                Long format. -h scales sizes to K, M and larger units. Combine as -lh.
+  -g / -o / -G      Long format without owner or group, or suppress group. -n shows numeric IDs.
+  -1 / -m           One per line or comma separated. -Q quotes names. -b escapes special characters.
+  -F / -p           Mark types or append slashes to directories. -L follows symbolic links.
+  -t / -S / -X / -v  Sort by time, size, extension or version. -r reverses. -U skips sorting.
+  -u / -c           Use access or change time. --full-time shows full timestamps.
+  -I GLOB / --hide=GLOB  Filter names. --group-directories-first puts directories first.
+  -i, --inode       Print the file ID. Unavailable fields such as Windows user IDs show ?.
+  --color[=WHEN]    Color directories and symlinks. Use always (default with flag), auto (terminal), or never.
+Examples
+  ls -lah
+  ls -lt src | head -n 10
+
+md5sum,sha256sum [OPTIONS] [FILE...]
+Compute digests of files or stdin. Verify a list with the same command used to create it.
+  -c, --check    Verify listed digests. --quiet reports problems only. --status returns status only.
+  -w, --warn     Warn about malformed lines. --strict treats them as errors.
+  -b / -t        Binary or text marker. -z ends output with NUL and cannot be used with -c.
+Examples
+  sha256sum archive.zip > checksums.txt
+  sha256sum -c checksums.txt
+  md5sum data.bin
+
+mkdir [OPTIONS] DIR...
+Create one or more directories.
+  -p, --parents    Create missing parents and accept existing directories.
+  -m, --mode MODE  Set permissions where supported. -v reports created directories.
+Examples
+  mkdir -p build/output
+  mkdir -v 'Project FILE'
+
+mktemp [OPTIONS] [TEMPLATE]
+Create a temporary file and print its path. Use a run of X characters in the template.
+  -d, --directory   Create a directory. -p DIR sets the parent. --suffix=TEXT adds a suffix.
+  -q, --quiet       Suppress errors. -u prints a name without reserving it.
+Examples
+  tmp=$(mktemp)
+  mktemp -d -p . work.XXXXXX
+
+mv [OPTIONS] SOURCE... TARGET
+Move or rename files and directories. Multiple sources require a destination directory.
+  -i / -n / -f    Prompt before replacing, skip existing files or force replacement.
+  -u, --update    Move newer or missing files only. -b backs up replaced files.
+  -t DIR          Set the target directory. -T treats the target as a regular path. -v reports moves.
+Examples
+  mv -i old.txt new.txt
+  mv -nv a.log b.log archive/
+
+nl [OPTIONS] [FILE...]
+Number lines, skipping blank body lines by default.
+  -b STYLE   Body numbering. Use a for all, t for nonempty, n for none or pREGEX for matches.
+  -h STYLE / -f STYLE   Set header or footer numbering.
+  -v N / -i N   Set starting number or increment. -w N sets width. -s TEXT follows the number.
+  -n FORMAT     ln aligns left, rn aligns right, rz pads with zeros.
+Examples
+  nl -ba notes.txt
+  printf 'a\nb\n' | nl -n rz -w 3 -s '  '
+
+nohup COMMAND [ARG...]
+Run a command with hangup handling. Terminal output is redirected to nohup.out when possible.
+  Append & to run in the background. Redirect explicitly to choose a log file.
+  Windows keeps descendants in a job until the command or its host exits.
+Examples
+  nohup sleep 10 > job.log 2>&1 &
+
+nproc [--all] [--ignore=N]
+Print the processor count, for example to choose build parallelism.
+  --all       Count all processors. --ignore=N subtracts N with a minimum result of 1.
+  --version   Print the version.
+Examples
+  nproc
+  nproc --ignore=1
+
+od [OPTIONS] [FILE...]
+Inspect bytes, including byte order marks, line endings and hidden characters.
+  -A BASE      Address format. Use x for hex, d for decimal, o for octal or n to hide.
+  -j N / -N N  Skip N bytes or read at most N bytes.
+  -t TYPE      x1 shows hex bytes, u1 unsigned decimal and c characters. -h and -x use x2.
+  -v           Show repeated lines. --endian=big or little sets byte order.
+Examples
+  printf 'A\r\n' | od -An -tx1
+  od -N 16 -t x1 data.bin
+
+paste [OPTIONS] [FILE...]
+Combine corresponding lines from files using tabs by default. Use - for stdin.
+  -d, --delimiters LIST   Cycle through the given separators.
+  -s, --serial            Join each file into one line. -z uses NUL between records.
+Examples
+  paste names.txt scores.txt
+  seq 3 | paste -sd,
+
+printenv [-0] [NAME...]
+Print exported variables or the values of named variables. Missing names give a nonzero status.
+  -0, --null   End entries with NUL to handle values containing newlines.
+Examples
+  printenv PATH
+  printenv HOME PATH
+
+readlink [OPTIONS] PATH...
+Print the stored target of a symbolic link without expanding it by default.
+  -f, --canonicalize  Resolve a path allowing a missing last component. -e requires all, -m allows missing parts.
+  -n / -z             Omit the final newline or use NUL. -q suppresses diagnostics.
+Examples
+  readlink current
+  readlink -f .
+
+realpath [OPTIONS] PATH...
+Print normalized absolute paths.
+  -e / -m        Require existing paths or allow missing components.
+  -L / -P        Process .. first or resolve symlinks first. -s leaves links unresolved.
+  --relative-to=DIR   Print paths relative to DIR. --relative-base=DIR limits relative output.
+  -q             Suppress diagnostics. -z ends results with NUL.
+Examples
+  realpath .
+  realpath --relative-to=. src/main.rs
+
+rev [FILE...]
+Reverse each UTF-8 line by grapheme cluster. Read stdin for - or when no files are given.
+Examples
+  printf 'abc\n' | rev
+  rev notes.txt
+
+rm [OPTIONS] PATH...
+Delete files without using the recycle bin. Check paths carefully before recursive deletion.
+  -r, -R, --recursive   Remove directories and their contents. -d removes empty directories.
+  -i / -I               Prompt for each removal or once for large or recursive operations.
+  -f, --force           Ignore missing paths and suppress prompts. -v reports removals.
+  --                    End options before filenames beginning with a dash.
+Examples
+  rm -i old.txt
+  rm -- -old.log
+
+rmdir [OPTIONS] DIR...
+Remove empty directories. Nonempty directories cause an error by default.
+  -p, --parents                 Also remove parents that become empty. -v reports removals.
+  --ignore-fail-on-non-empty    Ignore failures caused by nonempty directories.
+Examples
+  rmdir build/empty
+  rmdir -p tmp/a/b
+
+sed [OPTIONS] 'SCRIPT' [FILE...]
+Edit lines and print results to stdout by default. s/old/new/g replaces every match on a line.
+  -n, --quiet           Disable automatic printing. Use p to print selected lines.
+  -E, --regexp-extended  Use extended regex. Repeat -e SCRIPT or use -f FILE to read commands.
+  -i[SUFFIX]            Edit files in place. Attach a backup suffix to -i. Preview first.
+  -s, --separate        Count lines per file. -z uses NUL records. -u, --unbuffered writes immediately.
+  --sandbox             Reject script execution and r/R/w/W file access.
+  Addresses include 2,5 for lines 2 through 5 and /error/ for matches. d deletes, p prints, q quits.
+Examples
+  sed -n '2,5p' notes.txt
+  sed -i.bak 's/debug=true/debug=false/g' app.conf
+
+seq [OPTIONS] [START [STEP]] END
+Generate numbers. Start and step default to 1. Use a negative step to count down.
+  -s, --separator TEXT   Set the separator, normally a newline.
+  -w, --equal-width      Pad with zeros. -f FORMAT sets a floating-point format.
+Examples
+  seq -s, 1 2 9
+  seq 5 -1 1
+
+shuf [OPTIONS] [FILE]
+Shuffle input lines or sample from arguments or an integer range.
+  -e, --echo           Treat each argument as an item. -i LOW-HIGH includes both endpoints.
+  -n, --head-count N   Print at most N items. -r samples with replacement indefinitely unless limited.
+  -o FILE              Write results to FILE. -z uses NUL separators.
+Examples
+  shuf -n 3 names.txt
+  shuf -i 1-100 -n 5
+
+sleep DURATION...
+Pause for the sum of the given durations. Seconds are the default.
+  Use s for seconds, m for minutes, h for hours or d for days. Fractions are allowed.
+  --version   Print the version.
+Examples
+  sleep 0.5
+  sleep 1m 5s
+
+sort [OPTIONS] [FILE...]
+Sort lines by the entire line by default. With no files, read stdin.
+  -n / -g / -h    Numeric, general floating point or scaled values such as 2K. -V sorts versions, -M months.
+  -r, --reverse   Reverse order. -u keeps unique keys. -s preserves ties. -R randomizes order.
+  -t CHAR         Set the field separator. -k START[,END] selects a key from field 1 onward. Append n or r for ordering.
+  -b / -f         Ignore leading blanks or case. -d uses dictionary order. -i ignores nonprinting characters.
+  -c / -C         Check order with or without diagnostics. -m merges sorted files.
+  -o FILE         Overwrite FILE. -z separates records with NUL.
+  --parallel=N    Limit in-memory sorting workers. Small inputs can use fewer workers.
+  -S, --buffer-size=SIZE  Sort in blocks. Default unit KiB, suffix b, K, M or G.
+  -T, --temporary-directory=DIR  Use the last DIR for runs. Block target defaults to 8 MiB.
+  -S or -T uses single-threaded merging. Long lines and overhead can exceed SIZE.
+Examples
+  printf '10\n2\n' | sort -n
+  sort -t, -k2,2nr scores.csv
+
+split [OPTIONS] [FILE [PREFIX]]
+Split input into files of 1000 lines each by default. The default prefix is x. Use - for stdin.
+  -l, --lines N    Limit lines per file. -b SIZE splits by bytes, such as 1M, and may split lines.
+  -t CHAR          Set the record separator. -d uses decimal suffixes, -x hexadecimal.
+  --additional-suffix=STR   Append STR after the sequence number. Avoid existing filenames.
+Examples
+  split -l 500 -d app.log log-
+  split -b 1M archive.zip part-
+
+stat [OPTIONS] FILE...
+Show file metadata including type, size and timestamps.
+  -L, --dereference   Follow symbolic links. -c FORMAT customizes output.
+  %n name, %s bytes, %F type, %Y modification epoch, %h link count, %a octal mode, %% percent.
+  %y modified, %x accessed, %w created. Uppercase for epoch seconds. %i file ID, %U/%G owner/group, Unix %u/%g numeric IDs.
+  On Windows %a reflects the read-only attribute only, not full access permissions.
+Examples
+  stat README.md
+  stat -c '%n %s' data.bin
+
+tac [OPTIONS] [FILE...]
+Print records from each file in reverse order. Records end at newlines by default.
+  -s, --separator STR   Set the separator. -r interprets it as a regular expression.
+  -b, --before          Attach the separator to the beginning of the record.
+Examples
+  seq 3 | tac
+  tac app.log | head -n 5
+
+tail [OPTIONS] [FILE...]
+Print the last 10 lines by default. Press Ctrl+C to stop following a log.
+  -n, --lines N   Print the last N lines. -n +N starts at line N. -c N counts bytes.
+  -f, --follow    Follow appended data. -F follows by name and retries after log rotation.
+  -q / -v         Never or always print headers. -z uses NUL records.
+Examples
+  tail -n 20 app.log
+  tail -f app.log
+
+tee [OPTIONS] [FILE...]
+Copy stdin to stdout and each named file. Existing files are overwritten by default.
+  -a, --append    Append instead of overwriting.
+  -i, --ignore-interrupts  Ignore SIGINT (Ctrl+C on Windows) in tee only.
+  -p              Warn on non-pipe write errors. --output-error=exit stops on write errors.
+Examples
+  seq 5 | tee numbers.txt
+  date | tee -a run.log
+
+timeout [OPTIONS] DURATION COMMAND [ARG...]
+Limit command runtime. Use seconds or suffixes s, m, h, d. Timeout normally returns 124 or 137 for KILL.
+  -s, --signal SIGNAL     Signal at timeout, default TERM.
+  -k, --kill-after TIME   Wait this long after the first signal before forcing termination.
+  --preserve-status       Keep the child status. --verbose reports signals.
+  --foreground            Unsupported. Returns 125 without starting the command.
+Examples
+  timeout 2s sleep 5
+  timeout -k 2s 30s cargo test
+
+touch [OPTIONS] FILE...
+Update timestamps to the current time by default. Create missing files unless -c is used.
+  -a / -m         Update only access or modification time. -c skips missing files. -h leaves links unresolved.
+  -r, --reference FILE   Copy timestamps. -d STRING specifies a date and time.
+  -t TIME         Use [[CC]YY]MMDDhhmm[.ss] format.
+Examples
+  touch build.stamp
+  touch -c -r src.txt copy.txt
+
+tr [OPTIONS] SET1 [SET2]
+Translate, delete or squeeze characters from stdin. Sets accept ranges such as a-z.
+  -d, --delete         Delete characters in the set. -s squeezes repeats from the last set.
+  -c, --complement     Complement SET1. -t truncates SET1 to the length of SET2.
+Examples
+  printf 'hello\n' | tr 'a-z' 'A-Z'
+  printf 'a   b\n' | tr -s ' '
+
+uname [OPTIONS]
+Print system information. The default is the kernel name.
+  -a, --all   Show all information. -s kernel name, -n host name, -m machine architecture.
+  -r          Kernel release. -v kernel version.
+Examples
+  uname -a
+  uname -m
+
+uniq [OPTIONS] [INPUT [OUTPUT]]
+Combine adjacent equal lines. Sort first to count duplicates across the entire file.
+  -c, --count       Prefix lines with counts. -d shows repeats only, -u unique lines only.
+  -i, --ignore-case  Ignore case. -f N skips fields. -s N skips characters after skipped fields.
+  -w N              Compare at most N characters. -z uses NUL separators.
+Examples
+  sort names.txt | uniq -c
+  printf 'a\na\nb\n' | uniq -d
+
+wc [OPTIONS] [FILE...]
+Count newlines, words and bytes by default, in that order.
+  --total=WHEN  auto (default), always, never, or only (totals without a label).
+  -l, --lines   Count newlines. A final unterminated line adds none. -w counts words.
+  -c, --bytes   Count bytes. -m counts characters. -L reports maximum display width.
+  --files0-from=FILE   Read NUL-separated paths from FILE or use - for stdin.
+Examples
+  wc -l app.log
+  printf 'hello' | wc -mc
+
+whoami
+Print the name of the current user.
+  --version   Print the version.
+Examples
+  whoami
+  user=$(whoami)
+
+xargs [OPTIONS] [COMMAND [INITIAL_ARG...]]
+Build command lines by appending input arguments in batches. By default quotes and backslashes protect whitespace.
+  -0, --null     Read NUL-separated items for arbitrary filenames. -d CHAR sets a delimiter.
+  -a FILE        Read items from FILE. -I TOKEN replaces TOKEN with the input item.
+  -n N / -L N    Limit arguments or lines per invocation. -s N limits command length.
+  -P N           Run up to N processes concurrently. Output order may vary.
+  -r             Skip empty input. -t prints commands before running them.
+Examples
+  find src -name '*.rs' -print0 | xargs -0 -r wc -l
+  printf 'a\nb\n' | xargs -n 1 echo
+
+yes [TEXT...]
+Print the supplied text repeatedly, one line at a time. The default is y.
+  Press Ctrl+C to stop or pipe to head to limit the number of lines.
+Examples
+  yes | head -n 3
+  yes ok | head -n 3

@@ -1,0 +1,56 @@
+fsh-tools
+Copyright (c) 2026 LarryE135
+
+fsh-tools is licensed under the MIT License (see LICENSE in this repository).
+Source code: https://github.com/matrixheaven/fsh-tools
+Upstream: https://github.com/LarryE135/fl-bash (v1.2.3)
+
+See Cargo.lock for resolved versions, THIRD_PARTY_LICENSES.md for the
+locked component inventory and THIRD_PARTY_LICENSE_TEXTS.txt for upstream
+URLs, license texts and copyright notices.
+
+Optional Windows pager: less 710, Copyright (C) 1984-2026 Mark Nudelman.
+Includes Henry Spencer's regexp.c, Copyright (c) 1986 University of Toronto.
+https://www.greenwoodsoftware.com/less/less-710.tar.gz
+See fsh-tools/tools/less/NOTICE and the installer's SOURCES.txt for terms.
+
+Optional text commands (unmodified Cargo sources, see sources.json):
+column: unicode-width 0.2.3, Copyright (c) 2015 The Rust Project Developers, MIT.
+xxd: data-encoding 2.12.0, MIT. No Vim xxd or hexyl source included.
+iconv: encoding_rs 0.8.44, Copyright Mozilla Foundation, MIT, with
+WHATWG (Apple, Google, Mozilla, Microsoft) data under BSD-3-Clause.
+file: local signatures only, no libmagic database or infer code.
+See THIRD_PARTY_LICENSE_TEXTS.txt for the full notices.
+
+Optional compression commands (unmodified Rust crates, see sources.json):
+XZ and LZMA: lzma-rust2 0.27.0 by hasenbanck and contributors, Apache-2.0,
+derived from lzma-rust and Tukaani XZ for Java.
+Bzip2: bzip2 0.6.1, Copyright (c) 2014-2025 Alex Crichton and Contributors,
+MIT. Uses libbz2-rs-sys 0.2.8 (bzip2-1.0.6 license), a Rust translation by
+Trifecta Tech Foundation and contributors of work by Julian R Seward,
+Federico Mena Quintero and Micah Snyder.
+zcat uses flate2 1.1.11 with miniz_oxide, MIT. The zlib-rs experiment is
+not distributed. See THIRD_PARTY_LICENSE_TEXTS.txt for copyright and terms.
+
+Optional archive commands by fsh-tools contributors, MIT. Unmodified Rust
+dependencies include tar 0.4.47 (The tar-rs Project Contributors, MIT),
+zip 9.10.1 (Mathijs van de Nes and zip-rs contributors, MIT), sevenz-rust2
+0.30.0 (hasenbanck and sevenz-rust contributors, Apache-2.0), time 0.3.55
+(Jacob Pratt and contributors, MIT) and tempfile 3.27.0 (Steven Allen,
+The Rust Project Developers and contributors, MIT). See SOURCES.txt and
+THIRD_PARTY_LICENSE_TEXTS.txt for sources and redistribution terms.
+Windows bsdtar and upstream 7-Zip were used for testing only.
+
+Optional stream codecs, unmodified. zstd-rs (Alexandre Bury) statically
+links Zstandard 1.6.0 (Meta Platforms, Inc. and affiliates). See the
+BSD terms for bindings, native source and legacy notices. lz4_flex
+(Pascal Seitz) and twox-hash (Jake Goulding) use MIT. Rust Brotli and its
+allocators (Dropbox, Inc., Daniel Reiter Horn and contributors) include
+BSD-3-Clause and MIT notices for the Brotli Authors. Retain the full
+terms in THIRD_PARTY_LICENSE_TEXTS.txt. No upstream CLI is bundled.
+
+Optional unmodified Windows x64 programs: ripgrep 16.0.0 (Andrew Gallant),
+fd 10.5.2 (The fd developers), bat 0.27.0 (bat-developers). Distributed
+under MIT. See SOURCES.txt for the full upstream notices and release URLs.
+For embedded bat resources run bat --acknowledgements. Microsoft Edit,
+oc-rsync, GNU patch and diffy are not distributed.

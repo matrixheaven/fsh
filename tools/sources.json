@@ -1,0 +1,145 @@
+{
+  "version": "2.8.0",
+  "owner": "Copyright (c) 2026 LarryE135 and fsh-tools contributors",
+  "source": "https://github.com/matrixheaven/fsh-tools (checkout the listed revision, then cargo build --locked --release)",
+  "changes": "Derived from https://github.com/LarryE135/fl-bash v1.2.3. Separate PATH programs, Windows Unicode I/O, optional checksum, text and file commands. No vendored uutils code.",
+  "distribution": "Windows user, no elevation. MIT, retain LICENSE and NOTICE. Rust dependencies as locked in Cargo.lock, unmodified. PATH alternatives are external and unmanaged.",
+  "native": [
+    "Windows kernel32, ntdll, shell32 and user32 supplied by the OS. Setup uses .NET Framework 4.x.",
+    "ps, df, free | windows-sys 0.61.2 | Microsoft | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs | unmodified",
+    "patch | tempfile (MIT), local unified-diff parser. GNU patch and diffy used only in tests.",
+    "zstd, unzstd, zstdcat, tar | Zstandard 1.6.0 | Meta Platforms, Inc. and affiliates | BSD-3-Clause | https://github.com/meta/zstd/tree/v1.6.0 | zstd-sys bundled C sources, unmodified, static, single-threaded"
+  ],
+  "assets": [
+    {
+      "kind": "port",
+      "owner": "Mark Nudelman and contributors (regexp.c: University of Toronto, Henry Spencer)",
+      "url": "https://www.greenwoodsoftware.com/less/less-710.tar.gz",
+      "revision": "710",
+      "license": "Less License and regexp.c notice",
+      "notice": "tools/less/NOTICE",
+      "changes": "MSVC build with /Brepro linker flag and fsh-tools VERSIONINFO resource. No source edits.",
+      "source": "tools/less/less-710.tar.gz in the listed fsh-tools revision. Build with python build.py on Windows x64.",
+      "path": "tools/less/less-710.tar.gz",
+      "sha256": "d1008fb78dcae1323ddab664bcb352a61f022b1b131bd8018548e021d975ec7a",
+      "distribution": "Independent less.exe. Retain copyright and notices."
+    }
+  ],
+  "crates": {
+    "data-encoding": [
+      "2.12.0",
+      "https://github.com/ia0/data-encoding/tree/3dbc50e85c25cb4782552c6e84d0079a8a2b0c12/lib",
+      "base32, xxd"
+    ],
+    "sha1": [
+      "0.11.0",
+      "https://github.com/RustCrypto/hashes/tree/2f00175af936de46b3ddefe65c4de93cb4e876e4/sha1",
+      "sha1sum"
+    ],
+    "sha2": [
+      "0.11.1",
+      "https://github.com/RustCrypto/hashes/tree/138dc5a05b93f8e49cda177fc6cfd7cc43673e5d/sha2",
+      "sha512sum, sha256sum"
+    ],
+    "encoding_rs": [
+      "0.8.44",
+      "https://github.com/hsivonen/encoding_rs/tree/8e8556af3cf976392b993a9dbe07456a5ef58469",
+      "iconv"
+    ],
+    "unicode-width": [
+      "0.2.3",
+      "https://github.com/unicode-rs/unicode-width/tree/f8c8b20d0ef0102dc4c136bcd5a1b39d2aef8a69",
+      "column"
+    ],
+    "lzma-rust2": [
+      "0.27.0",
+      "https://github.com/hasenbanck/lzma-rust2/tree/c573964a5cb31f9414a97ccacf21915932969fe4",
+      "xz, lzma and aliases, tar"
+    ],
+    "bzip2": [
+      "0.6.1",
+      "https://github.com/trifectatechfoundation/bzip2-rs/tree/eebf6e470f6c4a14295fcaf43c619ae4a0e5690a",
+      "bzip2, bunzip2, bzcat, tar"
+    ],
+    "libbz2-rs-sys": [
+      "0.2.8",
+      "https://github.com/trifectatechfoundation/libbzip2-rs/tree/2b4cdd41265622785e40605abca3ab161be8a132",
+      "bzip2, bunzip2, bzcat"
+    ],
+    "flate2": [
+      "1.1.11",
+      "https://github.com/rust-lang/flate2-rs/tree/cd06529164c5447958f309e649ffe6c9d6329865",
+      "gzip, gunzip, zcat, tar"
+    ],
+    "sevenz-rust2": [
+      "0.30.0",
+      "https://github.com/hasenbanck/sevenz-rust2/tree/dea0afcc0c9872ef7bf37482325d23fd8f83d2d1",
+      "7z"
+    ],
+    "tar": [
+      "0.4.47",
+      "https://github.com/composefs/tar-rs/tree/345f692523563e3c57f204b936aa97c75320b610",
+      "tar"
+    ],
+    "tempfile": [
+      "3.27.0",
+      "https://github.com/Stebalien/tempfile/tree/5c8fa12eb584931b4f1bccfde87eb72fbfa7dc61",
+      "tar, zip, unzip, 7z, patch"
+    ],
+    "time": [
+      "0.3.55",
+      "https://github.com/time-rs/time/tree/857d9c404c5b6f6cb64d1bfa604c695be3369e12",
+      "zip, unzip"
+    ],
+    "zip": [
+      "9.10.1",
+      "https://github.com/zip-rs/zip2/tree/2751e6df15df32d56d545951ce9a8333bbe2510c",
+      "zip, unzip"
+    ],
+    "alloc-no-stdlib": [
+      "3.0.0",
+      "https://github.com/dropbox/rust-alloc-no-stdlib/tree/c87781251c135aa8d099da54b60287f4ff0ccf1c",
+      "brotli"
+    ],
+    "alloc-stdlib": [
+      "0.3.0",
+      "https://github.com/dropbox/rust-alloc-no-stdlib/tree/0a81fd6928ea3b33c8cd484aa4575d50ffb98012",
+      "brotli"
+    ],
+    "brotli": [
+      "9.1.6",
+      "https://github.com/dropbox/rust-brotli/tree/013d682bc5b8b80208e27e461c747018d1f59aa3",
+      "brotli"
+    ],
+    "brotli-decompressor": [
+      "6.4.3",
+      "https://github.com/dropbox/rust-brotli-decompressor/tree/afe9eec9f96640cb41f951b8b233af761b370b17",
+      "brotli"
+    ],
+    "lz4_flex": [
+      "1.0.1",
+      "https://github.com/pseitz/lz4_flex/tree/3985f3d17268feb6894f5c313b6012d428af1454",
+      "lz4"
+    ],
+    "twox-hash": [
+      "2.1.5",
+      "https://github.com/shepmaster/twox-hash/tree/0222275b9e2faaa0a09eead8057753609ff891d1",
+      "lz4"
+    ],
+    "zstd": [
+      "0.14.6",
+      "https://github.com/gyscos/zstd-rs/tree/6a8ecdfd1976fd433f789e263f257440f790d89f",
+      "zstd, unzstd, zstdcat, tar"
+    ],
+    "zstd-safe": [
+      "8.5.0",
+      "https://github.com/gyscos/zstd-rs/tree/6a8ecdfd1976fd433f789e263f257440f790d89f",
+      "zstd, unzstd, zstdcat, tar"
+    ],
+    "zstd-sys": [
+      "2.2.1+zstd.1.6.0",
+      "https://github.com/gyscos/zstd-rs/tree/6a8ecdfd1976fd433f789e263f257440f790d89f",
+      "zstd, unzstd, zstdcat, tar"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+# Rust builds and release staging
+/target
+/release-candidate/
+/target-*
+/prebuilt/*.exe
+
+# Local environment overrides
+/env.sh
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Test and benchmark output
+/conformance-*.json
+/wintest-*.json
+/bench-windows.json
+/ws-*/
+
+# Python caches and temporary files
+**/__pycache__/
+*.pyc
+*.tmp
