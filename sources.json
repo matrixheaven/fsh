@@ -52,12 +52,12 @@
     "lzma-rust2": [
       "0.27.0",
       "https://github.com/hasenbanck/lzma-rust2/tree/c573964a5cb31f9414a97ccacf21915932969fe4",
-      "xz, lzma and aliases"
+      "xz, lzma and aliases, tar"
     ],
     "bzip2": [
       "0.6.1",
       "https://github.com/trifectatechfoundation/bzip2-rs/tree/eebf6e470f6c4a14295fcaf43c619ae4a0e5690a",
-      "bzip2, bunzip2, bzcat"
+      "bzip2, bunzip2, bzcat, tar"
     ],
     "libbz2-rs-sys": [
       "0.2.8",
@@ -67,7 +67,32 @@
     "flate2": [
       "1.1.11",
       "https://github.com/rust-lang/flate2-rs/tree/cd06529164c5447958f309e649ffe6c9d6329865",
-      "gzip, gunzip, zcat"
+      "gzip, gunzip, zcat, tar"
+    ],
+    "sevenz-rust2": [
+      "0.30.0",
+      "https://github.com/hasenbanck/sevenz-rust2/tree/dea0afcc0c9872ef7bf37482325d23fd8f83d2d1",
+      "7z"
+    ],
+    "tar": [
+      "0.4.47",
+      "https://github.com/composefs/tar-rs/tree/345f692523563e3c57f204b936aa97c75320b610",
+      "tar"
+    ],
+    "tempfile": [
+      "3.27.0",
+      "https://github.com/Stebalien/tempfile/tree/5c8fa12eb584931b4f1bccfde87eb72fbfa7dc61",
+      "tar, zip, unzip, 7z"
+    ],
+    "time": [
+      "0.3.55",
+      "https://github.com/time-rs/time/tree/857d9c404c5b6f6cb64d1bfa604c695be3369e12",
+      "zip, unzip"
+    ],
+    "zip": [
+      "9.10.1",
+      "https://github.com/zip-rs/zip2/tree/2751e6df15df32d56d545951ce9a8333bbe2510c",
+      "zip, unzip"
     ]
   }
 }

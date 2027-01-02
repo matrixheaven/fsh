@@ -204,6 +204,8 @@ def check():
     exercise(compare, run, GNU)
     from compress28 import exercise as streams
     streams(run, GNU, CASES)
+    from archive28 import exercise as archives
+    archives(run, CASES)
     for group in json.loads((ROOT / "components.json").read_text("utf8")):
         if group["default"] or group.get("platform") == "windows":
             continue

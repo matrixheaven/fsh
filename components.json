@@ -11,5 +11,6 @@
   {"payload":"file","kind":"standalone","default":false,"commands":["file"],"source":"src/extra/file.rs","dependencies":["std"]},
   {"payload":"fsh-xz","kind":"shared","default":false,"commands":["xz","unxz","xzcat","lzma","unlzma","lzcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["lzma-rust2"]},
   {"payload":"fsh-bz","kind":"shared","default":false,"commands":["bzip2","bunzip2","bzcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["bzip2","libbz2-rs-sys"]},
-  {"payload":"zcat","kind":"standalone","default":false,"commands":["zcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["flate2"]}
+  {"payload":"zcat","kind":"standalone","default":false,"commands":["zcat"],"source":"src/applets/packed.rs + src/applets/gzip.rs","dependencies":["flate2"]},
+  {"payload":"fsh-archive","kind":"shared","default":false,"commands":["tar","zip","unzip","7z"],"source":"src/applets/archive/mod.rs + src/applets/archive/tree.rs + src/applets/archive/formats.rs","dependencies":["tar","zip","sevenz-rust2","tempfile","time","flate2","lzma-rust2","bzip2"]}
 ]

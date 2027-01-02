@@ -12,6 +12,7 @@ fn main() {
     version::embed("fsh-xz", "XZ and legacy LZMA");
     version::embed("fsh-bz", "Bzip2 compression");
     version::embed("zcat", "Stream gzip members");
+    version::embed("fsh-archive", "TAR, ZIP and 7z archives");
     let target = std::env::var("TARGET").unwrap();
     if target.contains("windows-gnu") {
         println!("cargo:rustc-link-arg=-Wl,--stack,8388608");

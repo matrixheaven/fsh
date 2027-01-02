@@ -16,6 +16,7 @@ pub mod text;
 pub mod workflow;
 mod interop;
 mod gzip;
+pub(crate) mod archive;
 pub(crate) mod packed;
 pub mod xargs;
 
