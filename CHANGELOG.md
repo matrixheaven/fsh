@@ -6,6 +6,7 @@ Changes to fsh and its companion tools.
 
 ### 2.8.1 · Windows 安装维护与补全迁移
 
+- rsync 对应源码改为单独下载。安装和修复不再写入 41.86 MiB 的归档，升级时保留修改过的副本。
 - `uninstall.exe` 提供修复、修改工具和卸载。可使用同版或新版安装包，支持 `/REPAIR`、`/MODIFY` 和增量选择 `/ADD=`。
 - 官方补全目录与两个版本的包迁入 fsh 主仓。旧版客户端需升级后继续在线更新，已安装的本地规则不受影响。
 

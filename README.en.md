@@ -25,7 +25,7 @@ Inside fsh, type `cargo ` and press Tab. Run `type -a awk` to check which execut
 * **Default** adds [71 command names](tools/tools.txt). Check individual help for supported options.
 * **Custom** offers [40 additional commands](tools/commands/README.md), including tar, rg and a locally patched rsync. A full installation exposes 111 names. Related names can share one program via hard links.
 
-Open `uninstall.exe` to repair missing files, change the tool selection or uninstall. Choose a trusted newer `setup.exe` to add commands introduced in later versions. Keep the matching source archive with [rsync](tools/commands/rsync/README.md) when redistributing it.
+Open `uninstall.exe` to repair missing files, change the tool selection or uninstall. Choose a trusted newer `setup.exe` to add commands introduced in later versions. For [rsync](tools/commands/rsync/README.md), see `SOURCES.txt` for the GPL, source download and SHA-256. Provide matching source alongside redistributed binaries.
 
 ## Build from one checkout
 

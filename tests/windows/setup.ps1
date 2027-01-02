@@ -169,9 +169,30 @@ timeout 3 awk 'BEGIN{print "timeout"}'
         & "$dir\bin\$codec.exe" -kc $probe > "$probe.$suffix"
     }
     Assert-Result (Select-String -SimpleMatch 'PCRE2 10.45' "$dir\SOURCES.txt" -Quiet) 'PCRE2 notice'
-    Assert-Result ((Get-FileHash "$dir/rsync-source.tar.xz").Hash -eq (Get-Content "$stage/rsync-source.sha256")) 'source mismatch'
+    $archive = "$dir/rsync-source.tar.xz"
+    $hash = (Get-FileHash "$repo/tools/target/rsync-source.tar.xz").Hash.ToLowerInvariant()
+    $version = (Get-Item "$dir/fsh.exe").VersionInfo.ProductVersion
+    $url = "https://github.com/matrixheaven/fsh/releases/download/rsync-source-$version-$($hash.Substring(0,16))/rsync-source.tar.xz"
+    $rsyncCredits = Get-Content "$dir/SOURCES.txt" -Raw
+    Assert-Result ($rsyncCredits.Contains($url) -and $rsyncCredits.Contains("rsync-source.tar.xz SHA-256 $hash") -and
+        $rsyncCredits.Contains("GNU GENERAL PUBLIC LICENSE")) 'missing rsync source or license'
+    Assert-Result (!(Test-Path $archive) -and (Get-Item "$stage/setup.exe").Length -lt 40MB) 'embedded source'
     Invoke-Setup '/TOOLS=rsync'
-    Assert-Result ((Test-Path "$dir/rsync-source.tar.xz") -and (Get-ChildItem "$dir/bin" -File).Count -eq 1) 'rsync only'
+    Assert-Result (!(Test-Path $archive) -and (Get-ChildItem "$dir/bin" -File).Count -eq 1) 'rsync only'
+    # Simulate a managed legacy source, then a locally modified copy.
+    Set-Content $archive 'legacy'
+    $digest = (Get-FileHash $archive).Hash -replace '(..)(?=.)','$1-'
+    $entry = "rsync-source.tar.xz|$digest"
+    Add-Content "$dir/.fsh-install" $entry
+    Invoke-Setup
+    Assert-Result (!(Test-Path $archive)) 'legacy source retained'
+    Add-Content "$dir/.fsh-install" $entry
+    Set-Content $archive 'edited'
+    Invoke-Setup
+    Assert-Result ((Get-Content $archive) -eq 'edited') 'edited source lost'
+    Remove-Item -LiteralPath $archive,"$dir/bin/rsync.exe"
+    Invoke-Maintenance '/REPAIR'
+    Assert-Result (!(Test-Path $archive) -and (Test-Path "$dir/bin/rsync.exe")) 'rsync repair'
     python -B -X utf8 "$repo/tests/windows/sync28.py" "$dir/bin/rsync.exe"
     Invoke-Setup '/TOOLS=rg,fd,bat,patch'
     Assert-Result (!(Test-Path "$dir/rsync-source.tar.xz") -and !(Test-Path "$dir/bin/rsync.exe")) 'rsync not removed'

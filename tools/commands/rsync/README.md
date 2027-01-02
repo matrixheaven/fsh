@@ -1,6 +1,6 @@
 # rsync · Windows 本地同步
 
-安装时勾选 `rsync`。Windows 程序为 `rsync.exe`。安装器同时维护配套源码 `rsync-source.tar.xz`。先用 `rsync -rtni src/ dst/` 预演。
+安装时勾选 `rsync`。Windows 程序为 `rsync.exe`。从安装目录的 `SOURCES.txt` 获取对应的 `rsync-source.tar.xz` 下载地址和 SHA-256，核对后再解包。先用 `rsync -rtni src/ dst/` 预演。
 
 [命令索引](../README.md) · [安装指南](../../../docs/SETUP.md) · [S255](../../../docs/ROADMAP-v2.8.md#batch-8)
 
@@ -16,12 +16,12 @@
 
 在仓库根目录运行 `python -B tools/commands/rsync/build.py`。需要 Python 3.11+、Git、Windows SDK、MSVC 和 stable Rust。脚本锁定上游提交，核对源码包与许可，应用 Windows 补丁，禁用 compress 与 protocol 默认的 zlib-ng，使用 flate2 的 miniz_oxide 后端。上游原始源码归档 [rsync-064.zip](rsync-064.zip) 与补丁、许可和构建脚本由 fsh-tools 统一维护。构建按 SHA-256 校验归档，解压后从 crates/branding 的相对位置定位工作区，无需另建或克隆仓库。离线模式还需要 Cargo 缓存。构建结果位于 `tools/target/release/rsync.exe`，包版本由 fsh-tools 的 sources.json 决定。
 
-## Rebuild from installed source
+## Rebuild from corresponding source
 
 Extract `rsync-source.tar.xz` with an XZ-capable tar. The `oc-rsync` tree already includes the Windows patch and compression configuration. `dependencies` contains the original Cargo dependency sources and notices as individual tar files. `fsh` contains the packaging scripts, patch and GPL. In the extracted oc-rsync directory run the following in an x64 MSVC developer PowerShell with Git, Windows SDK and Rust stable. Cargo resolves the locked packages from its cache or crates.io. Do not reapply the patch.
 
 ```powershell
-$env:OC_RSYNC_BUILD_OVERRIDE = 'fsh-2.8.0'
+$env:OC_RSYNC_BUILD_OVERRIDE = 'fsh-2.8.1' # Match the version in rsync.rc
 $env:CARGO_PROFILE_RELEASE_LTO = 'false'
 $env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS = '8'
 $env:CARGO_PROFILE_RELEASE_OPT_LEVEL = 's'

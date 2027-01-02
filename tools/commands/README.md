@@ -42,7 +42,7 @@
 | [lz4](lz4/) | [S250](../../docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 确认帧格式与原始块的区别，覆盖流式解码、校验、截断和双向互读。 |
 | [brotli](brotli/) | [S251](../../docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 核对 .br 流、等级、标准输入、损坏样本与内存限制，记录组合许可。 |
 | [patch](patch/) | [S253](../../docs/ROADMAP-v2.8.md#batch-8) | 可选安装 | 先验统一差异、路径剥离、预演与反向应用。多文件失败保留现场，禁止写出工作根目录。 |
-| [rsync](rsync/) | [S255](../../docs/ROADMAP-v2.8.md#batch-8) | Windows 选装 | oc-rsync 0.6.4 加本地写入补丁，随附完整源码和许可。远端待验。 |
+| [rsync](rsync/) | [S255](../../docs/ROADMAP-v2.8.md#batch-8) | Windows 选装 | oc-rsync 0.6.4 加本地写入补丁，随附许可和完整源码下载地址。远端待验。 |
 | [edit](edit/) | [S257](../../docs/ROADMAP-v2.8.md#batch-9) | 仅外部 | 探测已有 Microsoft Edit，保持原名和独立程序。验证空格路径、中文保存、退出和终端恢复。 |
 | [rg](rg/) | [S258](../../docs/ROADMAP-v2.8.md#batch-9) | 可选安装 | 保持 rg 原名，对照忽略文件、正则、NUL 与无匹配退出码。保留 grep 的脚本语义。 |
 | [fd](fd/) | [S259](../../docs/ROADMAP-v2.8.md#batch-9) | 可选安装 | 保持 fd 原名，对照隐藏文件、排除规则、符号链接与 NUL 输出。保留 find 表达式。 |

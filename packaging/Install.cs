@@ -56,6 +56,7 @@ partial class Install {
         string[] known = payload.Keys.ToArray();
         string[] core = { "fsh.exe", "uninstall.exe", "LICENSE", "NOTICE", "THIRD_PARTY_LICENSE_TEXTS.txt", "SOURCES.txt", "commands.txt" };
         var allowed = new HashSet<string>(core.Concat(known.Concat(payload.Values).Select(n => @"bin\" + n + ".exe")));
+        // Legacy manifests only. Retire the archive if its recorded hash still matches.
         const string SyncSource = "rsync-source.tar.xz";
         allowed.Add(SyncSource);
         var old = new Dictionary<string,string>();
@@ -106,7 +107,6 @@ partial class Install {
         var next = new List<string>();
         if (!remove) {
             next.AddRange(core);
-            if (selected.Contains("rsync")) next.Add(SyncSource);
             next.AddRange(images.Except(selected).Select(n => @"bin\" + n + ".exe"));
             next.AddRange(selected.Select(n => @"bin\" + n + ".exe"));
         }
@@ -115,7 +115,7 @@ partial class Install {
             string file = Path.Combine(root, name);
             if (!File.Exists(file)) continue;
             if (old.ContainsKey(name) && old[name] == Hash(file)) owned.Add(name);
-            else if (!remove) throw new IOException("Existing or changed file: " + file);
+            else if (!remove && name != SyncSource) throw new IOException("Existing or changed file: " + file);
         }
         if (managed) owned.Add(State);
         bool createdRoot = !Directory.Exists(root) || flags.Contains(" +createdRoot");
@@ -132,12 +132,6 @@ partial class Install {
             if (!remove) {
                 foreach (string name in core)
                     if (name != "commands.txt") File.Copy(Path.Combine(source,name), Path.Combine(stage,name));
-                if (selected.Contains("rsync")) {
-                    string companion = Path.Combine(stage,SyncSource);
-                    File.Copy(Path.Combine(source,SyncSource),companion);
-                    if (Hash(companion).Replace("-","").ToLowerInvariant() != File.ReadAllText(Path.Combine(source,"rsync-source.sha256")).Trim())
-                        throw new IOException("Unexpected rsync source digest");
-                }
                 File.WriteAllLines(Path.Combine(stage,"commands.txt"),selected);
                 if (selected.Length > 0) {
                     foreach (string image in images) {

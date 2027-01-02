@@ -3,7 +3,6 @@
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -157,17 +156,17 @@ def generate(tools, stage, version):
             source_sha = sha(archive)
             if seal[archive.name] != source_sha:
                 raise ValueError("rsync source digest mismatch")
-            shutil.copyfile(archive, stage / archive.name)
-            (stage / "rsync-source.sha256").write_text(source_sha, encoding="ascii")
-            extract.extend(["SetCompress off", "File rsync-source.tar.xz", "SetCompress auto", "File rsync-source.sha256"])
+            tag = f"rsync-source-{version}-{source_sha[:16]}"
+            url = f"https://github.com/matrixheaven/fsh/releases/download/{tag}/{archive.name}"
             credits.extend([
                 "rsync | oc-rsync 0.6.4 | Ofer Chen and contributors | GPL-3.0-or-later",
                 "https://github.com/oferchen/rsync/tree/94226093b02650dde1e6f264dbfdf9f00716a078",
                 "Modified by fsh contributors 2027-01-02: Windows local file staging, miniz_oxide, PE resource.",
-                "See rsync-source.tar.xz for patched source, build instructions, GPL and dependency notices.",
+                "Free corresponding source (patched tree, build scripts and dependency sources):",
+                url,
                 "rsync-source.tar.xz SHA-256 " + source_sha,
             ])
-            size += archive.stat().st_size
+            credits.append((tools / "commands/rsync/COPYING").read_text("utf8"))
         label = image.replace("-", "_")
         sections.append(f'SectionGroup "$(group_{label})   {size:,} B"')
         sizes.append("StrCpy $1 0")

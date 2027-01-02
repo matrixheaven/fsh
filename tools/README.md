@@ -13,7 +13,7 @@ Windows 的 [components.json](components.json) 定义 22 个程序和 111 个命
 | Rust 命令 | [默认工具及编解码](src/applets/) · [新增命令](src/extra/) | 更新分派、清单、帮助、对应测试和[来源](sources.json) |
 | less | [源码与说明](commands/less/) | 用 MSVC 构建，保留作者和正则引擎声明 |
 | rg、fd、bat | [固定下载及摘要](upstream.json) | 校验压缩包、程序与授权文件，保留上游程序原始字节 |
-| rsync | [源码、补丁与重建步骤](commands/rsync/) | 独立 GPL 程序，连同匹配的源码包交付。远端与 ACL 仍待验证 |
+| rsync | [源码、补丁与重建步骤](commands/rsync/) | 独立 GPL 程序，匹配的源码包单独下载。远端与 ACL 仍待验证 |
 
 ## 构建与验证
 

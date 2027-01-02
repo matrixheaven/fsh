@@ -36,14 +36,14 @@ fsh/
 | [Zstandard](compat/modern-compression-v2.8.md) | zstd、unzstd、zstdcat | fsh-zstd.exe |
 | LZ4 和 Brotli | lz4、brotli | 各自独立的 EXE |
 | 统一补丁 | patch | 独立 patch.exe |
-| 文件同步 | rsync | Windows x64 独立选装，含 GPL 源码包 |
+| 文件同步 | rsync | Windows x64 独立选装，GPL 源码单独下载 |
 | 搜索与高亮 | rg、fd、bat | Windows x64 上游原版，各自独立 |
 
 **搜索与补丁**　`/S /TOOLS=patch,rg,fd,bat` 只选这四项。`patch --dry-run -p1 -i change.diff` 预演后再应用。用 `rg needle src` 搜索、`fd pattern` 找文件、`bat --paging=never file` 高亮查看。上游程序保留原帮助。Microsoft Edit 优先使用系统版本，缺少时可从 [Microsoft Edit](https://github.com/microsoft/edit/releases) 安装。
 
-**本地同步**　单选 `/S /TOOLS=rsync`，或在当前安装中加勾 rsync。命令行显式列表会替换原选择。先执行 `rsync -rtni src/ dst/` 预演，再用 `rsync -rti src/ dst/` 同步。默认本地写入使用临时文件，显式 `--inplace` 等选项保留上游行为。远端、守护模式和 ACL 待验。安装目录下 `rsync-source.tar.xz` 包含修改后的 oc-rsync 0.6.4、GPL 许可、构建步骤和依赖源码。取消选择时一并移除未修改的归档。详见[验证记录](compat/final-v2.8.md#rsync-选型)。
+**本地同步**　单选 `/S /TOOLS=rsync`，或在当前安装中加勾 rsync。命令行显式列表会替换原选择。先执行 `rsync -rtni src/ dst/` 预演，再用 `rsync -rti src/ dst/` 同步。默认本地写入使用临时文件，显式 `--inplace` 等选项保留上游行为。远端、守护模式和 ACL 待验。安装目录的 `SOURCES.txt` 提供 GPL 全文、修改说明、对应源码下载地址及 SHA-256。安装和修复均离线完成。升级时只清理旧清单中摘要仍匹配的源码包，用户修改过的副本会保留。详见[验证记录](compat/final-v2.8.md#rsync-选型)。
 
-**Search and patches**　Select patch, rg, fd and bat individually. Run `patch --dry-run -p1 -i change.diff` first. The upstream commands keep their original help. Existing programs earlier on PATH take precedence. Deselect a component to remove the managed copy. Edit remains external. The optional patched oc-rsync 0.6.4 includes its GPL source archive. Preview with `rsync -rtni src/ dst/`. Remote and daemon operation remain unverified.
+**Search and patches**　Select patch, rg, fd and bat individually. Run `patch --dry-run -p1 -i change.diff` first. The upstream commands keep their original help. Existing programs earlier on PATH take precedence. Deselect a component to remove the managed copy. Edit remains external. For patched oc-rsync 0.6.4, see `SOURCES.txt` for the GPL, source download and SHA-256. Preview with `rsync -rtni src/ dst/`. Remote and daemon operation remain unverified.
 
 `/S /TOOLS=zstdcat` 只安装流式解码入口。只用 `.tar.zst` 可选 `/S /TOOLS=tar`。归档组共享 1,407,488 字节的程序，较第六批增加 442,368 字节，单选 zip、unzip 或 7z 同样承担这份成本。
 
@@ -146,6 +146,8 @@ if ($setup.ExitCode) { throw "Setup failed ($($setup.ExitCode))" }
 ## 开发与复跑
 
 Windows x64 完整打包首次从上游 GitHub 下载 rg、fd 和 bat 的固定 ZIP。离线构建可预先按 [upstream.json](../tools/upstream.json) 中的原名放入 `tools/target/upstream/` 并设置 `$env:FSH_BUILD_OFFLINE=1`。缺包、归档或程序摘要不匹配、许可不匹配均会停止打包。完整构建另需 Python 3.11+、Git、stable Rust、MSVC 和 Windows SDK。[fsh-tools 中的 rsync](../tools/commands/rsync)使用随仓库提交的 `tools/commands/rsync/rsync-064.zip` 和同目录补丁，构建时不再克隆上游或初始化仓库。离线构建仍需预热 Cargo 缓存。安装时无需网络。上游三份 EXE 保留原始字节，不用本地证书重签。
+
+分发安装包前，将 `tools/target/rsync-source.tar.xz` 免费提供在安装包下载处，注明直接链接。主仓源码附件使用 `rsync-source-<fsh版本>-<源码SHA256前16位小写>` 标签。按 `target/setup/SOURCES.txt` 的链接匿名下载并核对完整摘要，验证通过后再分发程序。保留历史版本，切勿覆盖旧附件。离线再分发时一并提供匹配的源码。
 
 需要 PowerShell 7、Rust、Windows SDK 的 rc.exe、Git、Python 3.12+、Visual Studio x64 C++ 工具（含 nmake 和 vswhere）、NSIS 3 和 .NET Framework 4.x 编译器。根目录和 tools/ 共享 runtime/，独立锁定依赖。请在完整的 Git 检出中从根目录执行下列命令。仅构建 Shell 时见[开发指南](../CONTRIBUTING.md)。
 

@@ -61,4 +61,5 @@ GNU patch and diffy are not distributed.
 
 Optional rsync.exe is a modified oc-rsync 0.6.4 (Ofer Chen and contributors),
 GPL-3.0-or-later. See tools/commands/rsync for changes and COPYING.
-Redistribute the matching rsync-source.tar.xz with the executable.
+See SOURCES.txt in the installation for the GPL, free corresponding source
+URL and SHA-256. Offer matching source alongside any binary redistribution.
