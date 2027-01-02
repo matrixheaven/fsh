@@ -2,7 +2,7 @@
 
 [开发顺序和验收条件](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) · [底层库](../integrations/) · [默认 71 个命令](../tools.txt)
 
-41 个规划入口中已有 12 个可选装，其余 29 个仍在规划。安装器按 [components.json](../components.json) 和 `tools.txt` 交付，不扫描这些目录。
+41 个规划入口中已有 16 个可选装，其余 25 个仍在规划。安装器按 [components.json](../components.json) 和 `tools.txt` 交付，不扫描这些目录。
 
 实现时补充用户场景、兼容范围、回归命令、来源版本、修改记录、许可和安装成本。核对完整分发物后再开放安装。保留原作者声明，未采用的候选只列作评估记录。
 
@@ -20,10 +20,10 @@
 | [df](df/) | [S234](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) | Windows 可选安装 | 对照卷总量、用户可用量和卷剩余。默认不探测失联共享，显式路径有错误边界。 |
 | [free](free/) | [S235](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) | Windows 可选安装 | 同一时段核对物理内存与提交量。区分可用和空闲，无法取得的字段明确标示。 |
 | [less](less/) | [S236](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-3) | Windows 可选安装 | 验证分页、搜索、中文折行、缩放、退出与管道直通。仅分页的库不得冒充完整 less。 |
-| [column](column/) | [S237](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 命令候选 | 测试分隔符、空列、ANSI、中文和组合字符的显示宽度，重定向时结果稳定。 |
-| [xxd](xxd/) | [S238](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 命令候选 | 验证字节偏移、分组、纯十六进制与反向还原。hexyl 只作显示参考，反向写入另验。 |
-| [iconv](iconv/) | [S239](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 命令候选 | 覆盖 UTF-8、UTF-16、GBK、拆分字节与错误位置。列明不支持的编码，禁止无提示替换。 |
-| [file](file/) | [S240](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 命令候选 | 核对文本、BOM、空文件、PE、常见压缩头及未知格式。单列魔数库覆盖范围和数据库来源。 |
+| [column](column/) | [S237](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 可选安装 | 测试分隔符、空列、ANSI、中文和组合字符的显示宽度，重定向时结果稳定。 |
+| [xxd](xxd/) | [S238](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 可选安装 | 验证字节偏移、分组、纯十六进制与反向还原。hexyl 只作显示参考，反向写入另验。 |
+| [iconv](iconv/) | [S239](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 可选安装 | 覆盖 UTF-8、UTF-16、GBK、拆分字节与错误位置。列明不支持的编码，禁止无提示替换。 |
+| [file](file/) | [S240](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-4) | 可选安装 | 核对文本、BOM、空文件、PE、常见压缩头及未知格式。单列魔数库覆盖范围和数据库来源。 |
 | [xz](xz/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 命令候选 | 验证 .xz 的压缩、解压、检测、内存上限、拼接流和损坏尾部。失败保留源文件。 |
 | [unxz](unxz/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 便捷别名 | 与 xz -d 对照文件名、删除时机、覆盖冲突、标准输入和退出码。 |
 | [xzcat](xzcat/) | [S242](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-5) | 便捷别名 | 与 xz -dc 对照多文件串接、损坏输入和断管。始终保留输入文件。 |

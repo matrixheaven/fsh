@@ -27,7 +27,7 @@
     "data-encoding": [
       "2.12.0",
       "https://github.com/ia0/data-encoding/tree/3dbc50e85c25cb4782552c6e84d0079a8a2b0c12/lib",
-      "base32"
+      "base32, xxd"
     ],
     "sha1": [
       "0.11.0",
@@ -38,6 +38,16 @@
       "0.11.1",
       "https://github.com/RustCrypto/hashes/tree/138dc5a05b93f8e49cda177fc6cfd7cc43673e5d/sha2",
       "sha512sum, sha256sum"
+    ],
+    "encoding_rs": [
+      "0.8.44",
+      "https://github.com/hsivonen/encoding_rs/tree/8e8556af3cf976392b993a9dbe07456a5ef58469",
+      "iconv"
+    ],
+    "unicode-width": [
+      "0.2.3",
+      "https://github.com/unicode-rs/unicode-width/tree/f8c8b20d0ef0102dc4c136bcd5a1b39d2aef8a69",
+      "column"
     ]
   }
 }

@@ -68,4 +68,4 @@ pub fn dispatch() {
 
 mod extra;
 pub use extra::launch;
-pub use extra::{checks, system, text, truncate};
+pub use extra::{checks, column, file, iconv, system, text, truncate, xxd};

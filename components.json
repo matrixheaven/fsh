@@ -4,5 +4,9 @@
   {"payload":"fsh-text","kind":"shared","default":false,"commands":["numfmt","unexpand","csplit"],"source":"src/extra/format.rs + src/extra/split.rs","dependencies":["regex","fsh-runtime"]},
   {"payload":"truncate","kind":"standalone","default":false,"commands":["truncate"],"source":"src/extra/split.rs","dependencies":["std"]},
   {"payload":"fsh-system","kind":"shared","default":false,"commands":["ps","df","free"],"source":"src/extra/system.rs","dependencies":["windows-sys"],"platform":"windows"},
-  {"payload":"less","kind":"standalone","default":false,"commands":["less"],"source":"tools/less/less-710.tar.gz","dependencies":["less 710 (MSVC)"],"platform":"windows"}
+  {"payload":"less","kind":"standalone","default":false,"commands":["less"],"source":"tools/less/less-710.tar.gz","dependencies":["less 710 (MSVC)"],"platform":"windows"},
+  {"payload":"column","kind":"standalone","default":false,"commands":["column"],"source":"src/extra/column.rs","dependencies":["unicode-width"]},
+  {"payload":"xxd","kind":"standalone","default":false,"commands":["xxd"],"source":"src/extra/xxd.rs","dependencies":["data-encoding"]},
+  {"payload":"iconv","kind":"standalone","default":false,"commands":["iconv"],"source":"src/extra/iconv.rs","dependencies":["encoding_rs"]},
+  {"payload":"file","kind":"standalone","default":false,"commands":["file"],"source":"src/extra/file.rs","dependencies":["std"]}
 ]

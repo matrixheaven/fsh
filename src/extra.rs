@@ -4,8 +4,16 @@ use std::fs::File;
 use std::io::{self, BufRead, Read, Write};
 use std::path::PathBuf;
 mod codec;
+mod column;
+mod file;
 mod format;
+mod iconv;
 mod split;
+mod xxd;
+pub use column::run as column;
+pub use file::run as file;
+pub use iconv::run as iconv;
+pub use xxd::run as xxd;
 #[cfg(windows)]
 mod system;
 #[cfg(windows)]

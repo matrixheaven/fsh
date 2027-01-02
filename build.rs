@@ -5,6 +5,10 @@ fn main() {
     version::embed("fsh-text", "Text processing for fsh");
     version::embed("fsh-system", "Windows process, disk and memory information");
     version::embed("truncate", "Resize files");
+    version::embed("column", "Align text columns");
+    version::embed("xxd", "Hex dump and reverse");
+    version::embed("iconv", "Convert text encodings");
+    version::embed("file", "Identify file contents");
     let target = std::env::var("TARGET").unwrap();
     if target.contains("windows-gnu") {
         println!("cargo:rustc-link-arg=-Wl,--stack,8388608");

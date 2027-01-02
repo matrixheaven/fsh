@@ -1,10 +1,10 @@
 # fsh-tools
 
-Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See [tools.txt](tools.txt) for the 71 default entry points and [components.json](components.json) for the 12 opt-in commands on Windows. The Windows installer preserves selection on upgrade. A shell-only installation has no tools image.
+Optional command-line tools for [fsh](https://github.com/matrixheaven/fsh). See [tools.txt](tools.txt) for the 71 default entry points and [components.json](components.json) for the 16 opt-in commands on Windows. The Windows installer preserves selection on upgrade. A shell-only installation has no tools image.
 
 ## Optional commands
 
-[Roadmap 2.8](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) tracks [command proposals](tools/) and [library evaluations](integrations/). Windows also offers [ps](tools/ps/), [df](tools/df/), [free](tools/free/) and [less](tools/less/). Only entries in the component manifest are installable.
+[Roadmap 2.8](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) tracks [command proposals](tools/) and [library evaluations](integrations/). Windows also offers [ps](tools/ps/), [df](tools/df/), [free](tools/free/) and [less](tools/less/). [column](tools/column/), [xxd](tools/xxd/), [iconv](tools/iconv/) and [file](tools/file/) are independent opt-in executables. Only entries in the component manifest are installable.
 
 ## Build and test
 

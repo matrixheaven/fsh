@@ -1,36 +1,43 @@
 Third-party licenses for fsh-tools
-26 registry packages, including build and target-specific dependencies.
+33 registry packages, including build and target-specific dependencies.
 
 Upstream sources by crate, version and consuming project
 adler2 2.0.1 [fsh-tools] https://github.com/oyvindln/adler2
 aho-corasick 1.1.5 [fsh-tools] https://github.com/BurntSushi/aho-corasick
 block-buffer 0.12.1 [fsh-tools] https://github.com/RustCrypto/utils
 cfg-if 1.0.5 [fsh-tools] https://github.com/rust-lang/cfg-if
+core_detect 1.0.0 [fsh-tools] https://github.com/thomcc/core_detect
 cpufeatures 0.3.1 [fsh-tools] https://github.com/RustCrypto/utils
 crc32fast 1.5.6 [fsh-tools] https://github.com/srijs/rust-crc32fast
 crypto-common 0.2.2 [fsh-tools] https://github.com/RustCrypto/traits
 data-encoding 2.12.0 [fsh-tools] https://github.com/ia0/data-encoding
 digest 0.11.3 [fsh-tools] https://github.com/RustCrypto/traits
+encoding_rs 0.8.44 [fsh-tools] https://github.com/hsivonen/encoding_rs
 flate2 1.1.11 [fsh-tools] https://github.com/rust-lang/flate2-rs
 hybrid-array 0.4.15 [fsh-tools] https://github.com/RustCrypto/hybrid-array
 libc 0.2.191 [fsh-tools] https://github.com/rust-lang/libc
 md-5 0.11.0 [fsh-tools] https://github.com/RustCrypto/hashes
 memchr 2.8.3 [fsh-tools] https://github.com/BurntSushi/memchr
 miniz_oxide 0.9.1 [fsh-tools] https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
+multiversion_no_op 1.0.0 [fsh-tools] https://github.com/hsivonen/multiversion_no_op
 regex 1.13.2 [fsh-tools] https://github.com/rust-lang/regex
 regex-automata 0.4.19 [fsh-tools] https://github.com/rust-lang/regex
 regex-syntax 0.8.12 [fsh-tools] https://github.com/rust-lang/regex
 rustc-hash 2.1.3 [fsh-tools] https://github.com/rust-lang/rustc-hash
+rustversion 1.0.23 [fsh-tools] https://github.com/dtolnay/rustversion
+scopeguard 1.2.0 [fsh-tools] https://github.com/bluss/scopeguard
 sha1 0.11.0 [fsh-tools] https://github.com/RustCrypto/hashes
 sha2 0.11.1 [fsh-tools] https://github.com/RustCrypto/hashes
 simd-adler32 0.3.10 [fsh-tools] https://github.com/mcountryman/simd-adler32
+simdutf8 0.1.5 [fsh-tools] https://github.com/rusticstuff/simdutf8
 typenum 1.20.1 [fsh-tools] https://github.com/paholg/typenum
 unicode-segmentation 1.13.3 [fsh-tools] https://github.com/unicode-rs/unicode-segmentation
+unicode-width 0.2.3 [fsh-tools] https://github.com/unicode-rs/unicode-width
 windows-link 0.2.1 [fsh-tools] https://github.com/microsoft/windows-rs
 windows-sys 0.61.2 [fsh-tools] https://github.com/microsoft/windows-rs
 
 ==============================================================================
-Used by: adler2 2.0.1, rustc-hash 2.1.3
+Used by: adler2 2.0.1, rustc-hash 2.1.3, rustversion 1.0.23
 ------------------------------------------------------------------------------
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -114,6 +121,35 @@ DEALINGS IN THE SOFTWARE.
 Used by: cfg-if 1.0.5
 ------------------------------------------------------------------------------
 Copyright (c) 2014 Alex Crichton
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+Used by: core_detect 1.0.0
+------------------------------------------------------------------------------
+Copyright (c) 2017-2020 The Rust Project Developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -279,6 +315,62 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
+Used by: encoding_rs 0.8.44
+------------------------------------------------------------------------------
+Copyright Mozilla Foundation
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+Copyright © WHATWG (Apple, Google, Mozilla, Microsoft).
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+==============================================================================
 Used by: flate2 1.1.11
 ------------------------------------------------------------------------------
 Copyright (c) 2014-2026 Alex Crichton
@@ -426,9 +518,67 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
+Used by: multiversion_no_op 1.0.0
+------------------------------------------------------------------------------
+Copyright Mozilla Foundation
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+==============================================================================
 Used by: regex 1.13.2, regex-automata 0.4.19, regex-syntax 0.8.12
 ------------------------------------------------------------------------------
 Copyright (c) 2014 The Rust Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+Used by: scopeguard 1.2.0
+------------------------------------------------------------------------------
+Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -480,6 +630,29 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
+Used by: simdutf8 0.1.5
+------------------------------------------------------------------------------
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==============================================================================
 Used by: typenum 1.20.1
 ------------------------------------------------------------------------------
 The MIT License (MIT)
@@ -505,7 +678,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-Used by: unicode-segmentation 1.13.3
+Used by: unicode-segmentation 1.13.3, unicode-width 0.2.3
 ------------------------------------------------------------------------------
 Copyright (c) 2015 The Rust Project Developers
 
