@@ -12,46 +12,15 @@ import zipfile
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 out = root / "target"
-cache = out / "upstream"
-cache.mkdir(parents=True, exist_ok=True)
-archive = cache / "rsync-064.zip"
-revision = "94226093b02650dde1e6f264dbfdf9f00716a078"
-tree = "2b4543ca759aa65508c6b4449810edf0dd33a7b37b581158ef73c15982baf6a2"
+archive = here / "rsync-064.zip"
+if hashlib.sha256(archive.read_bytes()).hexdigest() != "9b4b9865cf1e48b1116f75a1167d47aaa21781a135230810cbaa82d19adb359f":
+    raise ValueError("oc-rsync v0.6.4 source archive mismatch")
 offline = os.environ.get("FSH_BUILD_OFFLINE") == "1"
 version = json.loads((root / "sources.json").read_text("utf8"))["version"]
 numeric = ",".join(str(int(x)) for x in version.split(".")) + ",0"
 with tempfile.TemporaryDirectory(dir=out) as tmp:
     src = Path(tmp)
-    if not archive.exists():
-        if offline:
-            raise FileNotFoundError(archive)
-        with tempfile.TemporaryDirectory(dir=out) as repo:
-            sp.run(
-                [
-                    "git",
-                    "clone",
-                    "--bare",
-                    "--depth=1",
-                    "--branch",
-                    "v0.6.4",
-                    "https://github.com/oferchen/rsync.git",
-                    repo,
-                ],
-                check=True,
-            )
-            sp.run(
-                ["git", "-C", repo, "archive", "--format=zip", "-o", archive, revision],
-                check=True,
-            )
     with zipfile.ZipFile(archive) as z:
-        digest = hashlib.sha256()
-        for name in sorted(z.namelist()):
-            if not name.endswith("/"):
-                digest.update(
-                    name.encode() + b"\0" + hashlib.sha256(z.read(name)).digest()
-                )
-        if digest.hexdigest() != tree:
-            raise ValueError("oc-rsync source mismatch")
         z.extractall(src)
     if (src / "LICENSE").read_text("utf8") != (here / "COPYING").read_text("utf8"):
         raise ValueError("oc-rsync license mismatch")
@@ -69,9 +38,20 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
     def run(*args):
         sp.run(args, cwd=src, env=env, check=True)
 
-    run("git", "init", "-q")
     run("git", "apply", here / "windows-local.patch")
     run("git", "apply", "--reverse", "--check", here / "windows-local.patch")
+    # The source archive has no Git root. Resolve the upstream workspace
+    # relative to crates/branding even if extracted inside another project.
+    branding = src / "crates/branding/build.rs"
+    original = 'run_git(manifest_dir, &["rev-parse", "--show-toplevel"]).map(PathBuf::from)'
+    text = branding.read_text("utf8")
+    if text.count(original) != 1:
+        raise ValueError("unexpected oc-rsync workspace discovery")
+    branding.write_text(
+        text.replace(original, "manifest_dir.ancestors().nth(2).map(Path::to_path_buf)"),
+        encoding="utf8",
+        newline="\n",
+    )
     for name in ("compress", "protocol"):
         manifest = src / "crates" / name / "Cargo.toml"
         text = (

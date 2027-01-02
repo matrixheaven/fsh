@@ -20,5 +20,5 @@
   {"payload":"rg","kind":"standalone","default":false,"commands":["rg"],"source":"upstream.json + tools/rg/LICENSE-MIT","dependencies":["ripgrep 16.0.0"],"platform":"windows","upstream":true},
   {"payload":"fd","kind":"standalone","default":false,"commands":["fd"],"source":"upstream.json + tools/fd/LICENSE-MIT","dependencies":["fd v10.5.2"],"platform":"windows","upstream":true},
   {"payload":"bat","kind":"standalone","default":false,"commands":["bat"],"source":"upstream.json + tools/bat/LICENSE-MIT","dependencies":["bat v0.27.0"],"platform":"windows","upstream":true},
-  {"payload":"rsync","kind":"standalone","default":false,"commands":["rsync"],"source":"tools/rsync/build.py + tools/rsync/windows-local.patch + tools/rsync/COPYING","dependencies":["oc-rsync 0.6.4 (Windows local staging patch)"],"platform":"windows"}
+  {"payload":"rsync","kind":"standalone","default":false,"commands":["rsync"],"source":"tools/rsync/rsync-064.zip + tools/rsync/build.py + tools/rsync/windows-local.patch + tools/rsync/COPYING","dependencies":["oc-rsync 0.6.4 (Windows local staging patch)"],"platform":"windows"}
 ]
