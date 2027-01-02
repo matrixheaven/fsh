@@ -44,8 +44,9 @@ if not args.test:
         if args.all_tools or not args.stage_shell:
             from upstream import stage
             stage(root)
+            sp.run([sys.executable, "-B", root / "tools/rsync/build.py"], check=True)
         else:
-            components = [g for g in components if not g.get("upstream")]
+            components = [g for g in components if not g.get("upstream") and g["payload"] != "rsync"]
     else:
         components = [g for g in components if g.get("platform") != "windows"]
     for group in components:
@@ -57,6 +58,9 @@ if not args.test:
         file = root / "target" / (group["payload"] + suffix)
         seal[file.name] = hashlib.sha256(file.read_bytes()).hexdigest()
     if not args.stage_shell or args.all_tools:
+        if os.name == "nt":
+            companion = root / "target/rsync-source.tar.xz"
+            seal[companion.name] = hashlib.sha256(companion.read_bytes()).hexdigest()
         (root / "target/payloads.json").write_text(json.dumps(seal), encoding="ascii")
 
     if args.stage_shell:

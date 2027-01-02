@@ -1,6 +1,6 @@
 # rsync · Windows 本地同步补丁
 
-2027-01-02 · [S255](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) · 仅外部验证，不随安装器分发。
+2027-01-02 · [S255](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) · Windows x64 独立选装，默认关闭。安装 `rsync.exe` 时同时安装 `rsync-source.tar.xz`，取消选择或卸载时一起移除未修改的文件。
 
 [oc-rsync 0.6.4](https://github.com/oferchen/rsync/tree/94226093b02650dde1e6f264dbfdf9f00716a078) 来自 Ofer Chen 和上游贡献者。fsh 维护者于 2027-01-02 修改本地复制、写入选择与提交逻辑。[补丁](windows-local.patch)及其中的上游代码遵循 [GPL-3.0-or-later](COPYING)，独立构建，不链接进 fsh。
 
@@ -8,24 +8,23 @@
 
 保护范围是单个普通文件的数据写入。解除删除标记到改名之间强杀仍可能留下完整临时文件。元数据在提交后应用。不要将其视作整个目录的事务或断电保证。显式原地、追加、部分保留、延迟更新及指定临时目录等模式沿用各自语义。远端、守护及 ACL 尚待验收。
 
-## 本地复测
+## 构建与复测
 
-从 fsh-tools 仓库根目录运行，假定旁边已有 fsh 主仓。使用新的源码目录。Git 标签必须指向以下提交。
+在 fsh-tools 根目录运行 `python -B tools/rsync/build.py`。需要 Python 3.11+、Git、Windows SDK、MSVC 和 stable Rust。脚本锁定上游提交，核对整个源码树与许可，应用 Windows 补丁，禁用 compress 与 protocol 默认的 zlib-ng，使用 flate2 的 miniz_oxide 后端。上游 Git 归档缓存为 `target/upstream/rsync-064.zip`。离线模式还需要 Cargo 缓存。构建结果位于 `target/release/rsync.exe`，包版本由 fsh-tools 的 sources.json 决定。
+
+## Rebuild from installed source
+
+Extract `rsync-source.tar.xz` with an XZ-capable tar. The `oc-rsync` tree already includes the Windows patch and compression configuration. `dependencies` contains the original Cargo dependency sources and notices as individual tar files. `fsh` contains the packaging scripts, patch and GPL. In the extracted oc-rsync directory run the following in an x64 MSVC developer PowerShell with Git, Windows SDK and Rust stable. Cargo resolves the locked packages from its cache or crates.io. Do not reapply the patch.
 
 ```powershell
-$ErrorActionPreference = 'Stop'
-$PSNativeCommandUseErrorActionPreference = $true
-$patch = (Resolve-Path tools/rsync/windows-local.patch).Path
-git clone --depth 1 --branch v0.6.4 https://github.com/oferchen/rsync.git ../fsh-rsync
-Push-Location ../fsh-rsync
-try {
-    if ((git rev-parse HEAD) -ne '94226093b02650dde1e6f264dbfdf9f00716a078') { throw 'Unexpected upstream revision' }
-    git apply --check $patch
-    git apply $patch
-    cargo +stable build --release --locked --bin oc-rsync
-} finally {
-    Pop-Location
-}
+git init -q
+$env:OC_RSYNC_BUILD_OVERRIDE = 'fsh-2.8.0'
+$env:CARGO_PROFILE_RELEASE_LTO = 'false'
+$env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS = '8'
+$env:CARGO_PROFILE_RELEASE_OPT_LEVEL = 's'
+rc /nologo rsync.rc
+cargo +stable rustc --locked --release --bin oc-rsync -- -C "link-arg=$PWD/rsync.res"
+Copy-Item target/release/oc-rsync.exe target/release/rsync.exe
 ```
 
-在主仓运行 `python -B -X utf8 tests/windows/sync28.py ../fsh-rsync/target/release/oc-rsync.exe`。测试使用隔离临时目录，不连接远程端点。详见[实测记录](https://github.com/matrixheaven/fsh/blob/main/docs/compat/final-v2.8.md#rsync-选型)。
+在 fsh 主仓运行 `python -B -X utf8 tests/windows/sync28.py ../fsh-tools/target/release/rsync.exe`。仅使用隔离临时目录。远端同步、守护模式及 ACL 尚未验收。
