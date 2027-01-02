@@ -1,0 +1,148 @@
+diff --git a/crates/engine/src/local_copy/executor/file/copy/transfer/execute/mod.rs b/crates/engine/src/local_copy/executor/file/copy/transfer/execute/mod.rs
+index 017006c..34afbfa 100644
+--- a/crates/engine/src/local_copy/executor/file/copy/transfer/execute/mod.rs
++++ b/crates/engine/src/local_copy/executor/file/copy/transfer/execute/mod.rs
+@@ -626,4 +626,6 @@ pub(in crate::local_copy) fn execute_transfer(
+         .or_else(|| staging_path.take());
+
++    // A staged transfer never owned the final name. On failure only its
++    // guard may clean up, as a concurrent writer might have published it.
+     let outcome = match copy_result {
+         Ok(outcome) => {
+@@ -632,9 +634,5 @@ pub(in crate::local_copy) fn execute_transfer(
+                 if let Some(guard) = guard.take() {
+                     guard.discard();
+-                }
+-                // In --partial/--partial-dir mode discard() finalised the temp
+-                // onto its partial destination; removing it here would defeat
+-                // the whole point of keeping the partial.
+-                if existing_metadata.is_none() && !partial_enabled {
++                } else if existing_metadata.is_none() && !partial_enabled {
+                     remove_incomplete_destination(destination);
+                 }
+@@ -660,6 +658,5 @@ pub(in crate::local_copy) fn execute_transfer(
+             if let Some(guard) = guard.take() {
+                 guard.discard();
+-            }
+-            if existing_metadata.is_none() && !partial_enabled {
++            } else if existing_metadata.is_none() && !partial_enabled {
+                 remove_incomplete_destination(destination);
+             }
+@@ -787,5 +784,5 @@ pub(in crate::local_copy) fn execute_transfer(
+     if let Err(timeout_error) = context.enforce_timeout() {
+         drop(writer_for_metadata.take());
+-        if existing_metadata.is_none() {
++        if guard.is_none() && existing_metadata.is_none() && !partial_enabled {
+             remove_incomplete_destination(destination);
+         }
+diff --git a/crates/engine/src/local_copy/executor/file/copy/transfer/write_strategy.rs b/crates/engine/src/local_copy/executor/file/copy/transfer/write_strategy.rs
+index c9d046e..3cc0a57 100644
+--- a/crates/engine/src/local_copy/executor/file/copy/transfer/write_strategy.rs
++++ b/crates/engine/src/local_copy/executor/file/copy/transfer/write_strategy.rs
+@@ -123,4 +123,21 @@ pub(in crate::local_copy) fn open_destination_writer(
+     staging_path: &mut Option<PathBuf>,
+ ) -> Result<fs::File, LocalCopyError> {
++    // Direct means create-only. On Windows defer publication even for new
++    // files. Leave explicit resume, staging and in-place modes unchanged.
++    #[cfg(windows)]
++    if matches!(
++        strategy,
++        WriteStrategy::Direct | WriteStrategy::TempFileRename
++    ) && !partial_enabled
++        && !context.delay_updates_enabled()
++        && context.temp_directory_path().is_none()
++    {
++        let (staged, file) =
++            DestinationWriteGuard::windows_staged(destination, strategy != WriteStrategy::Direct)?;
++        *staging_path = Some(staged.staging_path().to_owned());
++        *guard = Some(staged);
++        return Ok(file);
++    }
++
+     match strategy {
+         WriteStrategy::Append => {
+diff --git a/crates/engine/src/local_copy/executor/file/guard.rs b/crates/engine/src/local_copy/executor/file/guard.rs
+index ace46e2..b032c16 100644
+--- a/crates/engine/src/local_copy/executor/file/guard.rs
++++ b/crates/engine/src/local_copy/executor/file/guard.rs
+@@ -114,4 +114,10 @@ pub fn remove_incomplete_destination(destination: &Path) {
+ #[derive(Debug)]
+ enum GuardStrategy {
++    #[cfg(windows)]
++    WindowsStaged {
++        file: Option<fs::File>,
++        temp_path: PathBuf,
++        replace: bool,
++    },
+     /// Traditional named temp file - commit via rename.
+     NamedTempFile {
+@@ -172,4 +178,29 @@ pub struct DestinationWriteGuard {
+
+ impl DestinationWriteGuard {
++    /// Keep a duplicate handle until commit. A forced process exit closes both
++    /// handles, so Windows removes the incomplete staging file without Drop.
++    #[cfg(windows)]
++    pub(in crate::local_copy) fn windows_staged(
++        destination: &Path,
++        replace: bool,
++    ) -> Result<(Self, fs::File), LocalCopyError> {
++        let dir = destination.parent().unwrap_or(Path::new("."));
++        let fail = |e| LocalCopyError::io("stage file", destination, e);
++        let (file, temp_path) = fast_io::open_delete_on_close_tmpfile(dir).map_err(fail)?;
++        let writer = file.try_clone().map_err(fail)?;
++        Ok((
++            Self {
++                final_path: destination.to_owned(),
++                strategy: GuardStrategy::WindowsStaged {
++                    file: Some(file),
++                    temp_path,
++                    replace,
++                },
++                committed: false,
++            },
++            writer,
++        ))
++    }
++
+     /// Creates a new write guard with an associated temporary file.
+     ///
+@@ -296,4 +327,6 @@ impl DestinationWriteGuard {
+     pub fn staging_path(&self) -> &Path {
+         match &self.strategy {
++            #[cfg(windows)]
++            GuardStrategy::WindowsStaged { temp_path, .. } => temp_path,
+             GuardStrategy::NamedTempFile { temp_path, .. } => temp_path,
+             #[cfg(target_os = "linux")]
+@@ -331,4 +364,25 @@ impl DestinationWriteGuard {
+
+         let (action, partial) = match &mut self.strategy {
++            #[cfg(windows)]
++            GuardStrategy::WindowsStaged {
++                file,
++                temp_path,
++                replace,
++            } => {
++                let fail = |e| LocalCopyError::io("publish file", &self.final_path, e);
++                let handle = file.take().expect("guard committed only once");
++                let path = tempfile::TempPath::try_from_path(temp_path.clone()).map_err(fail)?;
++                fast_io::clear_delete_on_close(&handle).map_err(fail)?;
++                drop(handle);
++                // Preserve create_new semantics if another writer won the race.
++                if *replace {
++                    path.persist(&self.final_path)
++                } else {
++                    path.persist_noclobber(&self.final_path)
++                }
++                .map_err(|err| fail(err.error))?;
++                self.committed = true;
++                return Ok(false);
++            }
+             GuardStrategy::NamedTempFile { temp_path, partial } => (
+                 CommitAction::Named(temp_path.clone()),
+@@ -517,4 +571,6 @@ impl DestinationWriteGuard {
+     const fn finalise_action(&self) -> &'static str {
+         match &self.strategy {
++            #[cfg(windows)]
++            GuardStrategy::WindowsStaged { .. } => "publish file",
+             GuardStrategy::NamedTempFile { partial, .. } => match partial {
+                 PartialKind::Discard => "finalise temporary file",
