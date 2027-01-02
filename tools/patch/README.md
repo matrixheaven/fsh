@@ -1,9 +1,7 @@
 # `patch`
 
-[S253](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) · [命令索引](../) · 命令候选，尚未在 fsh 安装器开放。
+[S253](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) · [命令索引](../) · Windows x64 可选安装
 
-先验统一差异、路径剥离、预演与反向应用。多文件失败保留现场，禁止写出工作根目录。
+`patch --dry-run -p1 -i change.diff` 预演，去掉 `--dry-run` 应用。`-R` 反向，`-b` 留 .orig，`-r rejected.diff` 保存整份冲突补丁。只接受 UTF-8 统一差异。多文件先整体检查，实际按文件提交，失败需核对 applied 记录。使用 [自有解析器](../../src/applets/patch.rs) 和 tempfile 3.27.0（MIT），315,904 字节。diffy 与 GNU patch 只用于验证。
 
-## 候选与参考
-
-- [bmwill/diffy](https://github.com/bmwill/diffy/tree/eba5e533f3c385a9740bb446c7e0995ae50ca062) · MIT OR Apache-2.0
+[实测、差异和复跑](https://github.com/matrixheaven/fsh/blob/main/docs/compat/final-v2.8.md)

@@ -7,6 +7,7 @@
   "native": [
     "Windows kernel32, ntdll, shell32 and user32 supplied by the OS. Setup uses .NET Framework 4.x.",
     "ps, df, free | windows-sys 0.61.2 | Microsoft | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs | unmodified",
+    "patch | tempfile (MIT), local unified-diff parser. GNU patch and diffy used only in tests.",
     "zstd, unzstd, zstdcat, tar | Zstandard 1.6.0 | Meta Platforms, Inc. and affiliates | BSD-3-Clause | https://github.com/meta/zstd/tree/v1.6.0 | zstd-sys bundled C sources, unmodified, static, single-threaded"
   ],
   "assets": [
@@ -83,7 +84,7 @@
     "tempfile": [
       "3.27.0",
       "https://github.com/Stebalien/tempfile/tree/5c8fa12eb584931b4f1bccfde87eb72fbfa7dc61",
-      "tar, zip, unzip, 7z"
+      "tar, zip, unzip, 7z, patch"
     ],
     "time": [
       "0.3.55",

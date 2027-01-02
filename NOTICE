@@ -48,3 +48,9 @@ BSD terms for bindings, native source and legacy notices. lz4_flex
 allocators (Dropbox, Inc., Daniel Reiter Horn and contributors) include
 BSD-3-Clause and MIT notices for the Brotli Authors. Retain the full
 terms in THIRD_PARTY_LICENSE_TEXTS.txt. No upstream CLI is bundled.
+
+Optional unmodified Windows x64 programs: ripgrep 16.0.0 (Andrew Gallant),
+fd 10.5.2 (The fd developers), bat 0.27.0 (bat-developers). Distributed
+under MIT. See SOURCES.txt for the full upstream notices and release URLs.
+For embedded bat resources run bat --acknowledgements. Microsoft Edit,
+oc-rsync, GNU patch and diffy are not distributed.

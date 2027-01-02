@@ -1,9 +1,7 @@
 # `rsync`
 
-[S255](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) · [命令索引](../) · 独立程序候选，尚未在 fsh 安装器开放。
+[S255](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) · [命令索引](../) · 仅外部
 
-先在隔离目录验证本地预演、增量复制、排除、删除预览和中断恢复。网络与守护模式另审。
+验证 [oc-rsync 0.6.4](https://github.com/oferchen/rsync/releases/tag/v0.6.4) 的 rsync.exe 和 oc-rsync.exe，两个文件摘要相同。GPL-3.0-or-later，[对应源码](https://github.com/oferchen/rsync/tree/v0.6.4)。中断会留下部分目标，重跑可恢复。远端、守护与 ACL 待验。不分发、不接管 PATH。
 
-## 候选与参考
-
-- [oferchen/rsync](https://github.com/oferchen/rsync/tree/e7759d2e8c0eb879ee73be0f51ee04d6a22e88ef) · GPL-3.0-or-later
+[实测与复跑](https://github.com/matrixheaven/fsh/blob/main/docs/compat/final-v2.8.md)

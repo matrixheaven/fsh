@@ -1,9 +1,7 @@
 # `edit`
 
-[S257](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) · [命令索引](../) · 独立程序候选，尚未在 fsh 安装器开放。
+[S257](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) · [命令索引](../) · 仅外部
 
-探测已有 Microsoft Edit，保持原名和独立程序。验证空格路径、中文保存、退出和终端恢复。
+优先使用 System32 中的 Microsoft Edit。本机 1.2.1 通过中文路径保存、取消、退出和控制台恢复。缺少时可从 [Microsoft Edit](https://github.com/microsoft/edit/releases) 获取。MIT，无随包副本。
 
-## 候选与参考
-
-- [microsoft/edit](https://github.com/microsoft/edit/tree/c1c3a5437206fd9a929274532968cfd31455386f) · MIT
+[实测与复跑](https://github.com/matrixheaven/fsh/blob/main/docs/compat/final-v2.8.md)

@@ -1,4 +1,4 @@
-"""S229-S232 and S237-S252. Run with Python 3.10+, optionally passing a GNU bin directory."""
+"""S229-S232 and S237-S254. Run with Python 3.10+, optionally passing a GNU bin directory."""
 
 import base64
 import hashlib
@@ -208,6 +208,23 @@ def check():
     archives(run, CASES)
     from modern28 import exercise as modern
     modern(run, CASES)
+    target = Path("change.txt")
+    target.write_bytes(b"old\r\n")
+    delta = b"--- a/change.txt\n+++ b/change.txt\n@@ -1 +1 @@\n-old\r\n+new\r\n"
+    for args, status, expected in [
+        (["--dry-run", "-p1"], 0, b"old\r\n"),
+        (["-p1"], 0, b"new\r\n"),
+        (["-p1"], 1, b"new\r\n"),
+        (["-R", "-p1"], 0, b"old\r\n"),
+    ]:
+        assert run("patch", args, delta)[0] == status
+        assert target.read_bytes() == expected
+    distinct = delta.replace(b"b/change.txt", b"b/reference.txt")
+    Path("reference.txt").write_bytes(b"new\r\n")
+    assert run("patch", ["-p1"], distinct)[0] == 0
+    assert run("patch", ["-p1", "-R"], distinct)[0] == 0
+    assert target.read_bytes() == b"old\r\n" and Path("reference.txt").read_bytes() == b"new\r\n"
+    CASES["patch"] = 6
     for group in json.loads((ROOT / "components.json").read_text("utf8")):
         if group["default"] or group.get("platform") == "windows":
             continue

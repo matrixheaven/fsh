@@ -2,7 +2,7 @@
 
 [开发顺序和验收条件](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md) · [底层库](../integrations/) · [默认 71 个命令](../tools.txt)
 
-41 个规划入口中已有 35 个可选装，其余 6 个仍在规划。安装器按 [components.json](../components.json) 和 `tools.txt` 交付，不扫描这些目录。
+41 个规划入口中已有 39 个可选装，edit 和 rsync 只使用外部安装。安装器按 [components.json](../components.json) 和 `tools.txt` 交付，不扫描这些目录。
 
 实现时补充用户场景、兼容范围、回归命令、来源版本、修改记录、许可和安装成本。核对完整分发物后再开放安装。保留原作者声明，未采用的候选只列作评估记录。
 
@@ -43,9 +43,9 @@
 | [zstdcat](zstdcat/) | [S249](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 与 zstd -dc 对照多个输入的原始输出和错误传播。 |
 | [lz4](lz4/) | [S250](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 确认帧格式与原始块的区别，覆盖流式解码、校验、截断和双向互读。 |
 | [brotli](brotli/) | [S251](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-7) | 可选安装 | 核对 .br 流、等级、标准输入、损坏样本与内存限制，记录组合许可。 |
-| [patch](patch/) | [S253](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) | 命令候选 | 先验统一差异、路径剥离、预演与反向应用。多文件失败保留现场，禁止写出工作根目录。 |
-| [rsync](rsync/) | [S255](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) | 独立程序候选 | 先在隔离目录验证本地预演、增量复制、排除、删除预览和中断恢复。网络与守护模式另审。 |
-| [edit](edit/) | [S257](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) | 独立程序候选 | 探测已有 Microsoft Edit，保持原名和独立程序。验证空格路径、中文保存、退出和终端恢复。 |
-| [rg](rg/) | [S258](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) | 独立程序候选 | 保持 rg 原名，对照忽略文件、正则、NUL 与无匹配退出码。保留 grep 的脚本语义。 |
-| [fd](fd/) | [S259](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) | 独立程序候选 | 保持 fd 原名，对照隐藏文件、排除规则、符号链接与 NUL 输出。保留 find 表达式。 |
-| [bat](bat/) | [S260](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) | 独立程序候选 | 保持 bat 原名，核对终端着色、分页、管道直通和编码。保留 cat 的二进制路径。 |
+| [patch](patch/) | [S253](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) | 可选安装 | 先验统一差异、路径剥离、预演与反向应用。多文件失败保留现场，禁止写出工作根目录。 |
+| [rsync](rsync/) | [S255](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-8) | 仅外部 | 先在隔离目录验证本地预演、增量复制、排除、删除预览和中断恢复。网络与守护模式另审。 |
+| [edit](edit/) | [S257](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) | 仅外部 | 探测已有 Microsoft Edit，保持原名和独立程序。验证空格路径、中文保存、退出和终端恢复。 |
+| [rg](rg/) | [S258](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) | 可选安装 | 保持 rg 原名，对照忽略文件、正则、NUL 与无匹配退出码。保留 grep 的脚本语义。 |
+| [fd](fd/) | [S259](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) | 可选安装 | 保持 fd 原名，对照隐藏文件、排除规则、符号链接与 NUL 输出。保留 find 表达式。 |
+| [bat](bat/) | [S260](https://github.com/matrixheaven/fsh/blob/main/docs/ROADMAP-v2.8.md#batch-9) | 可选安装 | 保持 bat 原名，核对终端着色、分页、管道直通和编码。保留 cat 的二进制路径。 |

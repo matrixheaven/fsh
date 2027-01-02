@@ -41,6 +41,11 @@ if not args.test:
     if os.name == "nt":
         import sys
         sp.run([sys.executable, root / "tools/less/build.py"], check=True)
+        if args.all_tools or not args.stage_shell:
+            from upstream import stage
+            stage(root)
+        else:
+            components = [g for g in components if not g.get("upstream")]
     else:
         components = [g for g in components if g.get("platform") != "windows"]
     for group in components:
@@ -51,7 +56,8 @@ if not args.test:
     for group in components:
         file = root / "target" / (group["payload"] + suffix)
         seal[file.name] = hashlib.sha256(file.read_bytes()).hexdigest()
-    (root / "target/payloads.json").write_text(json.dumps(seal), encoding="ascii")
+    if not args.stage_shell or args.all_tools:
+        (root / "target/payloads.json").write_text(json.dumps(seal), encoding="ascii")
 
     if args.stage_shell:
         install = root / "target" / ("test-all" if args.all_tools else "test-install")

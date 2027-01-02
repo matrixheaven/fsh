@@ -67,6 +67,7 @@ pub fn dispatch() {
 }
 
 mod extra;
+pub use applets::patch::run as patch;
 pub use applets::packed::modern::{zst,lz4,brotli_cmd};
 pub use applets::archive::run as archive;
 pub use applets::packed::{xz, bz, zcat};
