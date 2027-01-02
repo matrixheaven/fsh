@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "2.8.0",
   "owner": "Copyright (c) 2026 LarryE135 and fsh-tools contributors",
   "source": "https://github.com/matrixheaven/fsh-tools (checkout the listed revision, then cargo build --locked --release)",
   "changes": "Derived from https://github.com/LarryE135/fl-bash v1.2.3. Separate PATH programs, Windows Unicode I/O, optional checksum, text and file commands. No vendored uutils code.",
