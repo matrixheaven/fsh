@@ -189,6 +189,8 @@ python3 tests/compat-edge/run.py <path-to-flash-sh> --suite all --only <CASE_ID>
 
 ---
 
+<a id="5-mcp-层已知边界"></a>
+
 ## 5. MCP 层已知边界（v1.0.4 实测，[v1.0.5 复测](deep-v1.0.5.md#mcp)）
 
 在第三轮对 Codex / Antigravity 安装的 Node stdio MCP 适配层进行的专项测试中：

@@ -22,6 +22,18 @@ def build(repo, ref, dest, mode):
     ) as archive:
         archive.extractall(dest)
 
+    # The standalone cost probe needs the exact shared sources at this revision.
+    manifest = dest / "Cargo.toml"
+    content = manifest.read_text("utf8")
+    if 'path = "../runtime"' in content:
+        root = Path(git(repo, "rev-parse", "--show-toplevel").decode().strip())
+        with zipfile.ZipFile(
+            io.BytesIO(git(root, "archive", "--format=zip", rev, "runtime", ".cargo"))
+        ) as shared:
+            shared.extractall(dest)
+        manifest.write_text(content.replace('path = "../runtime"', 'path = "runtime"'),
+                            encoding="utf8", newline="\n")
+
     def omit(file, needle):
         p = dest / "src" / file
         s = p.read_text("utf8")
@@ -52,6 +64,7 @@ def build(repo, ref, dest, mode):
         "2",
     ]
     if mode == "map":
+        cmd += ["--bin", "fsh-tools" if (dest / "components.json").exists() else "flash-sh"]
         cmd += ["--", "-Cstrip=none", "-Cdebuginfo=1", "-Clink-arg=/MAP:profile.map"]
     start = time.perf_counter()
     with (dest / "build.log").open("wb") as log:

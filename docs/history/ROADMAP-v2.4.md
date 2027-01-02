@@ -75,7 +75,7 @@ Windows 基线为已安装的 fsh 2.3.0，SHA-256 为 `afcebb0717b8ece2c409b053f
 ## 第二批 · 单文件里的规则和菜单
 
 - [x] **S77 · P0　建立一份规则源。** 新增可读的规则目录、v1 格式说明与校验器。静态数据按命令编索引，构建期校验并去重字符串，运行时按需解码。仓库保留生成输入和确定性校验，`cargo build --locked` 不联网取规则，不额外要求 Node、Python 或 Git。记录索引、规则、解码器各自的体积。用同一组测试比较 JSON、内置形式和独立包输出。
-- [x] **S78 · P1　覆盖 fsh 和 applet。** 以 [applets::names()](../../src/applets/mod.rs) 与实际构建输出交叉核对，当前目标 72/72。列出每个入口真实支持的参数、值、路径策略及负例。检查 `gzip/gunzip`、`grep/egrep/fgrep`、`nproc --ignore=`、`envsubst -v` 和无选项命令。逐入口检查，另报共享规则数。不虚构选项。验证 `FLASH_SH_NO_APPLETS`、`FLASH_SH_JQ=builtin`。单列 `fsh` 自身、`cd`、`help`、`set`、`shopt`、`complete` 等 Shell 内建覆盖，禁止混入外部命令分母。
+- [x] **S78 · P1　覆盖 fsh 和 applet。** 以 [applets::names()](../../tools/src/applets/mod.rs) 与实际构建输出交叉核对，当前目标 72/72。列出每个入口真实支持的参数、值、路径策略及负例。检查 `gzip/gunzip`、`grep/egrep/fgrep`、`nproc --ignore=`、`envsubst -v` 和无选项命令。逐入口检查，另报共享规则数。不虚构选项。验证 `FLASH_SH_NO_APPLETS`、`FLASH_SH_JQ=builtin`。单列 `fsh` 自身、`cd`、`help`、`set`、`shopt`、`complete` 等 Shell 内建覆盖，禁止混入外部命令分母。
 - [x] **S79 · P1　10 个高频外部命令随程序提供。** 首批选 `git`、`gh`、`node`、`npm`、`pnpm`、`python`、`pip`、`uv`、`cargo`、`winget`。每个记录参考工具版本、支持到哪一层、未覆盖项和维护者。优先补常用子命令、互斥选项、可重复选项、枚举值和文件位置。单条规则至少有正常、错误位置、停止补选项与回退用例。每个工具按真实语法验收，只有命令名或通用路径不计数。
 - [x] **S80 · P0　让菜单解释候选，不影响输入。** 在 `label/insert` 外增加类别、说明、来源、稳定标识和替换范围。按上下文区分子命令、选项、值、分支、路径。优先精确前缀，再按组稳定排序。可选弱匹配仅在无前缀结果时展示，拼写建议需确认。保留 `nosort`、`nospace`、`filenames` 和原有引用路径。普通 Tab 保留紧凑输出，菜单按列宽先收起说明，再裁切显示名，插入值不截断。
 

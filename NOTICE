@@ -5,7 +5,7 @@ flash-sh is licensed under the MIT License (see LICENSE in this repository).
 Source code: https://github.com/matrixheaven/fsh
 Upstream: https://github.com/LarryE135/fl-bash (v1.2.3)
 
-Optional tools: https://github.com/matrixheaven/fsh-tools
+Optional tools: https://github.com/matrixheaven/fsh/tree/main/tools
 Third-party notices cover the combined distribution. See the respective
 Cargo.lock files for each component's resolved dependencies.
 
